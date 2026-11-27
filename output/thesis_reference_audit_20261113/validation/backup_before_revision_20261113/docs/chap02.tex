@@ -1,0 +1,275 @@
+% !TeX root = ../main.tex
+\chapter{无人机集群空地协同计算系统建模与分析}
+\label{cha:related-technologies}
+
+\section{引言}
+\label{sec:ch2-intro}
+
+在无人机集群辅助移动边缘计算（UAV-MEC）系统中，空中平台的空间机动、地面终端的自然覆盖接纳、无线信道传输以及多节点计算资源调度之间存在着紧密的物理与数学耦合。若缺乏统一的底层几何关联、平台运行包线、执行路径与时限评价模型，不同时间尺度与控制粒度下的规划算法将难以在同一理论框架下分析与对标。为此，本章作为全文的基础建模工作，建立面向时限计算服务的无人机集群空地协同计算统一数学模型与双协议评价体系。首先，从集群空间区域、旋翼平台额定续航与控制时间尺度分离包线、最近邻自然覆盖接纳规则、二维离散机动安全间距修复算子以及空地/机间/回传无线通信信道出发，建立系统的几何与通信模型；随后，统一刻画机载本地计算、邻机协同中继与地面宏基站回传三类执行路径，分别构建单时隙批量等份算力共享（协议 I）与跨时隙持续排队（协议 II）两类受控互补负载耦合模型，并阐明两套协议的实验控制演进逻辑；在此基础上，给出基于生成、接纳与按时完成三项计数的端到端截止期满足率（DSR）双因子归因分解性质、同源工作负载配对评价准则以及部分可观测序贯协同决策框架，为后续第三、四、五章的协同规划与控制算法设计提供统一的模型底座。
+
+\section{空地协同计算系统几何与通信建模}
+\label{sec:ch2-swarm-planning}
+\label{sec:uav-mec-technology}
+
+\subsection{空间区域与自然覆盖关联模型}
+\label{sec:ch2-swarm-levels}
+\label{subsec:mec-overview}
+
+考虑在水平尺度为 $L_{\mathrm{area}}\times L_{\mathrm{area}}$（本文主场景取 $700\times 700\,\mathrm{m}^2$）的二维目标服务区域内，部署由 $N$ 架机动几何参数同构而机载计算与缓存容量异构的旋翼无人机组成的空中边缘计算集群 $\mathcal{U}=\{1,2,\ldots,N\}$（主场景 $N=5$）、一座位于固定中心位置 $\mathbf{q}_{\mathrm{MBS}}=(350,350)\,\mathrm{m}$（天线架高 $H_{\mathrm{MBS}}=30\,\mathrm{m}$）的地面宏基站（MBS）以及 $M$ 个地面移动或时变需求用户终端（UE）集合 $\mathcal{I}=\{1,2,\ldots,M\}$（主场景 $M=100$）。系统在离散宏决策时隙 $t\in\{0,1,\ldots,T-1\}$ 上运行，单宏时隙持续时间为 $\tau=1.0\,\mathrm{s}$。图~\ref{fig:mec_architecture} 与图~\ref{fig:uav_scenarios} 分别给出了端—空—地三层协同移动边缘计算的空间几何约束与三类执行路径机制：地面终端产生具有严格截止期约束的计算请求，无人机集群同时承担空中移动接入点与异构边缘计算/缓存节点的双重职能，地面宏基站则提供高算力与全量程序库回传支撑\cite{chung2018swarm,shi2016edge,mao2017survey,abbas2018mobile,wang2020edge}。
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{../docs/figures/fig2_01_spatial_kinematics.pdf}
+    \bicaption{五机协同空间自然覆盖几何与离散机动安全间距修复机理示意图}{Spatial Natural-Coverage Geometry and Discrete Kinematic Collision-Repair Mechanism of the Five-UAV Swarm}
+    \label{fig:mec_architecture}
+    \label{fig:ch2-kinematic-repair}
+    \sysufignote{几何机理示意图：（a）$700\times 700\,\mathrm{m}^2$ 服务区域内内缩可行域 $\mathcal{Q}=[50,650]^2\,\mathrm{m}^2$、五机互斥物理覆盖圆（$R_c=100\,\mathrm{m}$，安全间距 $d_{\min}=200\,\mathrm{m}$）、感知半径 $R_s=460\,\mathrm{m}$ 与中心固定宏基站的空间关系；（b）单步最大步长限幅（$v_{\max}\tau=15\,\mathrm{m}$）、间距冲突连线对称排斥推离与残余冲突悬停回退算子 $\mathcal{E}(\cdot)$。}
+\end{figure}
+
+设时隙 $t$ 内无人机 $u\in\mathcal{U}$ 的水平投影坐标为 $\mathbf{q}_u(t)=(x_u(t),y_u(t))\in\mathbb{R}^2$，巡航飞行高度保持恒定 $H=100\,\mathrm{m}$；地面终端 $m\in\mathcal{I}$ 的水平坐标为 $\mathbf{w}_m(t)=(x_m(t),y_m(t))\in\mathbb{R}^2$。机载高速接入链路受限于最大水平物理覆盖半径 $R_c=100\,\mathrm{m}$，而机载低速率状态信令发现与邻机协作通信半径记为 $R_s=460\,\mathrm{m}$（满足 $R_s>R_c$）。无人机 $u$ 在感知范围内的邻机集合定义为：
+\begin{equation}
+    \mathcal N_u(t)=\{v\in\mathcal{U}\setminus\{u\}:\|\mathbf q_u(t)-\mathbf q_v(t)\|_2\leq R_s\}.
+    \label{eq:ch2-sensing-neighbors}
+\end{equation}
+
+在自然覆盖接纳规则下，地面终端 $m\in\mathcal{I}$ 只有在位于至少一架无人机的物理覆盖半径 $R_c$ 内时，即其候选覆盖无人机集 $\mathcal{C}_m^{\mathrm{cov}}(t)=\{v\in\mathcal{U}:\|\mathbf{w}_m(t)-\mathbf{q}_v(t)\|_2\le R_c\}\neq\varnothing$ 时，才能接入空地协同网络并按最近邻准则（欧氏距离相等时按无人机编号最小打破平局）关联至唯一的服务无人机 $u_m^\star(t)$：
+\begin{equation}
+    \mathcal{U}_u(t)=\Big\{m\in\mathcal{I}:\|\mathbf{w}_m(t)-\mathbf{q}_u(t)\|_2\leq R_c,\ u=\arg\min_{v\in\mathcal{U}}\big(\|\mathbf{w}_m(t)-\mathbf{q}_v(t)\|_2,\ v\big)\Big\}.
+    \label{eq:ch2-natural-association}
+\end{equation}
+未进入任何无人机物理覆盖半径的地面终端集合记为 $\mathcal{U}_{\mathrm{uncov}}(t)=\mathcal{I}\setminus\bigcup_{u=1}^{N}\mathcal{U}_u(t)$。其生成的请求因缺乏物理接入链路而无法在当步通过后端卸载策略直接交由宏基站或远端无人机处理：在单时隙批量结算协议（协议 I）中，当步未覆盖请求直接记为未接纳失败请求；在跨时隙持续排队协议（协议 II）中，未覆盖请求处于待接纳等待状态，若在截止期前因无人机机动进入覆盖范围则由最近无人机首次接纳，若直至截止期仍未被覆盖则作为未接纳过期失败请求结算。
+
+\subsection{无人机离散机动与安全间距修复模型}
+\label{sec:ch2-swarm-kinematics}
+
+作为面向航空低空智能系统的任务级协同规划研究，在建立离散机动模型前，首先明确旋翼平台动力续航与控制架构的工程包线假设：
+
+\begin{assumption}[旋翼平台额定续航窗口与高低层控制时间尺度分离假设]
+本文考虑中型工业级多旋翼边缘计算无人机平台（搭载高算力嵌入式异构加速模块，单机任务计算功耗约 $30\sim 60\,\mathrm{W}$，显著低于百瓦至千瓦级旋翼气动悬停/巡航推进功率，或由独立机载任务电源供电），单回合任务周期（$200\sim 1000\,\mathrm{s}$，最大累计航程不超过 $10\sim 15\,\mathrm{km}$）严格处于平台单次满电额定安全续航包线（典型值 $25\sim 40\,\mathrm{min}$）之内，故在任务级评估中不触发低电量退网且不引入推进能耗惩罚项。同时，假定底层飞行控制系统具备毫秒级（$10\sim 50\,\mathrm{ms}$）姿态与速度闭环跟踪带宽，相对 $\tau=1.0\,\mathrm{s}$ 的上层任务规划宏时隙满足双时间尺度分离条件，上层规划器可直接输出限幅水平位移指令而将瞬态加减速过渡交由底层飞控闭环执行。
+\end{assumption}
+
+在假设 2.2.1 界定的任务规划层包线下，无人机 $u$ 在时隙 $t$ 执行水平位移向量 $\boldsymbol{\delta}_u(t)\in\mathbb{R}^2$，受最大水平飞行速度 $v_{\max}=15\,\mathrm{m/s}$ 与内缩 $50\,\mathrm{m}$ 安全边界的可行域 $\mathcal{Q}=[50\,\mathrm{m},650\,\mathrm{m}]^2$ 约束，位置更新方程为：
+\begin{equation}
+    \mathbf q_u(t+1)=\mathbf q_u(t)+\boldsymbol\delta_u(t),\qquad
+    \|\boldsymbol\delta_u(t)\|_2\leq v_{\max}\tau=15\,\mathrm{m},\qquad
+    \mathbf q_u(t+1)\in\mathcal Q.
+    \label{eq:ch2-swarm-motion}
+\end{equation}
+同时，为保障集群飞行安全并避免同频覆盖强干扰，任意两架无人机之间的水平欧氏距离必须满足最小安全间距 $d_{\min}=200\,\mathrm{m}$，即联合可行配置集合为：
+\begin{equation}
+    \mathcal Q_{\mathrm{joint}}=
+    \left\{(\mathbf q_1,\ldots,\mathbf q_N):\mathbf q_u\in\mathcal Q,
+    \ \|\mathbf q_u-\mathbf q_v\|_2\geq d_{\min},\ \forall u\neq v\right\}.
+    \label{eq:ch2-joint-geometry}
+\end{equation}
+由于分散式策略网络独立输出的原始位移提案不一定天然落入非凸可行集 $\mathcal{Q}_{\mathrm{joint}}$，环境通过确定性可行性修复算子 $\mathcal{E}(\cdot)$ 将原始提案映射为物理可执行位移（几何修复机理如图~\ref{fig:ch2-kinematic-repair}(b) 所示）：首先对单步步长与边界 $\mathcal{Q}$ 进行裁剪，随后对间距小于 $d_{\min}$ 的无人机对执行有限轮对称排斥推离与步长重投影；若有限轮迭代后仍存在间距冲突，则将冲突无人机回退至上一时隙可行位置 $\mathbf{q}_u(t)$ 直至满足数值容差 $10^{-3}\,\mathrm{m}$（协议 II 进一步沿宏步内线性运动轨迹连续校验全路径最小间距）。基于上述几何与安全间距约束，可导出自然覆盖关联集合的如下基本性质：
+
+\begin{lemma}[自然覆盖最近邻关联互斥性与完备划分]
+若无人机集群位置配置满足联合安全间距约束 $\mathbf{q}(t)\in\mathcal{Q}_{\mathrm{joint}}$ 且 $d_{\min}\geq 2R_c$，则各无人机的开覆盖圆盘 $\mathcal{D}_u^\circ(t)=\{\mathbf{w}\in\mathbb{R}^2:\|\mathbf{w}-\mathbf{q}_u(t)\|_2<R_c\}$ 两两互不相交，且式~\eqref{eq:ch2-natural-association} 定义的关联终端集合 $\{\mathcal{U}_1(t),\allowbreak\ldots,\allowbreak\mathcal{U}_N(t),\allowbreak\mathcal{U}_{\mathrm{uncov}}(t)\}$ 构成全体地面终端集合 $\mathcal{I}$ 的严格两两互斥完备划分。
+\end{lemma}
+
+\begin{proof}
+任取两架不同无人机 $u\neq v$，由 $\mathbf{q}(t)\in\mathcal{Q}_{\mathrm{joint}}$ 及 $d_{\min}=200\,\mathrm{m}=2R_c$ 可知 $\|\mathbf{q}_u(t)-\mathbf{q}_v(t)\|_2\geq 2R_c$。假设存在地面点 $\mathbf{w}\in\mathcal{D}_u^\circ(t)\cap\mathcal{D}_v^\circ(t)$，则由欧氏范数三角不等式及开圆盘定义有：
+\begin{align*}
+    2R_c=d_{\min}\leq\|\mathbf{q}_u(t)-\mathbf{q}_v(t)\|_2
+    &\leq\|\mathbf{w}-\mathbf{q}_u(t)\|_2+\|\mathbf{w}-\mathbf{q}_v(t)\|_2 \\
+    &<R_c+R_c=2R_c,
+\end{align*}
+产生矛盾，故开覆盖圆盘内部互不重叠（$\mathcal{D}_u^\circ(t)\cap\mathcal{D}_v^\circ(t)=\varnothing$）。对于恰处于两覆盖圆边界切点 $\|\mathbf{w}_m(t)-\mathbf{q}_u(t)\|_2=\|\mathbf{w}_m(t)-\mathbf{q}_v(t)\|_2=R_c$ 的退化情形，式~\eqref{eq:ch2-natural-association} 的字典序最小下标平局打破规则将其唯一归入 $\min(u,v)$ 对应的无人机关联集，结合未覆盖补集 $\mathcal{U}_{\mathrm{uncov}}(t)=\mathcal{I}\setminus\bigcup_{u=1}^N\mathcal{U}_u(t)$ 的定义，可得集合关系：
+\begin{align*}
+    \mathcal{U}_u(t)\cap\mathcal{U}_v(t)&=\varnothing\quad(\forall u\neq v),\qquad
+    \mathcal{U}_{\mathrm{uncov}}(t)\cap\bigcup_{u=1}^{N}\mathcal{U}_u(t)=\varnothing, \\
+    \left(\bigcup_{u=1}^{N}\mathcal{U}_u(t)\right)\cup\mathcal{U}_{\mathrm{uncov}}(t)&=\mathcal{I},
+\end{align*}
+即证 $\{\mathcal{U}_1(t),\allowbreak\ldots,\allowbreak\mathcal{U}_N(t),\allowbreak\mathcal{U}_{\mathrm{uncov}}(t)\}$ 构成 $\mathcal{I}$ 的严格两两互斥完备划分。至此，引理 2.2.1 证毕。
+\end{proof}
+
+引理 2.2.1 表明，在 $d_{\min}=2R_c$ 约束下，集群不存在因两机靠得过近而导致的有效覆盖内部重叠浪费；空间轨迹规划的核心作用在于将这 $N$ 个互斥的圆形覆盖域动态投送至待服务请求密集的区域。
+
+\subsection{空地与机间无线通信信道模型}
+\label{subsec:uav-mec}
+
+地面终端 $m$ 与无人机 $u$ 之间的三维欧氏距离记为：
+\begin{equation}
+    d_{mu}(t)=\sqrt{\|\mathbf w_m(t)-\mathbf q_u(t)\|_2^2+H^2}.
+    \label{eq:ch2-distance}
+\end{equation}
+针对空地接入链路、无人机间协作链路以及无人机对宏基站回传链路，本文引入如下信道与多址接入假设：
+
+\begin{assumption}[视距主导传播与频段隔离等时分共享假设]
+在单个结算步（协议 I 宏步或协议 II 积分微步）内，无线信道视为准静态。三类链路传播几何满足：（1）已接纳地面终端满足 $\|\mathbf{w}_m(t)-\mathbf{q}_u(t)\|_2\leq R_c=H=100\,\mathrm{m}$，空地接入仰角满足 $\theta_{mu}(t)=\arctan(H/\|\mathbf{w}_m(t)-\mathbf{q}_u(t)\|_2)\geq 45^\circ$；（2）机间协作链路位于 $H=100\,\mathrm{m}$ 无遮挡净空层；（3）地面宏基站天线架设于区域中心高塔顶部（$H_{\mathrm{MBS}}=30\,\mathrm{m}$），可行域 $\mathcal{Q}=[50,650]^2\,\mathrm{m}^2$ 内任意无人机至宏基站最大水平距离为 $300\sqrt{2}\approx 424.3\,\mathrm{m}$，最低回传仰角 $\arctan((H-H_{\mathrm{MBS}})/424.3)\approx 9.37^\circ$ 仍高于常规低矮地物遮挡面，故三类链路均以自由空间视距（LoS）分量为主导\cite{zeng2016wireless,mozaffari2019tutorial}。此外，边缘接入（带宽 $B^{\mathrm{edge}}$）、机间协作（$B^{\mathrm{inter}}$）与对地回传（$B^{\mathrm{bh}}$）工作于相互正交的独立频段；同一频段内并发活跃链路采用正交等时分多址（Equal-Time-Share TDMA）方式轮流独占全频段带宽与发射功率 $P^{\mathrm{comm}}$，故单链路瞬时信噪比的分母保持全频段加性高斯白噪声功率 $\sigma^2$，并发数为 $N_{\mathrm{act}}$ 时的有效时间平均吞吐速率为全带宽香农速率的 $1/N_{\mathrm{act}}$。
+\end{assumption}
+
+在假设 2.2.2 下，给定频段带宽 $B\in\{B^{\mathrm{edge}},B^{\mathrm{inter}},B^{\mathrm{bh}}\}$、发射功率 $P^{\mathrm{comm}}$、视距信道功率增益 $g(d)=G_0g_0/d^2$、接收端噪声功率 $\sigma^2$ 及同通道并发共享数 $N_{\mathrm{act}}\ge 1$，无线链路有效传输速率（单位：$\mathrm{bit/s}$）为：
+\begin{equation}
+    R=\frac{B}{N_{\mathrm{act}}}\log_2\left(1+\frac{P^{\mathrm{comm}}g(d)}{\sigma^2}\right).
+    \label{eq:ch2-link-rate}
+\end{equation}
+其中空地接入上行链路在两类协议中均严格按并发活跃关联或上传终端数计入 $N_{\mathrm{act}}$ 分摊；对于机间协作中继链路与空对地回传链路，协议 II（第五章）通过显式维护单通道释放时刻队列对多任务并发传输施加严格的串行排队延迟，而协议 I（第三、四章单时隙批量结算模型）为聚焦前端覆盖盲区诊断与同批算力共享外部性分析，对单拍内的机间与回传传输采用单请求独立速率近似（取 $N_{\mathrm{act}}=1$），并在第三章在线训练中引入宏基站卸载配额上限 $\eta_{\mathrm{MBS}}^{\max}$ 以抑制窄带回传过载。当传输数据量以字节（Byte）计量并记为 $L_m$ 时，执行 $8\,\mathrm{bit/Byte}$ 的量纲转换，对应无线传输时延为：
+\begin{equation}
+    T^{\mathrm{tx}}_m=\frac{8L_m}{R}.
+    \label{eq:ch2-byte-bit}
+\end{equation}
+
+\section{时限计算服务执行与双协议负载耦合建模}
+\label{sec:ch2-matching}
+\label{sec:marl-technology}
+
+\subsection{任务属性、服务缓存与三类执行路径模型}
+\label{subsec:offloading}
+
+设时隙 $t$ 内系统自然接纳的服务请求集合为 $\mathcal{M}(t)$，可选执行节点集合为 $\mathcal{J}=\{1,\ldots,N,\mathrm{MBS}\}$。每个不可拆分服务请求 $m\in\mathcal{M}(t)$ 由四元组 $(L_m,C_m,D_m,s(m))$ 表征，其中 $L_m$ 为输入数据大小（Byte），$C_m$ 为完成计算所需的总 CPU 周期数，$D_m$ 为相对最大容忍截止时间，$s(m)$ 为所属服务程序类别。设服务类别 $s=s(m)$ 对应的计算周期密度为 $\omega_s$（$\mathrm{cycles/Byte}$），则总计算周期满足：
+\begin{equation}
+    C_m=\omega_{s(m)} L_m.
+    \label{eq:ch2-cycles}
+\end{equation}
+在考虑异构服务与内容缓存耦合的协议 I 中，执行服务类别 $s$ 要求计算节点具备字节量为 $B_s$ 的服务程序镜像。设无人机 $j\in\mathcal{U}$ 的机载缓存存储容量为 $S_j^{\mathrm{cache}}$，时隙 $t$ 对目录项 $s$ 的二值真实缓存命中状态为 $h_{j,s}(t)\in\{0,1\}$，则机载缓存满足容量约束：
+\begin{equation}
+    \sum_s h_{j,s}(t)B_s\leq S_j^{\mathrm{cache}},
+    \label{eq:ch2-cache-capacity}
+\end{equation}
+且各无人机按固定周期采用贪心双尺寸频率替换策略（Greedy-Dual-Size-Frequency，GDSF）根据本地历史访问频次与文件大小动态更新缓存内容。
+
+对于由接入无人机 $u=u_m^\star(t)$ 自然接纳的请求 $m$，卸载决策需为其唯一指定一个目标执行节点 $b_m\in\mathcal{J}$，从而形成以下三类完整执行路径（如图~\ref{fig:uav_scenarios}(a) 所示）：
+\begin{enumerate}
+\item 接入无人机本地执行（$b_m=u$）：请求经终端至无人机 $u$ 的上行链路完成数据上传后，若协议包含服务缓存且本地未命中（$h_{u,s(m)}(t)=0$），则先经回传链路下载服务程序镜像，随后由无人机 $u$ 的机载处理器执行计算；
+\item 邻近协作无人机中继执行（$b_m=j\in\mathcal{U}\setminus\{u\}$）：请求先上传至接入无人机 $u$，再在感知通信半径约束（$\|\mathbf{q}_u-\mathbf{q}_j\|_2\le R_s$）下经机间无线链路转发至协作无人机 $j$，在满足目标节点程序准备条件后由无人机 $j$ 的机载处理器完成计算；
+\item 地面宏基站回传执行（$b_m=\mathrm{MBS}$）：请求上传至接入无人机 $u$ 后，经受限带宽空对地回传链路转发至计算资源充裕且常驻全量服务库的地面宏基站执行计算。
+\end{enumerate}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{../docs/figures/fig2_02_execution_contention.pdf}
+    \bicaption{三类卸载执行路径、服务缓存状态耦合与正交频段等时分竞争模型}{Three Offloading Execution Paths, Service-Cache Coupling, and Orthogonal-Band Equal-Time-Share Contention Model}
+    \label{fig:uav_scenarios}
+    \sysufignote{机制示意图：（a）接入无人机本地执行（含机载 GDSF 缓存命中与未命中回源分支）、邻机协作中继（$460\,\mathrm{m}$ 内 $20\,\mathrm{MHz}$ 机间链路）与地面宏基站回传（$0.75\,\mathrm{MHz}$ 窄带回传与 $200\,\mathrm{GHz}$ 全量库）三类路径；（b）同频段并发活跃数 $N_{\mathrm{act}}$ 下的等时分多址（TDMA）有效吞吐速率反比稀释规律 $R\propto 1/N_{\mathrm{act}}$。}
+\end{figure}
+
+\subsection{单时隙批量等份共享与跨时隙串联排队模型}
+\label{sec:ch2-assignment}
+
+在真实空地边缘计算系统中，若同时叠加“地面终端随机游走、75 类服务/内容动态缓存替换、跨时隙持续残留排队与突发热点到达”四重随机动态源，前端空间盲区效应、单步同批算力竞争外部性与跨时隙队列积压效应将深度混杂，使研究者难以剥离并确证每一项核心算法机制的真实因果净收益。基于受控科学实验的变量隔离原则，本文围绕同一套五机百终端空间几何（$700\times 700\,\mathrm{m}^2$、$R_c=100\,\mathrm{m}$、$R_s=460\,\mathrm{m}$、$d_{\min}=200\,\mathrm{m}$）、同一组异构机载与宏基站算力（$[75,60,70,85,50,200]\,\mathrm{GHz}$）及同一套三频段视距信道参数，构建了协议 I 与协议 II 两套递进互补的负载耦合模型（时序对照见图~\ref{fig:ch2-dual-protocols}，详细语义对照见表~\ref{tab:ch2-two-protocols}）：协议 I 保留终端移动性与异构服务/内容缓存，通过单时隙批量结算隔离跨时隙积压干扰，专用于检验第三章预接纳扩展观测与第四章批量外部性字典序分配；协议 II 则固定地面终端几何并剥离内容缓存分支，同时引入重负载计算密度与跨时隙未完成进度持久保留，专用于研究第五章纯通信—计算串联排队下的长视距规划蒸馏与反事实协同控制。
+
+\begin{enumerate}
+\item 协议 I：单时隙批量等份算力共享与二元字典序模型（第三、四章）：在协议 I 中，单时隙内接纳的服务请求批次 $\mathcal{M}(t)$ 在本时隙内完成完整路径时延结算。设计算节点 $j\in\mathcal{U}$ 的总机载计算频率为 $F_j$（$\mathrm{Hz}$），在完整分配向量 $\mathbf{b}=(b_m)_{m\in\mathcal{M}(t)}$ 下分配至无人机 $j$ 执行的最终服务任务总数为 $N_j(\mathbf{b})=\sum_{m\in\mathcal{M}(t)}\mathbb{I}\{b_m=j\}$。各请求按等份处理器共享规则获得计算频率 $f_{m,j}=F_j/N_j(\mathbf{b})$，其机载计算时延为：
+\begin{equation}
+    T^{\mathrm{cmp}}_{m,j}=\frac{C_m}{f_{m,j}}
+    =\frac{C_m N_j(\mathbf{b})}{F_j},\qquad N_j(\mathbf{b})\geq 1.
+    \label{eq:ch2-shared-computation}
+\end{equation}
+若将单个请求 $m^\star$ 从源节点 $j=b_{m^\star}$ 迁移至新目标节点 $j'=b'_{m^\star}$ 形成新分配 $\mathbf{b}'$，则源节点与目标节点上所有同批其余请求 $m\neq m^\star$ 的计算时延将发生非局部跳变：
+\begin{equation}
+    \Delta T_m^{\mathrm{cmp}}(\mathbf{b}\to\mathbf{b}')=
+    \begin{cases}
+        -\dfrac{C_m}{F_j}, & m\neq m^\star,\ b_m=j\in\mathcal{U},\\[6pt]
+        +\dfrac{C_m}{F_{j'}}, & m\neq m^\star,\ b_m=j'\in\mathcal{U},\\[6pt]
+        0, & \text{其他情形}.
+    \end{cases}
+    \label{eq:ch2-batch-externality}
+\end{equation}
+为在固定快照下严格对齐按时完成率目标，定义完整分配 $\mathbf{b}$ 的超时请求总数 $F_1(\mathbf{b})$ 与平均归一化时延 $F_2(\mathbf{b})$：
+\begin{equation}
+    F_1(\mathbf{b})=\sum_{m\in\mathcal{M}(t)}\mathbb{I}\big\{T_m(\mathbf{b})>D_m\big\},\qquad
+    F_2(\mathbf{b})=\frac{1}{\max(|\mathcal{M}(t)|,1)}\sum_{m\in\mathcal{M}(t)}\frac{T_m(\mathbf{b})}{D_m},
+    \label{eq:ch2-lexicographic-pair}
+\end{equation}
+并定义严格二元字典序优序关系 $F(\mathbf{b}')\prec_{\mathrm{lex}}F(\mathbf{b})$（优先最小化超时请求总数，平局时最小化平均归一化时延\cite{marler2004survey}）：
+\begin{equation}
+    \Big(F_1(\mathbf{b}') < F_1(\mathbf{b})\Big)
+    \ \lor\ 
+    \Big(F_1(\mathbf{b}') = F_1(\mathbf{b})\ \land\ F_2(\mathbf{b}') < F_2(\mathbf{b})\Big).
+    \label{eq:ch2-matching-cost}
+\end{equation}
+第四章正式二元字典序搜索直接采用式~\eqref{eq:ch2-matching-cost} 的零标量化精确元组比较。
+
+\item 协议 II：跨时隙持续 EDF 串联排队模型（第五章）：在协议 II 中，未完成任务的剩余上传比特、剩余转发比特与剩余计算周期跨时隙持久保留，直至任务完成或超过绝对截止期 $d_n$ 后作为过期任务清除。在真实物理环境推进中，每个已接纳任务依次经历无线链路传输阶段（上传与跨节点转发）与目标节点先占式最早截止期优先（EDF）计算阶段\cite{liu1973scheduling}构成的串联队列。为在不调用完整微步积分器的前提下实现零前瞻特征提取，第五章进一步构造两阶段解析串联排队近似：第一阶段按截止期紧迫序递推各任务完成无线传输并到达目标计算队列的释放时刻 $\tilde{\varsigma}_{n,j}^{\mathrm{rel}}$，第二阶段在各计算节点上严格按释放时刻约束执行工作守恒先占式 EDF 推进，从而低开销地刻画跨时隙积压对后续任务的阻塞风险。
+\end{enumerate}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{../docs/figures/fig2_03_dual_protocol_accounting.pdf}
+    \bicaption{单时隙批量等份共享协议（协议 I）、跨时隙持续串联排队协议（协议 II）与统一端到端计数口径对照示意图}{Schematic Comparison of Protocol I, Protocol II, and the Unified End-to-End Request Accounting Framework}
+    \label{fig:ch2-dual-protocols}
+    \sysufignote{机制对照示意图：（a）协议 I 当步未覆盖即失败，已接纳任务按 $F_j/N_j(\mathbf{b})$ 等份共享算力并在当步清零；（b）协议 II 未覆盖请求等待接入，上传释放时刻 $\tilde{\varsigma}_{n,j}^{\mathrm{rel}}$ 与先占式 EDF 计算剩余进度跨时隙保留并含末尾排空结算；底栏给出两协议共用的生成、接纳与按时完成三计数（$G\to A\to S$）双因子分解口径。}
+\end{figure}
+
+\begin{table}[!htbp]
+    \centering
+    \bicaption{全文两套互补实验协议的设计逻辑与语义对照}{Comparison of Design Logic and Operational Semantics between the Two Complementary Experimental Protocols}
+    \label{tab:ch2-two-protocols}
+    \begin{sysutabularx}[4pt]{>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+        \toprule
+        对比维度 & 协议 I：单时隙批量结算与缓存耦合协议（第三、四章） & 协议 II：跨时隙持续 EDF 排队控制协议（第五章） \\
+        \midrule
+        核心科学问题 & 剥离跨时隙队列积压干扰，诊断未覆盖需求可见性对空间接纳的净效应（第三章），以及单步批量算力竞争下的跨机重分配质量余量（第四章）。 & 在传输与计算进度跨时隙保留的持续排队条件下，检验规划知识蒸馏、反事实辅助微调与神经引导 MPC 的闭环协同控制收益。 \\
+        任务生命周期与队列保留 & 当步未覆盖请求立即作为未接纳失败结算；已接纳请求在单时隙内完成完整路径时延结算与截止期判定，不跨时隙保留队列。 & 未覆盖请求等待至进入覆盖后首次接纳或超期淘汰；已接纳请求的上传、转发与计算剩余进度跨时隙持久保留，直至完成或过期清除。 \\
+        计算资源竞争机制 & 最终批量等份共享：$f_{m,j}=F_j/N_j(\mathbf{b})$，体现同批次任务数外部性。 & 持续工作守恒先占式最早截止期优先（EDF）排队调度，体现跨时隙积压与通信释放时刻耦合。 \\
+        业务类型与微步积分 & $25$ 类服务与 $50$ 类内容混合（Zipf $\beta=0.8$），含二值缓存命中、回源下载与 GDSF 周期替换。 & 纯计算服务突发标记泊松流（$200$ 个到达宏步外加至多 $4$ 个排空步；每 $1.0\,\mathrm{s}$ 宏步含 $10$ 个 $0.1\,\mathrm{s}$ 基础积分微步并叠加精确接触根切分）。 \\
+        地面用户与空间运动 & $100$ 个移动 UE（随机航点模型），$5$ 架 UAV 离散位置经 $40$ 轮排斥消解与悬停回退。 & $100$ 个固定位置 UE（受沿正方形轨迹移动的高斯热点调制到达权重），$5$ 架 UAV 沿宏步仿射路径解析校验边界与 $200\,\mathrm{m}$ 安全间距。 \\
+        跨章桥接与证据边界 & 第四章第~\ref{sec:ch4-shared-trajectories} 节在第三章冻结策略轨迹快照上评估 MC-ITR；两章绝对 DSR 不与第五章直接拼接。 & 基于 $3$ 组固定上游候选预训练模型设立 $17$ 种控制方案与 $816$ 个盲测确认回合；绝对 DSR（约 $44\%\sim 49\%$）仅在协议 II 内部配对比较。 \\
+        \bottomrule
+    \end{sysutabularx}
+\end{table}
+
+\subsection{端到端截止期满足率分解、配对评价与序贯决策建模}
+\label{sec:ch2-service-metrics}
+\label{subsec:mappo}
+
+为统一衡量空间自然覆盖接纳与后端计算卸载的整体服务质量，设单个评估单元内全体地面终端实际生成的服务请求总数为 $G$，经自然覆盖准则接纳的服务请求总数为 $A$，在截止时间前成功完成的服务请求总数为 $S$。当 $G>0$ 且 $A>0$ 时，端到端截止期满足率（DSR）定义为：
+\begin{equation}
+    \mathrm{DSR}=\frac{S}{G}
+    =\frac{A}{G}\cdot\frac{S}{A}
+    =\alpha\cdot\eta,
+    \label{eq:ch1-dsr-factorization}
+\end{equation}
+其中 $\alpha=A/G$ 为自然覆盖接纳率，$\eta=S/A$ 为接纳后条件按时完成率（若极端退化下 $A=0$，约定 $\eta=0$ 且 $\mathrm{DSR}=0$）。同时，记地面终端 $m\in\mathcal{I}$ 截至时隙 $t$ 在单时隙步长阈值（$T_m\le\tau=1.0\,\mathrm{s}$）内成功完成各类请求（含计算服务请求与内容获取请求）的累计交互频次为 $c_m(t)$，全体终端的累计交互均衡性由 Jain 公平性指数\cite{jain1984quantitative}衡量：
+\begin{equation}
+    J(t)=\frac{\left(\sum_{m=1}^{M}c_m(t)\right)^2}
+    {M\sum_{m=1}^{M}c_m(t)^2+\epsilon_0},
+    \label{eq:ch2-jain}
+\end{equation}
+其中 $\epsilon_0=10^{-9}$ 为防止零分母的数值保护常数。针对同源外生工作负载下的算法配对归因，有如下精确分解性质：
+
+\begin{lemma}[端到端截止期满足率双因子分解与同源配对对称差分性质]
+设任意两个控制策略 $\pi^{(1)}$ 与 $\pi^{(0)}$ 在由同一外生工作负载随机流驱动的评估单元 $b\in\{1,\ldots,n\}$ 上运行，其实际生成服务请求序列与总生成数恒满足 $G_b^{(1)}=G_b^{(0)}=G_b>0$，且设两策略均有非空接纳 $A_b^{(1)}>0, A_b^{(0)}>0$。记两策略的接纳率为 $\alpha_b^{(k)}=A_b^{(k)}/G_b$、接纳后条件完成率为 $\eta_b^{(k)}=S_b^{(k)}/A_b^{(k)}$（$k\in\{0,1\}$），单元内均值记为 $\bar{\alpha}_b=(\alpha_b^{(1)}+\alpha_b^{(0)})/2$ 与 $\bar{\eta}_b=(\eta_b^{(1)}+\eta_b^{(0)})/2$，则两策略在该评估单元上的端到端截止期满足率配对差值 $d_b=\mathrm{DSR}_b^{(1)}-\mathrm{DSR}_b^{(0)}$ 恒满足精确对称双分量分解：
+\begin{equation}
+    d_b=\frac{S_b^{(1)}-S_b^{(0)}}{G_b}
+    =\bar{\eta}_b\big(\alpha_b^{(1)}-\alpha_b^{(0)}\big)+\bar{\alpha}_b\big(\eta_b^{(1)}-\eta_b^{(0)}\big).
+    \label{eq:ch2-dsr-symmetric-diff}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+由于需求到达完全由与策略动作解耦的外生工作负载种子生成，在同一评估单元 $b$ 下两策略面对完全一致的请求到达集合，故分母恒满足 $G_b^{(1)}=G_b^{(0)}=G_b>0$。当 $A_b^{(1)}>0$ 且 $A_b^{(0)}>0$ 时，将 $\bar{\eta}_b=(\eta_b^{(1)}+\eta_b^{(0)})/2$ 与 $\bar{\alpha}_b=(\alpha_b^{(1)}+\alpha_b^{(0)})/2$ 代入式~\eqref{eq:ch2-dsr-symmetric-diff} 右端并逐项展开：
+\begin{align*}
+    &\bar{\eta}_b\big(\alpha_b^{(1)}-\alpha_b^{(0)}\big)+\bar{\alpha}_b\big(\eta_b^{(1)}-\eta_b^{(0)}\big) \\
+    &\quad=\frac{\eta_b^{(1)}+\eta_b^{(0)}}{2}\big(\alpha_b^{(1)}-\alpha_b^{(0)}\big)
+      +\frac{\alpha_b^{(1)}+\alpha_b^{(0)}}{2}\big(\eta_b^{(1)}-\eta_b^{(0)}\big) \\
+    &\quad=\frac{1}{2}\Big(\alpha_b^{(1)}\eta_b^{(1)}-\alpha_b^{(0)}\eta_b^{(1)}+\alpha_b^{(1)}\eta_b^{(0)}-\alpha_b^{(0)}\eta_b^{(0)}\Big) \\
+    &\qquad+\frac{1}{2}\Big(\alpha_b^{(1)}\eta_b^{(1)}-\alpha_b^{(1)}\eta_b^{(0)}+\alpha_b^{(0)}\eta_b^{(1)}-\alpha_b^{(0)}\eta_b^{(0)}\Big) \\
+    &\quad=\alpha_b^{(1)}\eta_b^{(1)}-\alpha_b^{(0)}\eta_b^{(0)}
+      =\frac{A_b^{(1)}}{G_b}\cdot\frac{S_b^{(1)}}{A_b^{(1)}}-\frac{A_b^{(0)}}{G_b}\cdot\frac{S_b^{(0)}}{A_b^{(0)}}
+      =\frac{S_b^{(1)}-S_b^{(0)}}{G_b}=d_b,
+\end{align*}
+其中交叉乘积项 $\pm\frac{1}{2}\alpha_b^{(0)}\eta_b^{(1)}$ 与 $\pm\frac{1}{2}\alpha_b^{(1)}\eta_b^{(0)}$ 成对精确相消，第一项 $\bar{\eta}_b(\alpha_b^{(1)}-\alpha_b^{(0)})$ 度量前端空间覆盖接纳变化的主效应，第二项 $\bar{\alpha}_b(\eta_b^{(1)}-\eta_b^{(0)})$ 度量接纳后卸载与资源调度变化的主效应。至此，引理 2.3.1 证毕。
+\end{proof}
+在后续实验统计推断中，为严格消除同一训练随机种子或同一工作负载内多回合样本的聚类相关性\cite{agarwal2021deep}，本文统一以独立训练种子均值（第三章配对 $t$ 置信区间）或独立工作负载整群单元（第四、五章配对分块 Bootstrap 置信区间）对单元差值 $\{d_b\}_{b=1}^n$ 进行区间估计。
+
+为求解上述空地协同序贯控制问题，将多时隙闭环控制统一表示为有限时域部分可观测马尔可夫决策过程（POMDP / Dec-POMDP）\cite{sutton2018reinforcement,littman1994markov}。设时隙 $t\in\{0,\ldots,T-1\}$ 系统底层状态为 $s_t\in\mathcal{S}$，控制器（第三章为各无人机分散式 Actor，第五章为宏基站集中式候选级策略）依据可获取观测信息采样动作 $a_t\sim\pi_\theta(\cdot\mid o_t)$，环境按状态转移核 $P(s_{t+1}\mid s_t,a_t)$ 演化并反馈即时奖励 $r_t$。以折扣因子 $\gamma\in(0,1)$ 定义有限时域期望累计折扣回报目标：
+\begin{equation}
+    J(\theta)=\mathbb{E}_{\pi_\theta}\left[\sum_{t=0}^{T-1}\gamma^t r_t\right].
+    \label{eq:ch2-return}
+\end{equation}
+本文在线策略优化算法均以广义优势估计（GAE）\cite{schulman2015high}与近端策略优化（PPO / MAPPO）\cite{schulman2017proximal,yu2022surprising}为通用参数更新框架：利用参数化价值网络 $V_\phi$ 构造时序差分残差 $\delta_t=r_t+\gamma(1-d_t)V_\phi(s_{t+1})-V_\phi(s_t)$（$d_t\in\{0,1\}$ 为回合终止指示）及指数加权优势估计 $\widehat{A}_t=\sum_{l\ge 0}(\gamma\lambda_{\mathrm{GAE}})^l\big(\prod_{i=0}^{l-1}(1-d_{t+i})\big)\delta_{t+l}$，并通过新旧策略重要性概率比 $\rho_t(\theta)=\pi_\theta(a_t\mid o_t)/\pi_{\theta_{\mathrm{old}}}(a_t\mid o_t)$ 优化裁剪代理目标：
+\begin{equation}
+    L_{\mathrm{clip}}(\theta)=\mathbb{E}_{\pi_{\theta_{\mathrm{old}}}}\left[
+       \min\Big(\rho_t(\theta)\widehat{A}_t,\,
+       \operatorname{clip}\big(\rho_t(\theta),1-\varepsilon,1+\varepsilon\big)\widehat{A}_t\Big)\right].
+    \label{eq:ch2-ppo-clip}
+\end{equation}
+至于面向不同协议瓶颈的具体观测槽位扩展编码、上下层注意力/精简协同架构（第三章 3.3 节），以及跨时隙串联排队下的候选槽位置换同变双分支期望反馈网络、两轮规划蒸馏与共同随机数反事实辅助微调机制（第五章 5.3～5.4 节），将在后续各章结合具体控制问题专门建立。
+
+\section{本章小结}
+\label{sec:summary-chap02}
+
+本章建立了无人机集群空地协同计算系统的统一数学模型与双协议评价体系。首先，在明确旋翼平台额定续航窗口与高低层控制时间尺度分离假设的基础上，构建了二维服务区域、最近邻自然覆盖终端关联准则、离散机动防碰修复算子以及频段隔离等时分共享视距信道模型，并证明了安全间距约束下自然覆盖关联集合的互斥完备划分性质；随后，统一刻画了机载本地计算、邻机中继与宏基站回传三类执行路径，阐述了协议 I（单时隙批量等份共享与二元字典序评价）与协议 II（跨时隙持续 EDF 串联排队）的变量隔离演进逻辑；最后，给出了基于生成、接纳与按时完成三项计数的端到端截止期满足率（DSR）双因子精确分解性质、同源工作负载配对评价准则及序贯协同决策基础框架。

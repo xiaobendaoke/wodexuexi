@@ -179,6 +179,89 @@ def load_and_export():
             for arm in LABELS
         ],
     )
+    stage_val_dir = REPO_ROOT / "output/chapter5_dynamic_service_20261028/validation/queued_joint_rl_v2_20261106"
+    distill_rows = []
+    for round_idx in (1, 2):
+        stage_rec = read_json(stage_val_dir / f"distill_fit_r{round_idx}_complete.json")
+        by_arm_parent = {}
+        for item in stage_rec["records"]:
+            res = item["result"]
+            assert int(res["round"]) == round_idx
+            by_arm_parent[(res["arm"], int(res["parent"]))] = float(res["best_val_kl"])
+        for arm in ("joint_distilled", "decomposed_distilled", "joint_no_expectation_distilled"):
+            p_kls = [by_arm_parent[(arm, p)] for p in range(3)]
+            distill_rows.append(
+                dict(
+                    arm=arm,
+                    label=LABELS[arm],
+                    round=round_idx,
+                    mean_val_kl=float(np.mean(p_kls)),
+                    sem_val_kl=float(np.std(p_kls, ddof=1) / np.sqrt(3)),
+                    parent0_val_kl=p_kls[0],
+                    parent1_val_kl=p_kls[1],
+                    parent2_val_kl=p_kls[2],
+                )
+            )
+    csv_write(DATA / "distill_stage1_kl.csv", distill_rows)
+
+    rl_arms = list(curves["curves"].keys())
+    val_workloads = (941000, 941001, 941002)
+    reward_rows = []
+    for arm in rl_arms:
+        for it in range(5):
+            parent_net_rewards = []
+            parent_val_dsrs = []
+            for p in range(3):
+                ep_nets = []
+                ep_dsrs = []
+                for w in val_workloads:
+                    vrec = read_json(SOURCE / "rl_val" / f"iter_{it}" / arm / f"{p}_{w}.json")
+                    cnt = vrec["counts"]
+                    assert cnt["generated"] == cnt.get("success", 0) + cnt.get("expired", 0)
+                    net_rew = (
+                        cnt.get("success", 0)
+                        - 0.65 * cnt.get("expired", 0)
+                        - 0.05 * cnt.get("disconnect_events", 0)
+                    ) / 2.0
+                    ep_nets.append(float(net_rew))
+                    ep_dsrs.append(float(vrec["dsr"]))
+                parent_net_rewards.append(float(np.mean(ep_nets)))
+                parent_val_dsrs.append(float(np.mean(ep_dsrs)))
+            if it >= 1:
+                p_shaped = [
+                    float(read_json(SOURCE / "rl_curves" / f"iter_{it}_{arm}_{p}.json")["stats"]["mean_episode_reward"])
+                    for p in range(3)
+                ]
+                shaped_mean = float(np.mean(p_shaped))
+                shaped_sem = float(np.std(p_shaped, ddof=1) / np.sqrt(3))
+                cluster = "R1" if it in (1, 3) else "R2"
+            else:
+                p_shaped = ["", "", ""]
+                shaped_mean = ""
+                shaped_sem = ""
+                cluster = "init"
+            reward_rows.append(
+                dict(
+                    arm=arm,
+                    label=LABELS[arm],
+                    iteration=it,
+                    cumulative_episodes=it * 12,
+                    train_cluster=cluster,
+                    val_net_reward_mean=float(np.mean(parent_net_rewards)),
+                    val_net_reward_sem=float(np.std(parent_net_rewards, ddof=1) / np.sqrt(3)),
+                    val_net_reward_p0=parent_net_rewards[0],
+                    val_net_reward_p1=parent_net_rewards[1],
+                    val_net_reward_p2=parent_net_rewards[2],
+                    val_dsr_mean=float(np.mean(parent_val_dsrs)),
+                    train_shaped_reward_mean=shaped_mean,
+                    train_shaped_reward_sem=shaped_sem,
+                    train_shaped_reward_p0=p_shaped[0],
+                    train_shaped_reward_p1=p_shaped[1],
+                    train_shaped_reward_p2=p_shaped[2],
+                )
+            )
+    csv_write(DATA / "two_stage_reward_curves.csv", reward_rows)
+
     supplemental_files = [
         DATA / name
         for name in (
@@ -186,6 +269,8 @@ def load_and_export():
             "cf0_ablation_summary.csv",
             "peak_queue_evolution_955000.json",
             "stage_decision_cost.csv",
+            "distill_stage1_kl.csv",
+            "two_stage_reward_curves.csv",
         )
         if (DATA / name).exists()
     ]

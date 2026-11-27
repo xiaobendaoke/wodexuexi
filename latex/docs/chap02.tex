@@ -15,7 +15,7 @@
 \label{sec:ch2-swarm-levels}
 \label{subsec:mec-overview}
 
-考虑在水平尺度为 $L_{\mathrm{area}}\times L_{\mathrm{area}}$（本文主场景取 $700\times 700\,\mathrm{m}^2$）的二维目标服务区域内，部署由 $N$ 架机动几何参数同构而机载计算与缓存容量异构的旋翼无人机组成的空中边缘计算集群 $\mathcal{U}=\{1,2,\ldots,N\}$（主场景 $N=5$）、一座位于固定中心位置 $\mathbf{q}_{\mathrm{MBS}}=(350,350)\,\mathrm{m}$（天线架高 $H_{\mathrm{MBS}}=30\,\mathrm{m}$）的地面宏基站（MBS）以及 $M$ 个地面移动或时变需求用户终端（UE）集合 $\mathcal{I}=\{1,2,\ldots,M\}$（主场景 $M=100$）。系统在离散宏决策时隙 $t\in\{0,1,\ldots,T-1\}$ 上运行，单宏时隙持续时间为 $\tau=1.0\,\mathrm{s}$。图~\ref{fig:mec_architecture} 与图~\ref{fig:uav_scenarios} 分别给出了端—空—地三层协同移动边缘计算的空间几何约束与三类执行路径机制：地面终端产生具有严格截止期约束的计算请求，无人机集群同时承担空中移动接入点与异构边缘计算/缓存节点的双重职能，地面宏基站则提供高算力与全量程序库回传支撑\cite{chung2018swarm,shi2016edge,mao2017survey,abbas2018mobile,wang2020edge}。
+考虑在水平尺度为 $L_{\mathrm{area}}\times L_{\mathrm{area}}$（本文主场景取 $700\times 700\,\mathrm{m}^2$）的二维目标服务区域内，部署由 $N$ 架机动几何参数同构而机载计算与缓存容量异构的旋翼无人机组成的空中边缘计算集群 $\mathcal{U}=\{1,2,\ldots,N\}$（主场景 $N=5$）、一座位于固定中心位置 $\mathbf{q}_{\mathrm{MBS}}=(350,350)\,\mathrm{m}$（天线架高 $H_{\mathrm{MBS}}=30\,\mathrm{m}$）的地面宏基站（MBS）以及 $M$ 个地面移动或时变需求用户终端（UE）集合 $\mathcal{I}=\{1,2,\ldots,M\}$（主场景 $M=100$）。系统在离散宏决策时隙 $t\in\{0,1,\ldots,T-1\}$ 上运行，单宏时隙持续时间为 $\tau=1.0\,\mathrm{s}$。图~\ref{fig:mec_architecture} 与图~\ref{fig:uav_scenarios} 分别给出了端—空—地三层协同移动边缘计算的空间几何约束与三类执行路径机制：地面终端产生具有严格截止期约束的计算请求，无人机集群同时承担空中移动接入点与异构边缘计算/缓存节点的双重职能，地面宏基站则提供高算力与全量程序库回传支撑\cite{shi2016edge,mao2017survey,abbas2018mobile,wang2020edge,yu2020joint,wang2026ccah}。需说明的是，三层空地边缘协同架构与高仰角视距通信机理承袭自上述边缘计算与无人机无线网络共性建模范式，而区域尺度、覆盖/感知半径、安全间距、节点异构算力配置以及协议 I/II 的结算规则均为本文面向受控对比实验设定的统一系统协议。
 
 \begin{figure}[!htbp]
     \centering
@@ -215,7 +215,7 @@
 \label{sec:ch2-service-metrics}
 \label{subsec:mappo}
 
-为统一衡量空间自然覆盖接纳与后端计算卸载的整体服务质量，设单个评估单元内全体地面终端实际生成的服务请求总数为 $G$，经自然覆盖准则接纳的服务请求总数为 $A$，在截止时间前成功完成的服务请求总数为 $S$。当 $G>0$ 且 $A>0$ 时，端到端截止期满足率（DSR）定义为：
+在带硬截止期约束的边缘计算研究中，按时完成请求比例是衡量系统服务可靠性的关键指标\cite{zhan2021multiuav,nguyen2024deadline}。为在本文自然覆盖准入规则下统一衡量空间覆盖接纳与后端计算卸载的整体服务质量，设单个评估单元内全体地面终端实际生成的服务请求总数为 $G$（含未进入覆盖半径的请求），经自然覆盖准则接纳的服务请求总数为 $A$，在截止时间前成功完成的服务请求总数为 $S$。当 $G>0$ 且 $A>0$ 时，本文定义端到端截止期满足率（DSR）及其双因子分解为：
 \begin{equation}
     \mathrm{DSR}=\frac{S}{G}
     =\frac{A}{G}\cdot\frac{S}{A}
@@ -253,9 +253,9 @@
 \end{align*}
 其中交叉乘积项 $\pm\frac{1}{2}\alpha_b^{(0)}\eta_b^{(1)}$ 与 $\pm\frac{1}{2}\alpha_b^{(1)}\eta_b^{(0)}$ 成对精确相消，第一项 $\bar{\eta}_b(\alpha_b^{(1)}-\alpha_b^{(0)})$ 度量前端空间覆盖接纳变化的主效应，第二项 $\bar{\alpha}_b(\eta_b^{(1)}-\eta_b^{(0)})$ 度量接纳后卸载与资源调度变化的主效应。至此，引理 2.3.1 证毕。
 \end{proof}
-在后续实验统计推断中，为严格消除同一训练随机种子或同一工作负载内多回合样本的聚类相关性\cite{agarwal2021deep}，本文统一以独立训练种子均值（第三章配对 $t$ 置信区间）或独立工作负载整群单元（第四、五章配对分块 Bootstrap 置信区间）对单元差值 $\{d_b\}_{b=1}^n$ 进行区间估计。
+在后续实验统计推断中，本文依据共同随机数（CRN）配对仿真方差缩减原理\cite{kleijnen1988analyzing}使待比较算法共享同源外生工作负载随机流，并为严格消除同一训练随机种子或同一工作负载内多回合样本的聚类相关性\cite{agarwal2021deep}，统一以独立训练种子均值（第三章配对 $t$ 置信区间）或独立工作负载整群单元（第四、五章配对分块 Bootstrap 置信区间）对单元差值 $\{d_b\}_{b=1}^n$ 进行区间估计。
 
-为求解上述空地协同序贯控制问题，将多时隙闭环控制统一表示为有限时域部分可观测马尔可夫决策过程（POMDP / Dec-POMDP）\cite{sutton2018reinforcement,littman1994markov}。设时隙 $t\in\{0,\ldots,T-1\}$ 系统底层状态为 $s_t\in\mathcal{S}$，控制器（第三章为各无人机分散式 Actor，第五章为宏基站集中式候选级策略）依据可获取观测信息采样动作 $a_t\sim\pi_\theta(\cdot\mid o_t)$，环境按状态转移核 $P(s_{t+1}\mid s_t,a_t)$ 演化并反馈即时奖励 $r_t$。以折扣因子 $\gamma\in(0,1)$ 定义有限时域期望累计折扣回报目标：
+为求解上述空地协同序贯控制问题，将多时隙闭环控制统一表示为马尔可夫博弈框架下的有限时域部分可观测或分散式部分可观测马尔可夫决策过程（POMDP / Dec-POMDP）\cite{sutton2018reinforcement,littman1994markov,bernstein2002complexity}。设时隙 $t\in\{0,\ldots,T-1\}$ 系统底层状态为 $s_t\in\mathcal{S}$，控制器（第三章为各无人机分散式 Actor，第五章为宏基站集中式候选级策略）依据可获取观测信息采样动作 $a_t\sim\pi_\theta(\cdot\mid o_t)$，环境按状态转移核 $P(s_{t+1}\mid s_t,a_t)$ 演化并反馈即时奖励 $r_t$。以折扣因子 $\gamma\in(0,1)$ 定义有限时域期望累计折扣回报目标：
 \begin{equation}
     J(\theta)=\mathbb{E}_{\pi_\theta}\left[\sum_{t=0}^{T-1}\gamma^t r_t\right].
     \label{eq:ch2-return}

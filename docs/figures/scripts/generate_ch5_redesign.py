@@ -1,10 +1,12 @@
-"""第五章（跨时隙持续 EDF 排队、等变双分支蒸馏与 CRN 反事实微调）全新重设计图体系生成脚本（7 幅）。
+"""第五章（跨时隙持续 EDF 排队、等变双分支蒸馏与 CRN 反事实微调）全新重设计图体系生成脚本（8 幅）。
 
 严格基于冻结盲测确认数据源（只读，不启动任何本地训练或重评测）：
 - docs/figures/data/queued_joint_rl_20261106/confirmation_summary.csv
 - docs/figures/data/queued_joint_rl_20261106/confirmation_units.csv
 - docs/figures/data/queued_joint_rl_20261106/paired_dsr_effects.csv
 - docs/figures/data/queued_joint_rl_20261106/validation_curves.csv
+- docs/figures/data/queued_joint_rl_20261106/distill_stage1_kl.csv
+- docs/figures/data/queued_joint_rl_20261106/two_stage_reward_curves.csv
 - docs/figures/data/queued_joint_rl_20261106/cf0_ablation_summary.csv
 - docs/figures/data/queued_joint_rl_20261106/arrival_cohorts.csv
 - docs/figures/data/queued_joint_rl_20261106/stage_decision_cost.csv
@@ -20,6 +22,7 @@
 5. fig5_05_training_counterfactual_coupling
 6. fig5_06_cohort_peak_queue_dynamics
 7. fig5_07_decision_cost_pareto
+8. fig5_08_two_stage_reward_convergence
 """
 from __future__ import annotations
 
@@ -757,6 +760,199 @@ def build_fig5_07_decision_cost_pareto() -> dict[str, object]:
     )
 
 
+def build_fig5_08_two_stage_reward_convergence() -> dict[str, object]:
+    """图 5-8：阶段一两轮规划蒸馏损失收敛、全流程闭环净环境奖励跃升与阶段二同簇塑形回报演化。"""
+    kl_raw = _read_csv(DATA_DIR / "distill_stage1_kl.csv")
+    rw_raw = _read_csv(DATA_DIR / "two_stage_reward_curves.csv")
+
+    kl_by_arm: dict[str, dict[int, dict[str, float]]] = defaultdict(dict)
+    for r in kl_raw:
+        kl_by_arm[r["arm"]][int(r["round"])] = {
+            "mean": float(r["mean_val_kl"]),
+            "sem": float(r["sem_val_kl"]),
+        }
+
+    rw_by_arm: dict[str, dict[int, dict[str, float]]] = defaultdict(dict)
+    for r in rw_raw:
+        it = int(r["iteration"])
+        entry: dict[str, float] = {
+            "val_mean": float(r["val_net_reward_mean"]),
+            "val_sem": float(r["val_net_reward_sem"]),
+        }
+        if r["train_shaped_reward_mean"] != "":
+            entry["tr_mean"] = float(r["train_shaped_reward_mean"])
+            entry["tr_sem"] = float(r["train_shaped_reward_sem"])
+        rw_by_arm[r["arm"]][it] = entry
+
+    setup_redesign_style(8.0)
+    fig = plt.figure(figsize=(TEXTWIDTH_IN, 2.86))
+    gs = fig.add_gridspec(1, 3, left=0.096, right=0.976, bottom=0.205, top=0.770, wspace=0.46)
+    ax_a = fig.add_subplot(gs[0, 0])
+    ax_b = fig.add_subplot(gs[0, 1])
+    ax_c = fig.add_subplot(gs[0, 2])
+
+    # Panel (a): Stage I Two-Round DAgger Distillation Forward KL
+    style_redesign_axis(ax_a, grid="none")
+    add_panel_tag(ax_a, "(a)", y_offset_pt=26.0)
+    kl_specs = [
+        ("joint_distilled", "联合蒸馏", P["hero"], "-", "o", 1.55, -0.045),
+        ("decomposed_distilled", "去耦蒸馏", P["distilled"], "--", "s", 1.20, 0.0),
+        ("joint_no_expectation_distilled", "无期望蒸馏", P["ablation"], ":", "^", 1.20, 0.045),
+    ]
+    xa = np.array([1.0, 2.0])
+    for arm, lbl, col, ls, mk, lw, dx in kl_specs:
+        means = np.array([kl_by_arm[arm][1]["mean"], kl_by_arm[arm][2]["mean"]])
+        sems = np.array([kl_by_arm[arm][1]["sem"], kl_by_arm[arm][2]["sem"]])
+        ax_a.errorbar(
+            xa + dx,
+            means,
+            yerr=sems,
+            color=col,
+            ls=ls,
+            lw=lw,
+            marker=mk,
+            markersize=3.8,
+            elinewidth=0.75,
+            capsize=2.0,
+            capthick=0.75,
+            label=lbl,
+            zorder=4 if arm == "joint_distilled" else 3,
+        )
+    ax_a.text(1.50, 1.318, "联合: $1.52\\rightarrow 1.46$", fontsize=7.2, fontweight="bold", color=P["hero"], ha="center", va="bottom")
+    ax_a.legend(
+        loc="lower center",
+        bbox_to_anchor=(0.54, 1.01),
+        ncol=2,
+        fontsize=7.2,
+        frameon=False,
+        columnspacing=0.55,
+        handlelength=1.05,
+        handletextpad=0.25,
+        labelspacing=0.24,
+    )
+    ax_a.set_xlim(0.70, 2.30)
+    ax_a.set_ylim(1.29, 1.75)
+    ax_a.set_xticks([1, 2])
+    ax_a.set_xticklabels(["第1轮", "第2轮"], fontsize=7.4)
+    ax_a.set_yticks([1.35, 1.50, 1.65])
+    ax_a.set_xlabel("阶段 I：DAgger 蒸馏轮次")
+    ax_a.set_ylabel("教师前向 KL 散度")
+
+    # Panel (b): Full Two-Stage Lifecycle Closed-Loop Net Environment Reward R_env
+    style_redesign_axis(ax_b, grid="none")
+    add_panel_tag(ax_b, "(b)", y_offset_pt=26.0)
+    ax_b.add_patch(Rectangle((-1.28, 340.0), 1.28, 455.0, facecolor=P["dist_light"], alpha=0.50, edgecolor="none", zorder=1))
+    ax_b.plot([0.0, 0.0], [340.0, 795.0], color=P["border"], ls="--", lw=0.75, zorder=2)
+
+    prior_joint = rw_by_arm["joint_rl"][0]
+    prior_decomp = rw_by_arm["decomposed_rl"][0]
+    xs_ppo = np.array([0.0, 1.0, 2.0, 3.0, 4.0])
+
+    warm_specs = [
+        ("joint_rl_finetuned", prior_joint, "联合微调", P["hero"], "-", "o", 1.55, True),
+        ("decomposed_rl_finetuned", prior_decomp, "去耦微调", P["distilled"], "--", "s", 1.15, False),
+    ]
+    for arm, prior_pt, lbl, col, ls, mk, lw, show_band in warm_specs:
+        # Stage I jump (-1 -> 0)
+        y_jump = np.array([prior_pt["val_mean"], rw_by_arm[arm][0]["val_mean"]])
+        ax_b.plot([-1.0, 0.0], y_jump, color=col, ls=":", lw=1.15, zorder=3)
+        ax_b.scatter([-1.0], [prior_pt["val_mean"]], marker=mk, s=14, facecolor="white", edgecolor=col, linewidth=0.9, zorder=4)
+        # Stage II PPO fine-tuning (0..4)
+        means = np.array([rw_by_arm[arm][k]["val_mean"] for k in range(5)])
+        sems = np.array([rw_by_arm[arm][k]["val_sem"] for k in range(5)])
+        if show_band:
+            ax_b.fill_between(xs_ppo, means - sems, means + sems, color=col, alpha=0.15, edgecolor="none", zorder=2)
+        ax_b.plot(xs_ppo, means, color=col, ls=ls, lw=lw, marker=mk, markersize=3.8, label=lbl, zorder=4)
+
+    cold_specs = [
+        ("joint_rl", "联合冷启", P["comparator"], "-", "^", 1.25, True),
+        ("decomposed_rl", "去耦冷启", P["muted"], ":", "d", 1.10, False),
+    ]
+    for arm, lbl, col, ls, mk, lw, show_band in cold_specs:
+        means = np.array([rw_by_arm[arm][k]["val_mean"] for k in range(5)])
+        sems = np.array([rw_by_arm[arm][k]["val_sem"] for k in range(5)])
+        if show_band:
+            ax_b.fill_between(xs_ppo, means - sems, means + sems, color=col, alpha=0.14, edgecolor="none", zorder=2)
+        ax_b.plot(xs_ppo, means, color=col, ls=ls, lw=lw, marker=mk, markersize=3.6, label=lbl, zorder=3)
+
+    ax_b.text(-0.65, 760.0, "阶段I", fontsize=7.2, color=P["distilled"], ha="center", va="center")
+    ax_b.text(2.15, 590.0, "蒸馏 $+288.1$", fontsize=7.2, color=P["distilled"], ha="center", va="center")
+    ax_b.text(2.15, 515.0, "微调 $+62.6$", fontsize=7.2, fontweight="bold", color=P["hero"], ha="center", va="center")
+    ax_b.legend(
+        loc="lower center",
+        bbox_to_anchor=(0.54, 1.01),
+        ncol=2,
+        fontsize=7.2,
+        frameon=False,
+        columnspacing=0.55,
+        handlelength=1.05,
+        handletextpad=0.25,
+        labelspacing=0.24,
+    )
+    ax_b.set_xlim(-1.35, 4.30)
+    ax_b.set_ylim(330.0, 815.0)
+    ax_b.set_xticks([-1, 0, 1, 2, 3, 4])
+    ax_b.set_xticklabels(["先验", "0", "1", "2", "3", "4"], fontsize=7.2)
+    ax_b.set_yticks([400, 500, 600, 700, 800])
+    ax_b.set_xlabel("训练阶段与 PPO 更新轮次")
+    ax_b.set_ylabel("闭环回合净奖励 $R_{\\mathrm{env}}$")
+
+    # Panel (c): Stage II Online Rollout Shaped Return Grouped by Homogeneous Clusters R1 & R2
+    style_redesign_axis(ax_c, grid="none")
+    add_panel_tag(ax_c, "(c)", y_offset_pt=26.0)
+    ax_c.plot([-0.28, 3.08], [0.0, 0.0], color=P["crimson"], ls=":", lw=0.80, zorder=1)
+    ax_c.plot([1.40, 1.40], [-205.0, 295.0], color=P["grid"], ls="--", lw=0.75, zorder=1)
+
+    tr_specs = [
+        ("joint_rl_finetuned", "联合微调", P["hero"], "-", "o", 1.50, True),
+        ("decomposed_rl_finetuned", "去耦微调", P["distilled"], "--", "s", 1.15, False),
+        ("joint_rl", "联合冷启", P["comparator"], "-", "^", 1.25, True),
+        ("decomposed_rl", "去耦冷启", P["muted"], ":", "d", 1.10, False),
+    ]
+    x_r1 = np.array([0.0, 0.85])
+    x_r2 = np.array([1.95, 2.80])
+    for arm, lbl, col, ls, mk, lw, show_band in tr_specs:
+        m_r1 = np.array([rw_by_arm[arm][1]["tr_mean"], rw_by_arm[arm][3]["tr_mean"]])
+        s_r1 = np.array([rw_by_arm[arm][1]["tr_sem"], rw_by_arm[arm][3]["tr_sem"]])
+        m_r2 = np.array([rw_by_arm[arm][2]["tr_mean"], rw_by_arm[arm][4]["tr_mean"]])
+        s_r2 = np.array([rw_by_arm[arm][2]["tr_sem"], rw_by_arm[arm][4]["tr_sem"]])
+        if show_band:
+            ax_c.fill_between(x_r1, m_r1 - s_r1, m_r1 + s_r1, color=col, alpha=0.14, edgecolor="none", zorder=2)
+            ax_c.fill_between(x_r2, m_r2 - s_r2, m_r2 + s_r2, color=col, alpha=0.14, edgecolor="none", zorder=2)
+        ax_c.plot(x_r1, m_r1, color=col, ls=ls, lw=lw, marker=mk, markersize=3.6, label=lbl, zorder=3)
+        ax_c.plot(x_r2, m_r2, color=col, ls=ls, lw=lw, marker=mk, markersize=3.6, zorder=3)
+
+    ax_c.text(0.425, 266.0, "簇 R1", fontsize=7.2, color=P["ink"], ha="center", va="bottom")
+    ax_c.text(2.375, 266.0, "簇 R2", fontsize=7.2, color=P["ink"], ha="center", va="bottom")
+    ax_c.legend(
+        loc="lower center",
+        bbox_to_anchor=(0.54, 1.01),
+        ncol=2,
+        fontsize=7.2,
+        frameon=False,
+        columnspacing=0.55,
+        handlelength=1.05,
+        handletextpad=0.25,
+        labelspacing=0.24,
+    )
+    ax_c.set_xlim(-0.32, 3.12)
+    ax_c.set_ylim(-215.0, 308.0)
+    ax_c.set_xticks([0.0, 0.85, 1.95, 2.80])
+    ax_c.set_xticklabels(["轮1", "轮3", "轮2", "轮4"], fontsize=7.2)
+    ax_c.set_yticks([-200, -100, 0, 100, 200])
+    ax_c.set_xlabel("同分布训练簇内 PPO 轮次")
+    ax_c.set_ylabel("采样塑形回报 $\\hat{R}_{\\mathrm{shape}}$")
+
+    return export_redesign_figure(
+        fig,
+        "fig5_08_two_stage_reward_convergence",
+        repo_root=REPO_ROOT,
+        output_dirs=OUT_DIRS,
+        qa_dir=QA_DIR,
+        axes=[ax_a, ax_b, ax_c],
+    )
+
+
 def main() -> None:
     results = [
         build_fig5_01_burst_tandem_edf(),
@@ -766,6 +962,7 @@ def main() -> None:
         build_fig5_05_training_counterfactual_coupling(),
         build_fig5_06_cohort_peak_queue_dynamics(),
         build_fig5_07_decision_cost_pareto(),
+        build_fig5_08_two_stage_reward_convergence(),
     ]
     print(json.dumps(results, ensure_ascii=False, indent=2))
 
