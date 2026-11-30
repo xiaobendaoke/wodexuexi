@@ -14,26 +14,25 @@
 
 需强调的是，本文不采用部分简化模型中的全区域无条件关联假设替代自然覆盖。无条件关联允许覆盖半径之外的终端直接接入最近无人机，从问题定义上消除了“空间未接纳”这一前端失败模式。在本章的自然覆盖协议下，未覆盖服务请求严格计入 DSR 分母 $G$ 而不进入下层卸载集合，上层轨迹控制必须通过后续时隙的受限机动改善空间覆盖，而不能依赖评估器越界补足接入。
 
-\section{协议 I 建模增量与预接纳观测盲区分析}
+\section{单时隙服务机制与预接纳观测盲区分析}
 \label{sec:system-model}
 \label{sec:upper-problem}
 
-\subsection{协议 I 下的单步决策时序与动作映射}
+\subsection{单时隙服务决策时序与动作映射}
 \label{sec:ch3-swarm-planning}
 \label{sec:network-trajectory-model}
 \label{sec:ch3-motion-repair}
 \label{sec:slot-timeline}
 \label{sec:channel-model}
 
-本章沿用第二章 2.2 节建立的空地协同几何与通信模型（式~\eqref{eq:ch2-sensing-neighbors}～式~\eqref{eq:ch2-link-rate}）：无人机集合 $\mathcal{U}=\{1,\ldots,N\}$（$N=5$）与固定于 $(350,350,30)\,\mathrm{m}$ 的地面宏基站协同服务地面移动终端集合 $\mathcal{I}=\{1,\ldots,M\}$（$M=100$）。各终端遵循随机航点移动模型（单步位移上限 $15\,\mathrm{m}$，其中 $85\%$ 围绕两个半径 $100\,\mathrm{m}$、中心间距不小于 $400\,\mathrm{m}$ 的任务热点分布，其余 $15\%$ 散布全场）。按式~\eqref{eq:ch2-natural-association} 的最近邻自然覆盖关联规则（物理覆盖半径 $R_c=100\,\mathrm{m}$，平局按无人机编号最小打破），由引理 2.2.1 可知最小安全间距 $d_{\min}=200\,\mathrm{m}=2R_c$ 保证了各机关联集合 $\{\mathcal{U}_u(t)\}_{u=1}^N$ 严格互不相交；处于全体覆盖圆盘之外的终端（$u_m(t)=\varnothing$）当步计算请求计入生成总数 $G$ 但不进入已接纳集合 $A$。机载邻机发现与预接纳需求感知半径设为 $R_s=460\,\mathrm{m}$。图~\ref{fig:ch3-overview} 给出了双热点非均匀分布下的多机自然覆盖盲区与单机 $R_c/R_s$ 几何嵌套关系：扩大感知半径仅丰富上层策略输入而绝不放宽 $100\,\mathrm{m}$ 物理接入条件。
+本章沿用第二章 2.2 节建立的空地协同几何与通信模型（式~\eqref{eq:ch2-sensing-neighbors}～式~\eqref{eq:ch2-link-rate}）：无人机集合 $\mathcal{U}=\{1,\ldots,N\}$（$N=5$）与固定于 $(350,350,30)\,\mathrm{m}$ 的地面宏基站协同服务地面移动终端集合 $\mathcal{I}=\{1,\ldots,M\}$（$M=100$）。各终端遵循随机航点移动模型（单步位移上限 $15\,\mathrm{m}$，其中 $85\%$ 围绕两个半径 $100\,\mathrm{m}$、中心间距不小于 $400\,\mathrm{m}$ 的任务热点分布，其余 $15\%$ 散布全场）。按式~\eqref{eq:ch2-natural-association} 的最近邻自然覆盖关联规则（物理覆盖半径 $R_c=100\,\mathrm{m}$，平局按无人机编号最小打破），由引理 2.2.1 可知最小安全间距 $d_{\min}=200\,\mathrm{m}=2R_c$ 保证了各机关联集合 $\{\mathcal{U}_u(t)\}_{u=1}^N$ 严格互不相交；处于全体覆盖圆盘之外的终端（$u_m(t)=\varnothing$）当步计算请求计入生成总数 $G$ 但不进入已接纳集合 $A$。机载邻机发现与预接纳需求感知半径设为 $R_s=460\,\mathrm{m}$。图~\ref{fig:ch3-overview}(a) 概括了双热点非均匀分布下覆盖圈外未接纳需求在原始仅关联观测中引发的输入混叠与结构性零雅可比截断机理（详见定理 3.2.1），图~\ref{fig:ch3-overview}(b) 则给出后续提出的固定 $30$ 槽扩展观测重构框架（扩大感知半径 $R_s=460\,\mathrm{m}$ 仅丰富上层策略输入而绝不放宽 $100\,\mathrm{m}$ 物理接入条件，详见引理 3.3.1）。
 
 \begin{figure}[!htbp]
     \centering
     \includegraphics[width=\textwidth]{../docs/figures/fig3_01_observation_aliasing.pdf}
-    \bicaption{双热点自然覆盖盲区、感知几何嵌套与预接纳扩展观测槽位重构示意}{Schematic of dual-hotspot natural-coverage blind zones, sensing geometry, and pre-admission extended-observation slot reconstruction}
+    \bicaption{双热点预接纳观测混叠盲区与固定 30 槽扩展观测重构示意}{Schematic of dual-hotspot pre-admission observation aliasing blind zones and fixed 30-slot extended-observation reconstruction}
     \label{fig:ch3-overview}
     \label{fig:ch3-obs-compare}
-    \sysufignote{（a）$700\times 700\,\mathrm{m}^2$ 服务区内双热点分布下的互斥物理覆盖域（$R_c=100\,\mathrm{m}$，$d_{\min}=200\,\mathrm{m}$）、感知域（$R_s=460\,\mathrm{m}$）与覆盖圈外未接纳漏失；（b）原始仅关联观测对圈外需求的零梯度截断（$\partial\Phi_u^{\mathrm{assoc}}/\partial\mathbf{w}_m=\mathbf{0}$）与保持 $30$ 槽及 $295$ 维不变的距离优先扩展观测填充规则。}
 \end{figure}
 
 在上层动作执行侧，无人机 $u$ 的原始二维高斯采样动作 $\mathbf{z}_u\in\mathbb{R}^2$ 先逐坐标截断为 $\mathbf{a}_u=\operatorname{clip}(\mathbf{z}_u,-1,1)$，再经径向饱和映射转化为期望水平位移：
@@ -46,7 +45,7 @@
 \end{equation}
 其中 $\epsilon_0=10^{-9}$；因逐坐标截断点 $(1,1)$ 的欧氏模长为 $\sqrt{2}>1$，式~\eqref{eq:ch3-radial-action} 保证了单步建议位移严格不超过 $v_{\max}\tau=15\,\mathrm{m}$。随后由第二章 2.2.2 节定义的交替投影与冲突悬停回退算子 $\mathcal{E}$ 将建议位置修复至安全可行域 $\mathcal{Q}=[50\,\mathrm{m},650\,\mathrm{m}]^2$（至多迭代 $40$ 轮，机间距容差 $10^{-3}\,\mathrm{m}$），并记录越界与防碰修复触发标记用于个体违例惩罚。
 
-图~\ref{fig:ch3-timeline}(a) 给出了协议 I 单时隙内的因果决策与结算时序。环境在进入步进后先冻结移动前几何 $\mathbf{q}(t)$ 与二值缓存状态 $\mathbf{h}(t)$，解析当步全部已接纳服务请求的卸载目标 $\mathbf{b}(t)$ 并按移动前信道结算完整传输与计算时延 $\{T_m(t)\}$（单任务时延与截止期 $D_m\in[0.65,2.10]\,\mathrm{s}$ 可超过 $\tau=1.0\,\mathrm{s}$，当步直接判定 $T_m(t)\leq D_m$ 而不跨步保留队列，跨时隙持续排队由第五章协议 II 专门研究）；结算完毕后方才应用修复后的上层位移推进至 $\mathbf{q}(t+1)$，进而提交缓存更新、推进终端航点移动并生成下一时隙请求。由此形成两层动作的时间尺度分工：
+图~\ref{fig:ch3-timeline} 顶栏给出了协议 I 单时隙内的因果决策与结算时序。环境在进入步进后先冻结移动前几何 $\mathbf{q}(t)$ 与二值缓存状态 $\mathbf{h}(t)$，解析当步全部已接纳服务请求的卸载目标 $\mathbf{b}(t)$ 并按移动前信道结算完整传输与计算时延 $\{T_m(t)\}$（单任务时延与截止期 $D_m\in[0.65,2.10]\,\mathrm{s}$ 可超过 $\tau=1.0\,\mathrm{s}$，当步直接判定 $T_m(t)\leq D_m$ 而不跨步保留队列，跨时隙持续排队由第五章协议 II 专门研究）；结算完毕后方才应用修复后的上层位移推进至 $\mathbf{q}(t+1)$，进而提交缓存更新、推进终端航点移动并生成下一时隙请求。由此形成两层动作的时间尺度分工：
 \begin{equation}
  \mathbf b(t)\longrightarrow\{T_m(t)\},\qquad
  \mathbf a(t)\longrightarrow\mathbf q(t+1)
@@ -64,7 +63,7 @@
 \end{equation}
 需区分接入带宽分母 $n_u^{\mathrm{assoc}}(t)$ 与第二章式~\eqref{eq:ch2-shared-computation} 的机载计算并发分母 $N_u(t)$：前者统计关联至本机的全部服务与内容终端且不随计算卸载改变，后者仅统计最终在本机执行计算的服务请求数。式~\eqref{eq:edge-rate} 直接揭示了空间接纳扩张与后端质量的内生张力——无人机移向热点增大 $n_u^{\mathrm{assoc}}(t)$ 时，单终端上行速率成反比稀释，若新增服务任务继续留存本机还会推高 $N_u(t)$。
 
-\subsection{异构业务生成、执行路径与动态缓存演化}
+\subsection{异构业务生成与动态缓存演化模型}
 \label{sec:request-battery-model}
 \label{sec:ch3-service-paths}
 \label{sec:ch3-cache-dynamics}
@@ -128,7 +127,7 @@
  \label{eq:ch3-cache-belief}
 \end{equation}
 
-\subsection{评价口径补充与预接纳观测盲区理论分析}
+\subsection{预接纳需求观测盲区机理分析}
 \label{sec:dsr-decomposition}
 \label{sec:denominator-boundary}
 \label{sec:fairness-model}
@@ -175,12 +174,12 @@
 故式~\eqref{eq:ch3-aliasing-theorem} 对任意 $m\in\mathcal{U}_{\mathrm{uncov}}(s_t)$ 恒成立。至此，定理 3.2.1 证毕。
 \end{proof}
 
-定理 3.2.1 刻画了原始已关联观测下的输入混叠机理：式~\eqref{eq:ch3-aliasing-theorem} 表明单步对数策略得分函数对当前圈外终端坐标的局部偏导恒为零；在完整策略梯度期望 $\mathbb{E}[\nabla_\theta\log\pi_\theta(\mathbf{z}_u\mid o_u^{\mathrm{assoc}})A_{u,t}]$ 中，尽管优势项 $A_{u,t}$ 受后续未覆盖惩罚影响而非零，但所有映射到同一局部观测等价类 $\{s_t:\Phi_u^{\mathrm{assoc}}(s_t)=o_u^{\mathrm{assoc}}\}$ 的相异圈外热点构型共享完全相同的得分方向 $\nabla_\theta\log\pi_\theta(\mathbf{z}_u\mid o_u^{\mathrm{assoc}})$，参数更新仅能对等价类内优势取条件平均，而无法根据当拍特定未覆盖热点的瞬时方位自适应转向。
+定理 3.2.1 刻画了原始已关联观测下的输入混叠机理（见图~\ref{fig:ch3-overview}(a)）：式~\eqref{eq:ch3-aliasing-theorem} 表明单步对数策略得分函数对当前圈外终端坐标的局部偏导恒为零；在完整策略梯度期望 $\mathbb{E}[\nabla_\theta\log\pi_\theta(\mathbf{z}_u\mid o_u^{\mathrm{assoc}})A_{u,t}]$ 中，尽管优势项 $A_{u,t}$ 受后续未覆盖惩罚影响而非零，但所有映射到同一局部观测等价类 $\{s_t:\Phi_u^{\mathrm{assoc}}(s_t)=o_u^{\mathrm{assoc}}\}$ 的相异圈外热点构型共享完全相同的得分方向 $\nabla_\theta\log\pi_\theta(\mathbf{z}_u\mid o_u^{\mathrm{assoc}})$，参数更新仅能对等价类内优势取条件平均，而无法根据当拍特定未覆盖热点的瞬时方位自适应转向。
 
-\section{需求感知协同轨迹规划方法}
+\section{考虑未覆盖需求感知的协同轨迹规划方法设计}
 \label{sec:upper-dec-pomdp}
 
-\subsection{Dec-POMDP 协同决策建模}
+\subsection{分散式部分可观测协同决策建模}
 \label{sec:dec-pomdp-motivation}
 \label{sec:upper-reward}
 
@@ -202,7 +201,7 @@
 \end{equation}
 关于式~\eqref{eq:ch3-two-action-timing} 与式~\eqref{eq:ch3-final-reward} 之间的跨步信用分配机理需特别说明：由于时隙 $t$ 的业务结算发生在移动前位置 $\mathbf{q}(t)$ 上，当步奖励中的局部违例项即时惩罚不安全的动作提议，而轨迹动作 $\mathbf{z}_{u,t}$ 通过更新 $\mathbf{q}(t+1)$ 改善覆盖接纳的长期收益，则经由广义优势估计（GAE，见下文式~\eqref{eq:gae}）中的一步及多步折扣时序差分项 $\gamma\delta_{u,t+1}+(\gamma\lambda_{\mathrm{GAE}})\delta_{u,t+2}+\cdots$ 回传至当前动作梯度。此外，训练奖励综合了公平性、惩罚时延与回传负载，不等同于单一 DSR 指标，因此实验部分同步报告 DSR、$\alpha$、$\eta$、两类时延及 Jain 公平性。
 
-\subsection{预接纳需求观测扩展机制}
+\subsection{感知域未覆盖需求观测扩展设计}
 \label{sec:obs-action}
 \label{sec:coverage-observation}
 \label{sec:obs-motivation}
@@ -295,11 +294,11 @@
 
 例如，当本机当前关联 $12$ 个终端且 $460\,\mathrm{m}$ 感知范围内另有 $25$ 个未覆盖终端时，原观测包含 $12$ 个有效槽与 $18$ 个全零空槽；扩展观测则在完整保留前 $12$ 个已关联终端槽的基础上，按由近及远顺序填入最近的 $18$ 个未覆盖终端，同时保持上层 Actor/Critic 参数量与下层仅处理真实自然接纳服务集合 $\mathcal{A}_u^{\mathrm{srv}}(t)$ 的物理边界完全不变。
 
-\subsection{多头注意力网络与协同决策架构}
+\subsection{多头注意力分层协同决策网络设计}
 \label{sec:attention-mappo}
 \label{sec:attention-structure}
 
-图~\ref{fig:ch3-architecture}(b) 展示了协议 I 下上层 Attention-MAPPO（$295$ 维预接纳扩展局部观测与 $8$ 头交叉注意力）与下层受约束卸载 MAPPO（$1405$ 维请求级观测、$7$ 维离散卸载动作质量掩码及自适应违例乘子 $\lambda_{\mathrm{dsr}},\lambda_{\mathrm{mbs}}$）在单时隙物理环境中的上下层协同决策与训练结构。在上层 Actor 网络中，自身状态（$77$ 维）、邻机槽位（每槽 $2$ 维）与终端槽位（每槽 $7$ 维）分别经由独立线性映射、层归一化（LayerNorm）与 ReLU 激活编码为 $64$ 维特征嵌入。随后以自身嵌入 $\mathbf{e}_u\in\mathbb{R}^{64}$ 作为查询向量，分别对非空邻机嵌入集合与非空终端嵌入集合执行 $8$ 头缩放点积交叉注意力（每头子空间维度 $d_h=64/8=8$）：
+图~\ref{fig:ch3-architecture} 下半部分展示了协议 I 下上层 Attention-MAPPO（$295$ 维预接纳扩展局部观测与 $8$ 头交叉注意力）与下层受约束卸载 MAPPO（$1405$ 维请求级观测、仅处理真实自然接纳服务集合 $\mathcal{A}_u^{\mathrm{srv}}(t)$、$7$ 维离散卸载动作质量掩码及自适应违例乘子 $\lambda_{\mathrm{dsr}},\lambda_{\mathrm{mbs}}$）在单时隙物理环境中的集中式训练分散式执行（CTDE）结构（图中实线代表单步在线推理闭环，虚线代表训练期价值估计与乘子更新）。在上层 Actor 网络中，自身状态（$77$ 维）、邻机槽位（每槽 $2$ 维）与终端槽位（每槽 $7$ 维）分别经由独立线性映射、层归一化（LayerNorm）与 ReLU 激活编码为 $64$ 维特征嵌入。随后以自身嵌入 $\mathbf{e}_u\in\mathbb{R}^{64}$ 作为查询向量，分别对非空邻机嵌入集合与非空终端嵌入集合执行 $8$ 头缩放点积交叉注意力（每头子空间维度 $d_h=64/8=8$）：
 \begin{equation}
  \mathbf Q_u^h=\mathbf e_uW_Q^h,\quad
  \mathbf K_i^h=\mathbf e_iW_K^h,\quad
@@ -319,12 +318,11 @@
     \bicaption{协议 I 单时隙因果结算时序与上下层协同 CTDE 网络结构}{Single-slot causal execution timeline and hierarchical CTDE architecture under Protocol I}
     \label{fig:ch3-timeline}
     \label{fig:ch3-architecture}
-    \sysufignote{（a）单时隙移动前冻结几何下的请求批量结算与移动后轨迹推进时序；（b）上层 $8$ 头交叉注意力轨迹规划与下层无注意力精简受约束卸载 MAPPO 的集中式训练分散式执行（CTDE）闭环结构，下层仅处理真实自然接纳服务集合 $\mathcal{A}_u^{\mathrm{srv}}(t)$。}
 \end{figure}
 
 集中式 Critic 网络在训练阶段接收全部五架无人机的联合观测张量 $\mathbf{o}_t\in\mathbb{R}^{N\times 295}$：先将每架无人机的 $295$ 维局部观测独立编码为 $64$ 维智能体嵌入，再在 $N=5$ 个智能体嵌入之间执行屏蔽自身对角项的 $8$ 头智能体间自注意力，将自身嵌入与他机聚合上下文拼接为 $128$ 维特征后，经两层价值头（$128\to 64\to 1$）输出各无人机的集中式状态价值估计 $V_{\phi,u}(\mathbf{o}_t)$。
 
-\subsection{Attention-MAPPO 训练与下层卸载网络配置}
+\subsection{双层策略协同训练与下层卸载配置}
 \label{sec:ppo-training}
 
 上层 Actor 输出二维高斯均值 $\boldsymbol{\mu}_\theta(o_u)=\tanh(W\mathbf{f}_u+\mathbf{b})\in(-1,1)^2$，并维护两个与状态无关的可学习对数标准差参数（截断于 $[-20,2]$，即 $\boldsymbol{\sigma}=\exp(\operatorname{clip}(\log\boldsymbol{\sigma},-20,2))$）。训练阶段原始连续动作服从对角高斯分布：
@@ -490,7 +488,7 @@
 \end{equation}
 以下分三个仿真案例依次报告原始已关联观测下的分层架构基准筛选与失败瓶颈诊断、预接纳观测扩展的探索与独立确认主对比、以及接纳—完成率配对解耦与空间轨迹验证结果。
 
-\subsection{关联终端观测下的分层架构基准对比与瓶颈诊断}
+\subsection{分层架构基准对比与瓶颈诊断仿真}
 \label{sec:bottleneck}
 
 首先在原始仅含已关联终端观测（$\Phi_u^{\mathrm{assoc}}$）下开展分层网络架构基准筛选与失败来源定量诊断。表~\ref{tab:ch3-baseline-arch} 汇总了 $5$ 个训练种子（$\{42,84,126,168,210\}$）$\times$ $10$ 个工作负载种子（共 $50$ 个配对评估单元）上完整双注意力分层模型（上下层均启用自注意力）与“上层关系注意力 + 下层无注意力精简 MAPPO”模型的全面配对比较。
@@ -516,19 +514,18 @@
     \sysutabnote{$^{\mathrm{a}}$ 基于 $5$ 个训练种子 $\times$ $10$ 个配对工作负载（$50$ 个评估单元），置信区间由训练种子与工作负载双向交叉配对 Bootstrap 给出。}
 \end{table}
 
-由表~\ref{tab:ch3-baseline-arch} 与图~\ref{fig:ch3-failure}(a) 可见，下层精简 MAPPO 架构的平均 DSR 达到 $0.2507$，显著高于原完整双注意力架构的 $0.2390$（净提升 $+1.16$ 个百分点，交叉 Bootstrap $95\%$ 置信区间 $[+0.43,+1.99]$ 个百分点严格大于零）。分解指标揭示了上下层协同共演化机制的作用：在上下层同步更新的非平稳训练过程中，去除下层 $100$ 槽请求间注意力与 $7025$ 维跨机价值拼接显著降低了下层策略与价值估计的更新波动，并适度提高了高算力宏基站的分流利用率（$\rho_{\mathrm{MBS}}^{\mathrm{low}}$ 由 $3.92\%$ 增至 $6.60\%$），使上层轨迹策略得以在更稳定的后端反馈下探索高密度区域，将自然接纳率 $\alpha$ 由 $48.46\%$ 提升至 $52.19\%$（$+3.73$ 个百分点），而在接纳后完成率 $\eta$ 上的差异（$-1.21$ 个百分点）跨零不显著。为避免与较弱基线对比高估后续观测改进收益，本章将表现更优的“上层注意力 + 下层精简 MAPPO”确立为原始观测强基线。
+由表~\ref{tab:ch3-baseline-arch} 与图~\ref{fig:ch3-failure}(a)（细灰线对应 $5$ 个独立训练种子的逐种子配对变化，粗黑线为总体均值，上方标注双向交叉 Bootstrap $95\%$ 置信区间）可见，下层精简 MAPPO 架构的平均 DSR 达到 $0.2507$，显著高于原完整双注意力架构的 $0.2390$（净提升 $+1.16$ 个百分点，交叉 Bootstrap $95\%$ 置信区间 $[+0.43,+1.99]$ 个百分点严格大于零）。分解指标揭示了上下层协同共演化机制的作用：在上下层同步更新的非平稳训练过程中，去除下层 $100$ 槽请求间注意力与 $7025$ 维跨机价值拼接显著降低了下层策略与价值估计的更新波动，并适度提高了高算力宏基站的分流利用率（$\rho_{\mathrm{MBS}}^{\mathrm{low}}$ 由 $3.92\%$ 增至 $6.60\%$），使上层轨迹策略得以在更稳定的后端反馈下探索高密度区域，将自然接纳率 $\alpha$ 由 $48.46\%$ 提升至 $52.19\%$（$+3.73$ 个百分点），而在接纳后完成率 $\eta$ 上的差异（$-1.21$ 个百分点）跨零不显著。为避免与较弱基线对比高估后续观测改进收益，本章将表现更优的“上层注意力 + 下层精简 MAPPO”确立为原始观测强基线。
 
-进一步在探索性诊断批次（表~\ref{tab:ch3-protocol} 左列的 $5$ 个探索训练种子 $\{2767,\allowbreak 3191,\allowbreak 3623,\allowbreak 4081,\allowbreak 4597\}\times 5$ 个探索工作负载 $\{1433,\allowbreak 1471,\allowbreak 1511,\allowbreak 1553,\allowbreak 1601\}$，共 $25$ 个评估单元，严格独立于确认集）上对强基线的请求结局进行穷尽拆解，结果如图~\ref{fig:ch3-failure}(b) 所示。在该诊断批次中，强基线平均 DSR 为 $0.2396$，自然接纳率为 $47.87\%$；因处于全部无人机 $100\,\mathrm{m}$ 覆盖圆盘之外而未被接纳的服务请求占全部生成请求的 $52.13\%$，占全部失败服务请求（$G-S$）的 $68.55\%$。与此同时，从该批次的 $5$ 个训练种子与 $2$ 个代表性工作负载（$1433,1511$）首回合等距时隙 $\{100,300,500,700,900\}$ 抽取 $50$ 个冻结快照（累计生成 $1540$ 个服务请求、接纳 $658$ 个、未覆盖 $882$ 个），在保持前端覆盖不变的前提下执行至多两步单请求最佳改善局部搜索：按时完成数在原质量掩码候选域下由 $339$ 增至 $396$（占快照生成数的 $+3.70$ 个百分点），在硬物理可行域下增至 $403$（$+4.16$ 个百分点）。上述定量诊断证实：一方面，超过三分之二的服务失败发生在前端空间准入之前，打通上层未覆盖需求感知盲区是提升端到端 DSR 的首要抓手；另一方面，已接纳批次内部确实客观存在跨机协同重分配余量（将在第四章专门深入求解）。
+进一步在探索性诊断批次（表~\ref{tab:ch3-protocol} 左列的 $5$ 个探索训练种子 $\{2767,\allowbreak 3191,\allowbreak 3623,\allowbreak 4081,\allowbreak 4597\}\times 5$ 个探索工作负载 $\{1433,\allowbreak 1471,\allowbreak 1511,\allowbreak 1553,\allowbreak 1601\}$，共 $25$ 个评估单元，严格独立于确认集）上对强基线的请求结局进行穷尽拆解，结果如图~\ref{fig:ch3-failure}(b) 所示。在该诊断批次中，强基线平均 DSR 为 $0.2396$，自然接纳率为 $47.87\%$；因处于全部无人机 $100\,\mathrm{m}$ 覆盖圆盘之外而未被接纳的服务请求占全部生成请求的 $52.13\%$，占全部失败服务请求（$G-S$）的 $68.55\%$。与此同时，从该批次的 $5$ 个训练种子与 $2$ 个代表性工作负载（$1433,1511$）首回合等距时隙 $\{100,300,500,700,900\}$ 抽取 $50$ 个冻结快照（累计生成 $1540$ 个服务请求、接纳 $658$ 个、未覆盖 $882$ 个），在保持前端覆盖不变的前提下执行至多两步单请求最佳改善局部搜索（图~\ref{fig:ch3-failure}(c)）：按时完成数在原质量掩码候选域下由 $339$ 增至 $396$（占快照生成数的 $+3.70$ 个百分点），在硬物理可行域下增至 $403$（$+4.16$ 个百分点）。上述定量诊断证实：一方面，超过三分之二的服务失败发生在前端空间准入之前，打通上层未覆盖需求感知盲区是提升端到端 DSR 的首要抓手；另一方面，已接纳批次内部确实客观存在跨机协同重分配余量（将在第四章专门深入求解）。
 
 \begin{figure}[!htbp]
     \centering
     \includegraphics[width=\textwidth]{../docs/figures/fig3_03_architecture_bottleneck.pdf}
     \bicaption{分层基准架构筛选对比与主场景请求失败瓶颈归因诊断}{Hierarchical baseline architecture comparison and failure-bottleneck attribution in the main setting}
     \label{fig:ch3-failure}
-    \sysufignote{（a）基准矩阵 $50$ 个评估单元上的算法平均 DSR 与双向交叉 Bootstrap $95\%$ 置信区间；（b）瓶颈诊断批次 $25$ 个评估单元的生成服务请求三结局拆解（未覆盖占失败请求的 $68.55\%$）及 $50$ 个冻结快照上的两步跨机重分配潜在余量。}
 \end{figure}
 
-\subsection{扩展未覆盖需求观测的探索对比与独立确认案例}
+\subsection{扩展需求观测轨迹规划对比仿真}
 \label{sec:upper-results}
 \label{sec:ch3-main-results}
 
@@ -553,42 +550,39 @@
     \sysutabnote{$^{\mathrm{a}}$ 以训练种子为独立统计单位的双侧 $95\%$ 配对 $t$ 置信区间（$10$ 个全新训练种子 $\times$ $5$ 个全新工作负载）。先在每评估单元内汇总请求计数求比例，再对 $50$ 个单元取等权算术平均；由于跨评估单元存在负向协方差项（式~\eqref{eq:ch3-mean-decomposition}），单元平均比值满足 $\bar\alpha\bar\eta=0.4769\times 0.5170=0.2466\neq 0.2450$（强基线）及 $0.5751\times 0.4786=0.2752\neq 0.2735$（候选），而在全集累计计数下乘积恒等式严格成立。}
 \end{table}
 
-由表~\ref{tab:upper-confirmation} 与图~\ref{fig:ch3-seed-diff}(c) 可知，在独立确认实验中，预接纳扩展观测策略将评估单元等权平均 DSR 从强基线的 $0.2450$ 提升至 $0.2735$，净提升 $+2.85$ 个百分点，跨训练种子配对 $t$ 的 $95\%$ 置信区间为 $[+1.65,+4.06]$ 个百分点（双向交叉 Bootstrap $95\%$ 置信区间为 $[+1.49,+3.98]$ 个百分点）。在 $10$ 个全新训练种子中有 $9$ 个种子取得正向增益，$50$ 个配对评估单元中有 $42$ 个单元取得正向增益。从全集累计请求计数核验看，强基线与扩展观测策略在完全相同的外生工作负载随机流下累计生成的服务请求总数严格一致，均为 $G=9{,}805{,}180$ 个：强基线累计自然接纳 $4{,}671{,}766$ 个、按时完成 $2{,}401{,}441$ 个（全集累计 DSR 为 $0.24492$）；扩展观测策略累计自然接纳 $5{,}636{,}432$ 个、按时完成 $2{,}683{,}032$ 个（全集累计 DSR 为 $0.27363$，净增 $281{,}591$ 个按时完成服务请求）。图~\ref{fig:ch3-training}(a)--(b) 的训练演化曲线进一步表明，扩展观测策略自训练中期起持续保持更高的在线截止期满足率与协同团队奖励。
+由表~\ref{tab:upper-confirmation} 与图~\ref{fig:ch3-seed-diff}(b)--(c) 可知，在独立确认实验中，预接纳扩展观测策略将评估单元等权平均 DSR 从强基线的 $0.2450$ 提升至 $0.2735$，净提升 $+2.85$ 个百分点，跨训练种子配对 $t$ 的 $95\%$ 置信区间为 $[+1.65,+4.06]$ 个百分点（双向交叉 Bootstrap $95\%$ 置信区间为 $[+1.49,+3.98]$ 个百分点）。在 $10$ 个全新训练种子中有 $9$ 个种子取得正向增益（逐种子配对斜率见图~\ref{fig:ch3-seed-diff}(b)，其中细蓝线为正向增益种子、细红线为负向种子、粗黑线为 $10$ 种子总体均值；核心指标配对 $t$ 的 $95\%$ 置信区间森林图见图~\ref{fig:ch3-seed-diff}(c)，竖直虚线为零参考线，Jain 公平性差值按百分刻度放大 $100$ 倍绘制），$50$ 个配对评估单元中有 $42$ 个单元取得正向增益。从全集累计请求计数核验看，强基线与扩展观测策略在完全相同的外生工作负载随机流下累计生成的服务请求总数严格一致，均为 $G=9{,}805{,}180$ 个：强基线累计自然接纳 $4{,}671{,}766$ 个、按时完成 $2{,}401{,}441$ 个（全集累计 DSR 为 $0.24492$）；扩展观测策略累计自然接纳 $5{,}636{,}432$ 个、按时完成 $2{,}683{,}032$ 个（全集累计 DSR 为 $0.27363$，净增 $281{,}591$ 个按时完成服务请求）。图~\ref{fig:ch3-training}(a) 的训练演化曲线（$10$ 回合因果滑动均值，阴影带表示跨 $10$ 个独立训练种子的 $95\%$ $t$ 置信带）进一步表明，扩展观测策略自训练中期起持续保持更高的在线截止期满足率。
 
 \begin{figure}[!htbp]
     \centering
     \includegraphics[width=\textwidth]{../docs/figures/fig3_04_confirmation_convergence.pdf}
-    \bicaption{独立确认实验的训练收敛过程与逐训练种子配对 DSR 差值}{Training convergence curves and per-training-seed paired DSR differences in the independent confirmation}
+    \bicaption{独立确认实验的训练收敛过程、逐训练种子配对 DSR 斜率与核心指标置信区间森林图}{Training convergence curves, per-training-seed paired DSR slopes, and core-metric confidence interval forest plot in the independent confirmation}
     \label{fig:ch3-training}
     \label{fig:ch3-seed-diff}
-    \sysufignote{基于 $10$ 个全新独立训练种子与 $5$ 个盲测工作负载：（a）在线训练 DSR 均值 $\pm$ 标准差；（b）协同团队奖励均值 $\pm$ 标准差；（c）逐训练种子配对 DSR 差值及跨种子配对 $t$ 的 $95\%$ 置信区间 $[+1.65,+4.06]$ 个百分点。}
 \end{figure}
 
-\subsection{接纳扩展与接纳后质量配对解耦及信息边界分析案例}
+\subsection{空间接纳归因解耦与信息边界仿真}
 \label{sec:ch3-mechanism}
 \label{sec:obs-assumption}
 \label{sec:ch3-non-claims}
 
-为在总体统计层面剖析预接纳扩展观测提升端到端 DSR 的内在物理机理，图~\ref{fig:ch3-admission-quality} 首先展示了独立确认实验中 $10$ 个训练种子在自然接纳率 $\alpha=A/G$ 与接纳后条件完成率 $\eta=S/A$ 两个乘积因子上的逐种子配对变化。定量结果显示，扩展观测将平均自然接纳率 $\alpha$ 从 $0.4769$ 大幅提升至 $0.5751$（净增 $+9.82$ 个百分点，配对 $95\%$ 置信区间 $[+5.38,+14.26]$ 个百分点，$10$ 个训练种子全部呈正向增长）；与此同时，正如式~\eqref{eq:edge-rate} 与第二章式~\eqref{eq:ch2-shared-computation} 的理论分析所预见，单时隙内接纳更多热点请求同步加剧了上行接入带宽均分稀释与机载 CPU 批量并发竞争，使接纳后条件完成率 $\eta$ 由 $0.5170$ 轻微回落至 $0.4786$（变化 $-3.85$ 个百分点，配对 $95\%$ 置信区间 $[-8.04,+0.35]$ 个百分点跨零），已接纳服务请求条件平均时延由 $1.5765\,\mathrm{s}$ 变为 $1.6553\,\mathrm{s}$（差值 $+0.0789\,\mathrm{s}$，区间跨零）。
+为在总体统计层面剖析预接纳扩展观测提升端到端 DSR 的内在物理机理，图~\ref{fig:ch3-admission-quality}(a) 首先展示了独立确认实验中 $10$ 个训练种子在自然接纳率 $\alpha=A/G$ 与接纳后条件完成率 $\eta=S/A$ 相平面（点线为等 DSR 双曲线轮廓，橙色点与蓝色点分别对应原观测基线与扩展观测，细灰线为逐种子配对连线，粗黑箭头为总体均值迁移方向）上的逐种子配对迁移轨迹。定量结果显示，扩展观测将平均自然接纳率 $\alpha$ 从 $0.4769$ 大幅提升至 $0.5751$（净增 $+9.82$ 个百分点，配对 $95\%$ 置信区间 $[+5.38,+14.26]$ 个百分点，$10$ 个训练种子全部呈正向增长）；与此同时，正如式~\eqref{eq:edge-rate} 与第二章式~\eqref{eq:ch2-shared-computation} 的理论分析所预见，单时隙内接纳更多热点请求同步加剧了上行接入带宽均分稀释与机载 CPU 批量并发竞争，使接纳后条件完成率 $\eta$ 由 $0.5170$ 轻微回落至 $0.4786$（变化 $-3.85$ 个百分点，配对 $95\%$ 置信区间 $[-8.04,+0.35]$ 个百分点跨零），已接纳服务请求条件平均时延由 $1.5765\,\mathrm{s}$ 变为 $1.6553\,\mathrm{s}$（差值 $+0.0789\,\mathrm{s}$，区间跨零）。
 
 \begin{figure}[!htbp]
     \centering
     \includegraphics[width=\textwidth]{../docs/figures/fig3_05_dsr_phase_waterfall.pdf}
-    \bicaption{确认实验的 $(\alpha,\eta)$ 相平面配对轨迹、对称分解瀑布与次级服务指标对比}{Paired $(\alpha,\eta)$ phase-plane shifts, exact symmetric decomposition waterfall, and secondary service metrics in the confirmation}
+    \bicaption{确认实验的 $(\alpha,\eta)$ 相平面配对轨迹、对称分解瀑布与全量请求结局构成}{Paired $(\alpha,\eta)$ phase-plane shifts, exact symmetric decomposition waterfall, and pooled request outcome composition in the confirmation}
     \label{fig:ch3-admission-quality}
-    \sysufignote{（a）$10$ 个独立训练种子在接纳率 $\alpha$ 与接纳后完成率 $\eta$ 相平面上的配对迁移箭头及等 DSR 轮廓线；（b）基于式~\eqref{eq:ch2-dsr-symmetric-diff} 的逐单元精确对称归因瀑布分解（$+4.87 - 2.02 = +2.85$ 个百分点）；（c）惩罚系统时延与 Jain 服务公平性指数配对对比。}
 \end{figure}
 
-依据第二章引理 2.3.1 的式~\eqref{eq:ch2-dsr-symmetric-diff} 对全部 $50$ 个配对评估单元逐单元执行精确对称分解并取平均：前端空间接纳扩张项平均贡献 $+4.87$ 个百分点，后端条件完成率稀释项平均抵消 $-2.02$ 个百分点，二者严格相加得到端到端 DSR 净增益 $+2.85$ 个百分点（需说明，若直接将宏观均值代入插值近似 $\Delta\bar{\alpha}(\bar{\eta}_c+\bar{\eta}_b)/2=+4.89$ 个百分点与 $\Delta\bar{\eta}(\bar{\alpha}_c+\bar{\alpha}_b)/2=-2.02$ 个百分点，其约 $0.02$ 个百分点的微小差异源于式~\eqref{eq:ch3-mean-decomposition} 中的跨单元接纳—质量负协方差项）。此外，每生成服务请求惩罚系统时延 $\bar{T}_{\mathrm{sys}}^{\mathrm{pen}}$ 由 $33.73\,\mathrm{s}$ 显著下降至 $28.15\,\mathrm{s}$（降低 $5.58\,\mathrm{s}$，配对 $95\%$ 区间 $[-8.03,-3.12]\,\mathrm{s}$），Jain 服务公平性指数由 $0.8665$ 提升至 $0.9210$（提升 $+0.0544$，配对 $95\%$ 区间 $[+0.0361,+0.0728]$），表明集群在改善热点接入的同时显著提升了跨终端服务覆盖的均衡度。
+依据第二章引理 2.3.1 的式~\eqref{eq:ch2-dsr-symmetric-diff} 对全部 $50$ 个配对评估单元逐单元执行精确对称分解并取平均（瀑布拆解见图~\ref{fig:ch3-admission-quality}(b)，累计 $9.805\times 10^6$ 个生成服务请求的三结局守恒构成见图~\ref{fig:ch3-admission-quality}(c)）：前端空间接纳扩张项平均贡献 $+4.87$ 个百分点，后端条件完成率稀释项平均抵消 $-2.02$ 个百分点，二者严格相加得到端到端 DSR 净增益 $+2.85$ 个百分点（需说明，若直接将宏观均值代入插值近似 $\Delta\bar{\alpha}(\bar{\eta}_c+\bar{\eta}_b)/2=+4.89$ 个百分点与 $\Delta\bar{\eta}(\bar{\alpha}_c+\bar{\alpha}_b)/2=-2.02$ 个百分点，其约 $0.02$ 个百分点的微小差异源于式~\eqref{eq:ch3-mean-decomposition} 中的跨单元接纳—质量负协方差项）。此外，每生成服务请求惩罚系统时延 $\bar{T}_{\mathrm{sys}}^{\mathrm{pen}}$ 由 $33.73\,\mathrm{s}$ 显著下降至 $28.15\,\mathrm{s}$（降低 $5.58\,\mathrm{s}$，配对 $95\%$ 区间 $[-8.03,-3.12]\,\mathrm{s}$），Jain 服务公平性指数由 $0.8665$ 提升至 $0.9210$（提升 $+0.0544$，配对 $95\%$ 区间 $[+0.0361,+0.0728]$），表明集群在改善热点接入的同时显著提升了跨终端服务覆盖的均衡度。
 
 为进一步在微观时空尺度直观印证上述空间部署差异，图~\ref{fig:ch3-trajectory-coverage} 与表~\ref{tab:ch3-trajectory} 对比了独立确认集中代表性中位增益训练种子 $7541$（跨种子配对增益排序居中，最接近总体均值 $+2.85$ 个百分点）在首个确认工作负载 $2203$ 第 $1$ 个测试回合上的完整 $1000$ 步执行轨迹及第 $500$ 时隙（零基步号 $499$）移动前覆盖快照。两种策略加载各自冻结检查点，在完全相同的初始部署与外生随机流下无平滑回放全部 $1000$ 个时隙（逐时隙核对封存评估日志中的全部 $33$ 项环境指标、合计 $66{,}000$ 项数值，最大绝对偏差为 $0.0$）。
 
 \begin{figure}[!htbp]
     \centering
     \includegraphics[width=\textwidth]{../docs/figures/fig3_06_spatial_trajectory_replay.pdf}
-    \bicaption{固定配对回合的无人机完整执行轨迹、第 $500$ 时隙物理覆盖与单元性能对比}{Executed UAV trajectories, slot-500 physical coverage, and paired performance summary in a fixed replay episode}
+    \bicaption{固定配对回合的无人机完整执行轨迹、第 $500$ 时隙物理覆盖与热点接纳演化}{Executed UAV trajectories, slot-500 physical coverage, and rolling hotspot admission rate in a fixed replay episode}
     \label{fig:ch3-trajectory-coverage}
-    \sysufignote{训练种子 $7541$、工作负载 $2203$ 首回合无平滑逐拍回放：（a）原关联观测强基线的 $1000$ 步轨迹与第 $500$ 时隙 $100\,\mathrm{m}$ 物理覆盖快照；（b）预接纳扩展观测策略的轨迹与第 $500$ 时隙双热点协同包夹快照；（c）该回合及所属 $6$ 回合评估单元的关键指标增益。}
 \end{figure}
 
 \begin{table}[!htbp]
@@ -614,7 +608,7 @@
     \end{sysufulltabular}
 \end{table}
 
-由图~\ref{fig:ch3-trajectory-coverage} 与表~\ref{tab:ch3-trajectory} 可见，从相同初始位置出发后，原始关联观测下的多机轨迹在大范围空域内低效交错游走（图~\ref{fig:ch3-trajectory-coverage}(a)），第 $500$ 时隙仅 UAV $3$ 稳定覆盖左上方热点 $(204.9,596.7)\,\mathrm{m}$，其余无人机偏离左下方热点 $(151.6,156.0)\,\mathrm{m}$ 核心区，导致左下方热点内大量服务请求因未被覆盖而漏接（当步 $34$ 个服务请求仅接纳 $14$ 个、完成 $5$ 个）。相比之下，引入预接纳扩展观测后，$5$ 架无人机快速收敛至互不重叠的协同驻留构型（图~\ref{fig:ch3-trajectory-coverage}(b)）：第 $500$ 时隙 UAV $4$ 精准驻留左上方热点中心附近（中心距 $21.0\,\mathrm{m}$），UAV $1$ 与 UAV $2$ 在严格满足 $d_{\min}=200\,\mathrm{m}$ 安全间距约束的前提下从两侧协同包夹左下方热点（中心距分别为 $115.9\,\mathrm{m}$ 与 $109.2\,\mathrm{m}$），配合中部走廊的 UAV $3$ 与 UAV $5$ 将当步接纳数提升至 $20$ 个、按时完成数提升至 $12$ 个。全回合生成 $33{,}778$ 个服务请求（含热点请求 $29{,}344$ 个），扩展观测将热点接纳率提升 $+16.49$ 个百分点、全局接纳率提升 $+14.56$ 个百分点，在克服条件完成率回落（$-7.38$ 个百分点）后实现单回合 DSR 净提升 $+3.54$ 个百分点（所属评估单元 $6$ 回合汇总净提升 $+3.28$ 个百分点，见图~\ref{fig:ch3-trajectory-coverage}(c)）。
+由图~\ref{fig:ch3-trajectory-coverage} 与表~\ref{tab:ch3-trajectory} 可见（图~\ref{fig:ch3-trajectory-coverage}(a)--(b) 中背景浅蓝热力底图表示全回合地面终端空间密度分布，五色折线为 $5$ 架无人机 $1000$ 步完整执行轨迹，实心三角与对应虚线圆标示第 $500$ 时隙瞬时位置及 $100\,\mathrm{m}$ 物理覆盖圆），从相同初始位置出发后，原始关联观测下的多机轨迹在大范围空域内低效交错游走（图~\ref{fig:ch3-trajectory-coverage}(a)），第 $500$ 时隙仅 UAV $3$ 稳定覆盖左上方热点 $(204.9,596.7)\,\mathrm{m}$，其余无人机偏离左下方热点 $(151.6,156.0)\,\mathrm{m}$ 核心区，导致左下方热点内大量服务请求因未被覆盖而漏接（当步 $34$ 个服务请求仅接纳 $14$ 个、完成 $5$ 个）。相比之下，引入预接纳扩展观测后，$5$ 架无人机快速收敛至互不重叠的协同驻留构型（图~\ref{fig:ch3-trajectory-coverage}(b)）：第 $500$ 时隙 UAV $4$ 精准驻留左上方热点中心附近（中心距 $21.0\,\mathrm{m}$），UAV $1$ 与 UAV $2$ 在严格满足 $d_{\min}=200\,\mathrm{m}$ 安全间距约束的前提下从两侧协同包夹左下方热点（中心距分别为 $115.9\,\mathrm{m}$ 与 $109.2\,\mathrm{m}$），配合中部走廊的 UAV $3$ 与 UAV $5$ 将当步接纳数提升至 $20$ 个、按时完成数提升至 $12$ 个。全回合生成 $33{,}778$ 个服务请求（含热点请求 $29{,}344$ 个），扩展观测将热点接纳率提升 $+16.49$ 个百分点（$60$ 步滑动窗口热点接纳率演化见图~\ref{fig:ch3-trajectory-coverage}(c)，图例括号内标注全回合热点接纳率均值）、全局接纳率提升 $+14.56$ 个百分点，在克服条件完成率回落（$-7.38$ 个百分点）后实现单回合 DSR 净提升 $+3.54$ 个百分点（所属评估单元 $6$ 回合汇总净提升 $+3.28$ 个百分点）。
 
 在方法适用与归因边界上，预接纳需求扩展观测以广域控制信令信道能够上报 $R_s=460\,\mathrm{m}$ 内未覆盖终端的位置与基本请求描述子为前提；当单机已关联终端接近或超过 $K_{\mathrm{slot}}=30$ 槽容量、或信令上报存在显著丢包与延迟时，外部需求可见余量将相应收缩。此外，本章受控对比严格聚焦于“下层请求注意力消融”与“固定 $295$ 维槽位预算下的预接纳扩展观测重构”两项变量，上层多头交叉注意力在对比中作为共享关系编码骨干保持不变；在相同排序扩展观测下进一步横向比较上层多层感知机编码器或几何需求质心启发式轨迹规则留作第六章后续展望（第五章亦在动态排队场景中引入了历史衰减加权需求质心候选机制）。同时，本章实验明确揭示了“前端接纳扩大导致后端机载批量算力竞争加剧”这一结构性矛盾，为第四章在固定快照下深入消解跨机迁移算力外部性提供了直接问题驱动。
 

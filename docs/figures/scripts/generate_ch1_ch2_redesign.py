@@ -41,13 +41,12 @@ QA_DIR = REPO_ROOT / "output" / "thesis_figure_redesign_20261112" / "validation"
 
 
 def build_fig1_01_roadmap() -> dict[str, object]:
-    """图 1-1：论文章节安排与总体技术路线组织结构图（自顶向下五层章节架构）。"""
-    c = SchematicCanvas(height_mm=123.0)
+    """图 1-1：论文章节安排与总体技术路线组织结构图（自顶向下五层章节架构，仅保留各章大标题）。"""
+    c = SchematicCanvas(height_mm=112.2)
 
     chapter_blue = "#2B5B9E"
     card_bg = "#E9EFF6"
     card_stroke = "#2B5B9E"
-    divider_col = "#AEC0D6"
     group_stroke = "#3B6FB6"
     arrow_col = P["ink"]
     cx = c.w / 2.0  # 207.78 pt
@@ -59,11 +58,10 @@ def build_fig1_01_roadmap() -> dict[str, object]:
         h: float,
         chap_chars: tuple[str, ...] | None,
         title: str,
-        lines: list[str],
         *,
         strip_w: float = 22.0,
-        title_size: float = 8.7,
-        sub_size: float = 7.4,
+        title_size: float = 8.8,
+        line_step: float = 12.2,
     ) -> None:
         c.ax.add_patch(
             Rectangle(
@@ -91,7 +89,7 @@ def build_fig1_01_roadmap() -> dict[str, object]:
                 )
             )
             mid_y = y + h / 2.0
-            step_y = 10.4 if h >= 42.0 else 9.4
+            step_y = 9.2
             offsets = [(i - (len(chap_chars) - 1) / 2.0) * step_y for i in range(len(chap_chars))]
             for ch, dy in zip(chap_chars, offsets):
                 c.text(
@@ -110,17 +108,11 @@ def build_fig1_01_roadmap() -> dict[str, object]:
             rw = w
 
         rcx = rx + rw / 2.0
-        title_h = 20.5
-        c.text(rcx, y + title_h * 0.52, title, fontsize=title_size, color=P["ink"], bold=True, zorder=3.0)
-        c.line((rx + 7.5, y + title_h), (x + w - 7.5, y + title_h), color=divider_col, lw=0.70, zorder=2.6)
-
-        body_top = y + title_h
-        body_h = h - title_h
-        if len(lines) == 1:
-            c.text(rcx, body_top + body_h * 0.52, lines[0], fontsize=sub_size, color=P["ink"], zorder=3.0)
-        elif len(lines) == 2:
-            c.text(rcx, body_top + body_h * 0.31, lines[0], fontsize=sub_size, color=P["ink"], zorder=3.0)
-            c.text(rcx, body_top + body_h * 0.72, lines[1], fontsize=sub_size, color=P["ink"], zorder=3.0)
+        mid_y = y + h / 2.0
+        title_lines = [ln for ln in title.split("\n") if ln]
+        offsets = [(i - (len(title_lines) - 1) / 2.0) * line_step for i in range(len(title_lines))]
+        for ln, dy in zip(title_lines, offsets):
+            c.text(rcx, mid_y + dy, ln, fontsize=title_size, color=P["ink"], bold=True, zorder=3.0)
 
     def draw_group_frame(x: float, y: float, w: float, h: float, label: str) -> None:
         c.ax.add_patch(
@@ -138,7 +130,7 @@ def build_fig1_01_roadmap() -> dict[str, object]:
         )
         c.text(
             x + 8.5,
-            y + 5.8,
+            y + 5.5,
             label,
             fontsize=8.4,
             color=chapter_blue,
@@ -149,7 +141,7 @@ def build_fig1_01_roadmap() -> dict[str, object]:
         )
 
     # 1. Chapter 1: Introduction
-    w1, h1 = 240.0, 39.0
+    w1, h1 = 164.0, 36.0
     x1, y1 = cx - w1 / 2.0, 6.0
     draw_chapter_card(
         x1,
@@ -158,15 +150,13 @@ def build_fig1_01_roadmap() -> dict[str, object]:
         h1,
         ("第", "一", "章"),
         "绪　论",
-        ["课题背景与研究意义  ·  国内外研究现状  ·  主要研究内容"],
-        title_size=8.9,
-        sub_size=7.4,
+        title_size=9.0,
     )
 
     # Group 1: System Modeling & Evaluation Foundation (Chapter 2)
-    draw_group_frame(10.0, 56.0, c.w - 20.0, 68.0, "系统建模与评价基础")
-    w2, h2 = 318.0, 41.0
-    x2, y2 = cx - w2 / 2.0, 76.5
+    draw_group_frame(10.0, 52.0, c.w - 20.0, 64.0, "系统建模与评价基础")
+    w2, h2 = 256.0, 36.0
+    x2, y2 = cx - w2 / 2.0, 71.0
     draw_chapter_card(
         x2,
         y2,
@@ -174,17 +164,15 @@ def build_fig1_01_roadmap() -> dict[str, object]:
         h2,
         ("第", "二", "章"),
         "无人机集群空地协同计算系统建模与分析",
-        ["自然覆盖与安全几何  |  多链路与三级执行路径  |  双协议负载与归因评价"],
-        title_size=8.7,
-        sub_size=7.4,
+        title_size=8.8,
     )
     c.arrow((cx, y1 + h1 + 0.5), (cx, y2 - 0.5), color=arrow_col, lw=1.05)
 
     # Group 2: Cooperative Planning, Allocation & Dynamic Queuing Control (Chapters 3, 4, 5)
-    draw_group_frame(10.0, 135.0, c.w - 20.0, 158.0, "协同规划与控制方法研究")
+    draw_group_frame(10.0, 127.0, c.w - 20.0, 138.5, "协同规划与控制方法研究")
 
-    w34, h34 = 181.0, 54.5
-    x3, y34 = 16.0, 166.0
+    w34, h34 = 181.0, 39.0
+    x3, y34 = 16.0, 158.0
     x4 = c.w - 16.0 - w34
     cx3 = x3 + w34 / 2.0
     cx4 = x4 + w34 / 2.0
@@ -195,11 +183,9 @@ def build_fig1_01_roadmap() -> dict[str, object]:
         w34,
         h34,
         ("第", "三", "章"),
-        "无人机集群需求感知协同轨迹规划",
-        ["预接纳局部观测梯度盲区分析", "感知域未覆盖需求扩展与协同训练"],
-        strip_w=20.5,
-        title_size=8.2,
-        sub_size=7.3,
+        "无人机集群\n需求感知协同轨迹规划",
+        strip_w=21.0,
+        title_size=8.8,
     )
     draw_chapter_card(
         x4,
@@ -207,15 +193,13 @@ def build_fig1_01_roadmap() -> dict[str, object]:
         w34,
         h34,
         ("第", "四", "章"),
-        "跨机资源竞争下的集群计算任务分配",
-        ["同批算力共享跨机迁移耦合分析", "严格二元字典序与全批次协同迭代"],
-        strip_w=20.5,
-        title_size=8.2,
-        sub_size=7.3,
+        "跨机资源竞争下的\n无人机集群计算任务分配",
+        strip_w=21.0,
+        title_size=8.8,
     )
 
     # Split connector: Ch 2 -> Ch 3 & Ch 4 (clean miter corners via ortho_arrow + stem)
-    y_split = 154.0
+    y_split = 146.5
     c.line((cx, y2 + h2 + 0.5), (cx, y_split), color=arrow_col, lw=1.05, zorder=3.0)
     c.ortho_arrow([(cx, y_split), (cx3, y_split), (cx3, y34 - 0.5)], color=arrow_col, lw=1.05)
     c.ortho_arrow([(cx, y_split), (cx4, y_split), (cx4, y34 - 0.5)], color=arrow_col, lw=1.05)
@@ -225,8 +209,8 @@ def build_fig1_01_roadmap() -> dict[str, object]:
     c.arrow((x3 + w34 + 0.6, mid_y34), (x4 - 0.6, mid_y34), color=arrow_col, lw=1.05)
 
     # Chapter 5: Dynamic Queuing Joint Control
-    w5, h5 = 344.0, 42.0
-    x5, y5 = cx - w5 / 2.0, 244.0
+    w5, h5 = 292.0, 36.0
+    x5, y5 = cx - w5 / 2.0, 220.0
     draw_chapter_card(
         x5,
         y5,
@@ -234,13 +218,11 @@ def build_fig1_01_roadmap() -> dict[str, object]:
         h5,
         ("第", "五", "章"),
         "动态排队服务中的规划蒸馏与反事实辅助协同控制",
-        ["两阶段串联排队与同变双分支网络  |  规划蒸馏与反事实微调  |  神经引导滚动预测控制"],
-        title_size=8.6,
-        sub_size=7.3,
+        title_size=8.8,
     )
 
     # Merge connector: Ch 3 & Ch 4 -> Ch 5 (clean orthogonal polyline + arrow)
-    y_merge = 232.0
+    y_merge = 208.0
     c.ax.plot(
         [cx3, cx3, cx4, cx4],
         [y34 + h34 + 0.5, y_merge, y_merge, y34 + h34 + 0.5],
@@ -253,8 +235,8 @@ def build_fig1_01_roadmap() -> dict[str, object]:
     c.arrow((cx, y_merge), (cx, y5 - 0.5), color=arrow_col, lw=1.05)
 
     # Conclusion
-    w6, h6 = 240.0, 37.5
-    x6, y6 = cx - w6 / 2.0, 305.0
+    w6, h6 = 164.0, 34.0
+    x6, y6 = cx - w6 / 2.0, 278.0
     draw_chapter_card(
         x6,
         y6,
@@ -262,9 +244,7 @@ def build_fig1_01_roadmap() -> dict[str, object]:
         h6,
         None,
         "结　论",
-        ["主要研究成果总结  ·  研究局限性剖析  ·  后续工作展望"],
-        title_size=8.9,
-        sub_size=7.4,
+        title_size=9.0,
     )
     c.arrow((cx, y5 + h5 + 0.5), (cx, y6 - 0.5), color=arrow_col, lw=1.05)
 

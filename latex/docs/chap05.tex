@@ -12,10 +12,19 @@
 
 如第二章图~\ref{fig:ch2-dual-protocols} 与表~\ref{tab:ch2-two-protocols} 所示，协议 II 保持五架无人机、一百个地面终端、一座地面宏基站、$100\,\mathrm{m}$ 物理覆盖半径与 $200\,\mathrm{m}$ 最小安全间距不变，但将协议 I 的单时隙批量结算扩展为保留跨时隙上传、转发与节点先占式最早截止期优先（EDF）计算进度的持续排队网络，并包含高峰到达后的完整排空结算阶段；所有实验比较均严格限定在相同协议 II 仿真器与同源确认工作负载内部，不与协议 I 下的单步或快照指标跨协议拼接。针对该持续排队系统中长视距信用分配困难与在线规划耗时受限的双重挑战，结合数据聚合（DAgger）与策略蒸馏\cite{ross2011dagger,rusu2015distillation}、共同随机数（CRN）方差缩减\cite{kleijnen1988analyzing}、近端策略优化（PPO-GAE）\cite{schulman2015high,schulman2017proximal}以及学习型模型预测控制思想\cite{hewing2020learning}，本章提出一套由“两轮数据聚合规划知识蒸馏、共同随机数短视界反事实辅助 PPO 微调、以及神经引导 Top-6 模型预测控制（MPC）”构成的三阶段协同控制框架，系统检验各核心环节对提升端到端截止期满足率与降低在线决策耗时的独立贡献。
 
-\section{动态服务系统与候选动作建模}
+\section{跨时隙动态排队系统与候选动作建模}
 \label{sec:ch5-queue-model}
 
-\subsection{突发到达、任务属性与完整结算}
+图~\ref{fig:ch5-system-workflow} 概括了本章持续排队空地协同边缘计算系统的闭环运行流程、三维正交三频段空间架构与时隙内机动安全间距修复机理。如图~\ref{fig:ch5-system-workflow}(a) 所示，地面终端动态生成带硬截止期约束的计算任务：落入无人机物理覆盖圆内的请求获得首次自然接纳并永久锁定来源机上报控制面，未覆盖请求则在发起终端本地等待直至入圈接纳或超期淘汰；地面宏基站集中式控制器汇聚全局队列积压与终端状态，联合确定下一宏时隙安全位移与新接纳任务执行节点，随后在时隙内串行推进正交三频段时分传输与目标节点先占式 EDF 计算，并将时隙末未完结进度跨步结转直至全部生成任务排空结算。下面依次给出到达剖面、串联排队动力学与结构化候选特征建模。
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{../docs/figures/fig5_00_system_closed_loop_workflow.pdf}
+\bicaption{无人机辅助空地协同边缘计算系统的跨时隙闭环流程、三维三频段架构与时隙内安全间距修复}{UAV-assisted air--ground cooperative MEC system: cross-slot closed-loop workflow, three-dimensional three-band spatial architecture, and intra-slot safety-spacing repair}
+\label{fig:ch5-system-workflow}
+\end{figure}
+
+\subsection{突发业务到达与全排空结算模型}
 
 每个评估回合包含 $200\,\mathrm{s}$ 的请求生成阶段，宏决策步长为 $\tau=1.0\,\mathrm{s}$。在空间几何与业务热点设置上，每个独立工作负载种子在 $[0,700]^2\,\mathrm{m}^2$ 服务区域内均匀采样固定 $M=100$ 个地面终端位置 $\mathbf{w}_i\sim\mathcal{U}([0,700]^2)$，五架无人机初始水平位置固定为 $\{(100,100),\allowbreak (600,100),\allowbreak (350,350),\allowbreak (100,600),\allowbreak (600,600)\}\,\mathrm{m}$，宏基站位于中心 $(350,350,30)\,\mathrm{m}$。为模拟具有时空聚集迁移特征的业务需求，设空间需求热点中心 $\mathbf{c}(t)$ 沿顶点为 $(175,175)\to(525,175)\to(525,525)\to(175,525)\,\mathrm{m}$ 的正方形闭合轨迹（周长 $1400\,\mathrm{m}$）以速率 $2\,\mathrm{m/s}$ 匀速移动，终端 $i$ 在时刻 $t$ 的非均匀空间需求权重定义为 $w_i(t)=0.2+0.8\exp\big(-\|\mathbf{w}_i-\mathbf{c}(t)\|_2^2/20000\big)$。系统底层由强度为 $150\,\mathrm{tasks/s}$ 的潜在非齐次泊松过程经概率稀疏化（Thinning）生成实际到达流并按归一化空间权重 $w_i(t)/\sum_{i'=1}^M w_{i'}(t)$ 独立指派发起终端（允许同一终端在同一时隙产生多个请求），使全系统期望总到达率满足：
 \begin{equation}
@@ -27,25 +36,24 @@
  \end{cases}
  \label{eq:ch5-arrival}
 \end{equation}
-单回合期望生成请求数为 $50\times 15+50\times 60+100\times 15=5250$ 个。图~\ref{fig:ch5-dynamic-protocol}(a) 展示该负载设计；它是受控合成业务协议，不是应急现场的实测流量记录。每个生成任务 $n$ 的输入数据字节数 $L_n^{\mathrm{byte}}$ 在 $\{1.5\times10^6,\ldots,3.0\times10^6\}\,\mathrm{B}$ 上离散均匀采样（输入比特数 $b_n=8L_n^{\mathrm{byte}}$），每比特计算密度 $\omega_n$ 在 $\{500,\ldots,1000\}\,\mathrm{cycles/bit}$ 上离散均匀采样，总计算周期为 $c_n=b_n\omega_n$；相对截止期限在 $d_n-a_n\sim\mathcal{U}(2.0,3.0)\,\mathrm{s}$ 上连续均匀采样。
+单回合期望生成请求数为 $50\times 15+50\times 60+100\times 15=5250$ 个。图~\ref{fig:ch5-dynamic-protocol}(a) 展示该负载设计及 $200\,\mathrm{s}$ 后的尾队列排空结算窗口；它是受控合成业务协议，不是应急现场的实测流量记录。每个生成任务 $n$ 的输入数据字节数 $L_n^{\mathrm{byte}}$ 在 $\{1.5\times10^6,\ldots,3.0\times10^6\}\,\mathrm{B}$ 上离散均匀采样（输入比特数 $b_n=8L_n^{\mathrm{byte}}$），每比特计算密度 $\omega_n$ 在 $\{500,\ldots,1000\}\,\mathrm{cycles/bit}$ 上离散均匀采样，总计算周期为 $c_n=b_n\omega_n$；相对截止期限在 $d_n-a_n\sim\mathcal{U}(2.0,3.0)\,\mathrm{s}$ 上连续均匀采样。
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{../docs/figures/fig5_01_burst_tandem_edf.pdf}
 \bicaption{动态排队非平稳到达剖面、释放时间先占式 EDF 调度机理与解析近似误差核验}{Non-stationary burst arrival profile, release-time preemptive EDF scheduling mechanism, and analytical approximation audit}
 \label{fig:ch5-dynamic-protocol}
-\sysufignote{（a）预设期望到达率 $\lambda(t)$ 与 $200\,\mathrm{s}$ 后的尾队列排空结算窗口；（b）第一阶段通信释放时刻 $\tilde{\varsigma}_{\mathrm{rel}}$ 约束下的先占式 EDF 消除静态单遍预约虚假阻塞的机理；（c）$932$ 个验证状态--动作对上两阶段近似与真实离散事件仿真的误差核验（$r=0.9996$）。}
 \end{figure}
 
 停止到达后仍继续选择动作并推进系统，直到请求全部完成或过期。由于最大相对截止期限不超过 $3.0\,\mathrm{s}$，冻结实现对宏步起点采用 $t\leq204\,\mathrm{s}$ 的保护上限，实际终止由系统队列是否全部排空决定。该处理使最后阶段产生的请求也获得完整结算，避免只在 $t<200\,\mathrm{s}$ 统计成功而人为截断晚到请求。训练经验同样保留排空步自身的状态、动作、旧策略概率和奖励，而不是把排空阶段收益事后合并到最后一个活跃步。
 
 沿用第二章式~\eqref{eq:ch1-dsr-factorization} 的评价符号体系，记统计范围内实际生成、获得接纳与按时完成的请求总数分别为 $G,A,S$，主评价指标端到端截止期满足率及双因子计数分解满足 $\mathrm{DSR}=S/G=(A/G)\cdot(S/A)=\alpha\cdot\eta$（在同一请求集合上严格成立）。分阶段评价按请求到达时刻 $a_n$ 归入突发前（$[0,50)\,\mathrm{s}$）、高峰（$[50,100)\,\mathrm{s}$）和突发后（$[100,200)\,\mathrm{s}$）三个到达批次，任务实际完成时刻允许跨入后续窗口或排空阶段；非高峰阶段汇总突发前与突发后两组。所有实际生成请求（包括始终未被接纳而在地面等待中过期的请求）均计入分母 $G$，完整排空结算后恒有 $G=S+E$，其中 $E$ 为过期请求总数。
 
-\subsection{不可变关联与传输--计算串联队列}
+\subsection{固定接入关联与通信计算串联排队模型}
 
-请求 $n$ 的运行状态包含到达时刻 $a_n$、绝对截止时刻 $d_n$、来源 UAV $u_n$、执行节点 $j_n$，以及剩余上传比特 $b_n^{\mathrm{up}}$、剩余跨节点传输比特 $b_n^{\mathrm{tr}}$ 和剩余计算周期 $c_n^{\mathrm{rem}}$。未覆盖请求处于地面等待状态，若在截止时刻 $d_n$ 前进入某架无人机 $100\,\mathrm{m}$ 物理覆盖半径，则由最近无人机首次接纳；首次来源 $u_n$ 确定后不再切换。控制器仅对新接纳且尚未指派目标的请求选择执行节点，执行节点一旦确定亦不再二次迁移。因而，当前动作不能重排历史在途任务的执行节点，只能影响本步新分配和后续空间服务几何。
+如图~\ref{fig:ch5-system-workflow}(a)--(b) 所示，请求 $n$ 的运行状态包含到达时刻 $a_n$、绝对截止时刻 $d_n$、来源 UAV $u_n$、执行节点 $j_n$，以及剩余上传比特 $b_n^{\mathrm{up}}$、剩余跨节点传输比特 $b_n^{\mathrm{tr}}$ 和剩余计算周期 $c_n^{\mathrm{rem}}$。未覆盖请求处于地面等待状态，若在截止时刻 $d_n$ 前进入某架无人机 $100\,\mathrm{m}$ 物理覆盖半径，则由最近无人机首次接纳；首次来源 $u_n$ 确定后不再切换。控制器仅对新接纳且尚未指派目标的请求选择执行节点，执行节点一旦确定亦不再二次迁移。因而，当前动作不能重排历史在途任务的执行节点，只能影响本步新分配和后续空间服务几何。
 
-在每个时长为 $\tau=1.0\,\mathrm{s}$ 的宏时隙 $[t,t+1]$ 内，五架无人机从 $\mathbf{q}_u(t)$ 沿位移 $\boldsymbol{\delta}_u(t)$（$\|\boldsymbol{\delta}_u(t)\|_2\leq 15\,\mathrm{m}$，限制于 $[50,650]^2\,\mathrm{m}^2$ 水平边界并满足全路径线性插值最小机间距 $\min_{u\neq v}\|\mathbf{q}_u(t')-\mathbf{q}_v(t')\|_2\geq 200\,\mathrm{m}$）匀速运动至 $\mathbf{q}_u(t+1)$。离散事件队列仿真器以基准微步长 $\Delta t_0=0.1\,\mathrm{s}$ 划分宏时隙，并解析求解线性轨迹与 $R_c=100\,\mathrm{m}$ 接入边界、$R_s=460\,\mathrm{m}$ 机间协作边界的二次方程接触根及任务截止时刻，构造精确事件子区间 $[t'_e,t'_{e+1}]\subseteq[t,t+1]$。在任意子区间 $[t'_e,t'_{e+1}]$ 内：
+在每个时长为 $\tau=1.0\,\mathrm{s}$ 的宏时隙 $[t,t+1]$ 内，五架无人机从 $\mathbf{q}_u(t)$ 沿位移 $\boldsymbol{\delta}_u(t)$（$\|\boldsymbol{\delta}_u(t)\|_2\leq 15\,\mathrm{m}$，限制于 $[50,650]^2\,\mathrm{m}^2$ 水平边界并经可行性修复算子 $\mathcal{E}(\cdot)$ 满足全路径线性插值最小机间距 $\min_{u\neq v}\|\mathbf{q}_u(t')-\mathbf{q}_v(t')\|_2\geq 200\,\mathrm{m}$，见图~\ref{fig:ch5-system-workflow}(c)）匀速运动至 $\mathbf{q}_u(t+1)$。离散事件队列仿真器以基准微步长 $\Delta t_0=0.1\,\mathrm{s}$ 划分宏时隙，并解析求解线性轨迹与 $R_c=100\,\mathrm{m}$ 接入边界、$R_s=460\,\mathrm{m}$ 机间协作边界的二次方程接触根及任务截止时刻，构造精确事件子区间 $[t'_e,t'_{e+1}]\subseteq[t,t+1]$。在任意子区间 $[t'_e,t'_{e+1}]$ 内：
 \begin{enumerate}
 \item 第一阶段（接入上传与跨节点转发队列推进）：在接入上行侧，每个存在待上传任务且位于来源无人机 $u$ 覆盖半径内的终端 $i$ 仅激活其最早截止任务 $n_{i}^{\mathrm{up}*}=\arg\min_{n\in\mathcal{Q}_i^{\mathrm{up}}(t'_e)}(d_n,\mathrm{uid}_n)$；记此时无人机 $u$ 下激活上传的终端集合为 $\mathcal{A}_u^{\mathrm{up}}(t'_e)$，它们等份共享 $40\,\mathrm{MHz}$ 接入带宽，单任务上行推进速率为 $r_n^{\mathrm{up}}(t'_e)=R_{i,u}^{\mathrm{up}}(t'_e)/|\mathcal{A}_u^{\mathrm{up}}(t'_e)|$。上传完成后，若 $j_n=u_n$ 则任务立即释放至本地 CPU 就绪集；若 $j_n\in\mathcal{U}\setminus\{u_n\}$ 或 $j_n=\mathrm{MBS}$，则进入有向机间链路 $(u_n,j_n)$（需机间距 $\leq 460\,\mathrm{m}$）或回传链路 $(u_n,\mathrm{MBS})$ 转发队列。每条连通有向链路同样按 $(d_n,\mathrm{uid}_n)$ 选取队首任务，并在当前全体活跃有向机间链路集合 $\mathcal{G}_{\mathrm{inter}}(t'_e)$ 或活跃回传链路集合 $\mathcal{G}_{\mathrm{bh}}(t'_e)$ 间分别等份共享 $20\,\mathrm{MHz}$ 机间带宽（速率 $R_{u_n,j_n}^{\mathrm{inter}}(t'_e)/|\mathcal{G}_{\mathrm{inter}}(t'_e)|$）或 $0.75\,\mathrm{MHz}$ 回传带宽（速率 $R_{u_n,\mathrm{M}}^{\mathrm{bh}}(t'_e)/|\mathcal{G}_{\mathrm{bh}}(t'_e)|$）。若某在传任务在完成前因相对运动脱离覆盖或协作半径，已完成比特进度予以保留，同时记一次断链事件并累加至当步断链计数 $\Delta D_t$。
 \item 第二阶段（目标节点先占式 EDF 计算推进）：通信阶段全部完成后，任务释放至目标节点 $j\in\mathcal{U}\cup\{\mathrm{MBS}\}$ 的就绪计算集合 $\mathcal{C}_j(t')$。节点 $j$ 在任意连续时刻 $t'$ 按最早截止期优先（EDF）规则\cite{liu1973scheduling}独占分配全部算力 $F_j$（无人机算力依次为 $(75,\allowbreak 60,\allowbreak 70,\allowbreak 85,\allowbreak 50)\,\mathrm{GHz}$，宏基站为 $200\,\mathrm{GHz}$）：
@@ -58,7 +66,7 @@
 \end{enumerate}
 式~\eqref{eq:ch5-edf} 与第四章按最终批量均分算力的协议 I 模型具有本质不同的排队动力学，不能混用其负载预测或局部最优性质。
 
-\subsection{可用信息、候选库与状态特征}
+\subsection{系统观测状态与候选动作特征构建}
 
 控制器部署于地面宏基站（MBS）边缘控制服务器，以集中式控制面架构运行：在每个 $\tau=1.0\,\mathrm{s}$ 宏步起点，控制器汇聚当前五架无人机三维坐标、已接纳任务的剩余三阶段工作量以及机群 $460\,\mathrm{m}$ 感知范围内地面终端的待接纳请求摘要（单步上行控制面状态摘要约 $3.2\,\mathrm{KB}$，下行候选分配索引与五机目标位移指令不足 $0.5\,\mathrm{KB}$，折合控制信令开销低于 $32\,\mathrm{kbps}$，空地控制信道往返传播与帧交换时延处于毫秒量级），并通过因果历史到达统计器递推估计到达强度（包括历史均值 $\hat{\lambda}_{\mathrm{slow}}$、衰减因子为 $1-e^{-1/2}$ 与 $1-e^{-1/5}$ 的双指数平滑估计 $\hat{\lambda}_{\mathrm{fast2}}$ 与 $\hat{\lambda}_{\mathrm{fast5}}$、以及最近三步滑窗均值 $\hat{\lambda}_{\mathrm{win3}}$），严格不读取未来真实到达批次；若出现极端控制信令抖动或求解超时，机载侧可直接回退执行无需跨机协商的本地安全默认动作 $(k_{\mathrm{safe}},\mathbf{0})$。执行时采用集中式结构化候选级决策：下层候选给出本步新接纳且未指派请求的目标节点分配方案，上层候选给出五架无人机的联合安全位移向量。这里的上下层指同一集中式策略内的分配与运动两个决策分支，而非直接复用第三章的分散式 Attention-MAPPO。
 
@@ -102,10 +110,10 @@ $\mathbf x_V(s)$ & 价值网络输入 & $34$ & $14$ 维公共上下文 $\mathbf 
 \end{tabularx}
 \end{table}
 
-\section{规划知识蒸馏与候选级联合策略}
+\section{基于规划知识蒸馏的候选级联合策略设计}
 \label{sec:ch5-distillation}
 
-\subsection{考虑释放时间的排队近似}
+\subsection{考虑释放时间的串联排队近似模型}
 
 传输尚未完成的请求不能提前占用 CPU。若把按截止期排序的所有请求直接串行预约到节点时间线上（静态单遍 Lindley 递推），可能让未就绪任务在模型中虚假阻塞已经可计算的任务。为避免这一类跨阶段预约偏差，结合第二章 2.3.2 节的串联排队机理，引入如下两阶段递推算子定义（为与宏决策时隙步长 $\tau=1.0\,\mathrm{s}$ 区分，算子内部的连续相对推演时间统一记为 $\varsigma\geq 0$）：
 
@@ -135,9 +143,9 @@ $\mathbf x_V(s)$ & 价值网络输入 & $34$ & $14$ 维公共上下文 $\mathbf 
 
 在完成与溢出计分上，若任务在截止期前完成且位于三步前瞻窗口内（$\tilde\varsigma_{n,j}^{\mathrm{done}}\leq\allowbreak\min(3.0,\allowbreak s_n)$），则计入可完成分 $+1.0$；若在三步窗口后但在截止期前完成（$\min(3.0,\allowbreak s_n)<\allowbreak\tilde\varsigma_{n,j}^{\mathrm{done}}\leq s_n$），则计入可完成分 $+0.85$ 与溢出分 $+0.15$；若在通信或计算阶段超过截止期，则计入溢出分 $+1.0$。需说明的是，在本章主协议相对截止期限 $d_n-a_n\in[2.0,3.0]\,\mathrm{s}$ 下，任意在途任务恒满足 $s_n\leq 3.0\,\mathrm{s}$ 即 $\min(3.0,s_n)=s_n$，故窗口外 $0.85/0.15$ 折减分支仅作为兼容更长截止期限配置的一般化保护接口保留，在主实验配置中所有按时完成任务均赋予权重 $1.0$。汇总各节点输出即得近似可完成分 $\widehat C(s,k,m)$ 和近似溢出分 $\widehat O(s,k,m)$，用于候选特征及后续状态势评价；实际任务成功计数始终由完整离散事件队列仿真器执行记录确定。由于第一阶段对机间与回传链路采用全局单通道静态尾时刻聚合，并依赖中点/终点代表性几何与待接纳任务贪心接入估计，该算子属于面向特征提取的轻量级解析排队近似，不具有精确多信道动态带宽重分配保证。
 
-在 $932$ 个验证状态--动作对上（对比近似可完成分 $\widehat C(s,k,m)$ 与离散事件队列仿真器三步真实完成数，见图~\ref{fig:ch5-dynamic-protocol}(b)--(c)），释放时间工作守恒 EDF 近似与真实仿真的皮尔逊相关系数为 $0.9996$（精确值 $0.99957$），平均绝对误差（MAE）为 $0.2758$，均方根误差（RMSE）为 $0.6444$；静态单遍 Lindley 近似（记输出为 $\widehat{C}_{km}^{\mathrm{Lin}},\widehat{O}_{km}^{\mathrm{Lin}}$）对应相关系数 $0.9996$（精确值 $0.99963$）、MAE $0.2704$、RMSE $0.6180$。新近似从排队机制上消除了构造反例中“晚释放紧迫任务在模型中提前卡住早释放任务”的跨阶段预约偏差，而在实测工作负载状态上的总体回归误差与静态 Lindley 近似处于同一量级（主要残差均来自第一阶段单通道尾时刻聚合与几何离散化）。因此，本节将该算子定位为物理机理自洽的快速特征与势函数评估器，而不宣称其回归误差普遍低于静态近似。
+图~\ref{fig:ch5-dynamic-protocol}(b) 直观展示了第一阶段通信释放时刻 $\tilde{\varsigma}_{\mathrm{rel}}$ 约束下的先占式 EDF 消除静态单遍预约虚假阻塞的机理；在 $932$ 个验证状态--动作对上（对比近似可完成分 $\widehat C(s,k,m)$ 与离散事件队列仿真器三步真实完成数，见图~\ref{fig:ch5-dynamic-protocol}(c)），释放时间工作守恒 EDF 近似与真实仿真的皮尔逊相关系数为 $0.9996$（精确值 $0.99957$），平均绝对误差（MAE）为 $0.2758$，均方根误差（RMSE）为 $0.6444$；静态单遍 Lindley 近似（记输出为 $\widehat{C}_{km}^{\mathrm{Lin}},\widehat{O}_{km}^{\mathrm{Lin}}$）对应相关系数 $0.9996$（精确值 $0.99963$）、MAE $0.2704$、RMSE $0.6180$。新近似从排队机制上消除了构造反例中“晚释放紧迫任务在模型中提前卡住早释放任务”的跨阶段预约偏差，而在实测工作负载状态上的总体回归误差与静态 Lindley 近似处于同一量级（主要残差均来自第一阶段单通道尾时刻聚合与几何离散化）。因此，本节将该算子定位为物理机理自洽的快速特征与势函数评估器，而不宣称其回归误差普遍低于静态近似。
 
-\subsection{双分支联合分布与期望反馈}
+\subsection{候选等变双分支联合策略网络设计}
 
 运动分支先在给定候选分配方案 $k$ 的条件下对候选运动 $m\in\mathcal{D}_{\mathrm{mot}}(s)$ 评分。令 $p^0_m(m\mid s,k)$ 为正值条件运动先验，$g_m$ 为带线性跳连的单隐层评分网络，则
 \begin{equation}
@@ -160,14 +168,13 @@ $\mathbf x_V(s)$ & 价值网络输入 & $34$ & $14$ 维公共上下文 $\mathbf 
  \end{aligned}
  \label{eq:ch5-joint-policy}
 \end{equation}
-按照上述拼接定义（整体前向特征融合与反向梯度耦合通路如图~\ref{fig:ch5-dual-branch} 所示），运动分支输入 $[\mathbf m_{km},\mathbf a_k,\mathbf c]$ 与分配分支输入 $[\mathbf a_k,\mathbf C_{\mathrm{upper}}(s,k),\mathbf c]$ 的特征维度分别为 $16+14+14=44$ 与 $14+4+14=32$。分配对数几率对 $\mathbf C_{\mathrm{upper}}(s,k)$ 的可微依赖，使下层分配损失梯度可沿式~\eqref{eq:ch5-coupling} 反向传播至运动分支参数 $\theta_m$。关于式~\eqref{eq:ch5-motion-policy}～式~\eqref{eq:ch5-joint-policy} 定义的双分支网络结构，有如下置换等变性质：
+按照上述拼接定义（图~\ref{fig:ch5-dual-branch}(a)--(b) 分别展示了上层条件运动分支 $g_m$ 聚合期望反馈向量 $\mathbf C_{\mathrm{upper}}(s,k)$、下层分配分支 $g_a$ 合成二维自回归联合分布 $\pi_\theta(k,m\mid s)$、仅由真实轨迹更新的独立价值网络 $V_\psi(s)$，以及红色虚线标示的下层损失向上层运动分支的梯度回传通路），运动分支输入 $[\mathbf m_{km},\mathbf a_k,\mathbf c]$ 与分配分支输入 $[\mathbf a_k,\mathbf C_{\mathrm{upper}}(s,k),\mathbf c]$ 的特征维度分别为 $16+14+14=44$ 与 $14+4+14=32$。分配对数几率对 $\mathbf C_{\mathrm{upper}}(s,k)$ 的可微依赖，使下层分配损失梯度可沿式~\eqref{eq:ch5-coupling} 反向传播至运动分支参数 $\theta_m$。关于式~\eqref{eq:ch5-motion-policy}～式~\eqref{eq:ch5-joint-policy} 定义的双分支网络结构，有如下置换等变性质：
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{../docs/figures/fig5_02_equivariant_dual_branch.pdf}
 \bicaption{候选等变双分支联合策略网络、期望反馈向量与价值网络协同架构}{Candidate-equivariant dual-branch joint policy architecture, expected-feedback coupling, and state-value network}
 \label{fig:ch5-dual-branch}
-\sysufignote{（a）上层条件运动分支共享评分器 $g_m$（$44\to 48\to 1$）与四维物理期望反馈向量 $\mathbf{C}_{\mathrm{upper}}(s,k)\in\mathbb{R}^4$ 聚合；（b）下层分配分支评分器 $g_a$（$32\to 48\to 1$）、自回归联合分布生成与仅由真实轨迹更新的价值网络 $V_\psi(s)$，红色虚线标示下层损失向上层运动分支的梯度回传通路。}
 \end{figure}
 
 \begin{lemma}[候选等变双分支策略关于槽位置换的同变性]
@@ -207,7 +214,7 @@ $\mathbf x_V(s)$ & 价值网络输入 & $34$ & $14$ 维公共上下文 $\mathbf 
 
 严格去耦对照把全部八个方案相关运动通道以及方案特征按下层先验边缘化，运动先验也替换为 $\bar p_m^0(m\mid s)=\sum_kp_a^0(k\mid s)p_m^0(m\mid s,k)$，并令 $\mathbf C_{\mathrm{upper}}=\mathbf 0$，从而得到乘积独立策略 $\pi(k,m\mid s)=p_a(k\mid s)p_m(m\mid s)$。独立性验证记录对保存的去耦蒸馏与去耦微调模型在验证状态集上逐状态检验表明，任意两个分配候选 $k,k'\in\mathcal K(s)$ 之间的运动分支条件分布最大 $L_1$ 差异严格满足 $\max_{s,k,k'}\|p_{\theta_m}(\cdot\mid s,k)-p_{\theta_m}(\cdot\mid s,k')\|_1=0.0$。仅去掉期望向量的消融对照则保留 $p_m(m\mid s,k)$ 的方案条件化而仅令 $\mathbf C_{\mathrm{upper}}=\mathbf 0$，用于单独剥离期望反馈通道的作用。
 
-\subsection{规划教师目标与两轮数据聚合}
+\subsection{多步规划教师与两轮数据聚合蒸馏}
 
 引导策略搜索通过轨迹优化生成引导样本以辅助策略参数学习\cite{levine2013guided}，策略蒸馏则进一步将教师策略或规划器的输出分布作为学生网络的监督训练目标\cite{rusu2015distillation}。为使离线规划教师完整可复现，下面给出摊销规划基线评分 $Q_{\mathrm{amort}}(s,k,m)$ 与离线蒸馏教师评分 $Q_T(s,k,m)$ 的显式构成。首先，对候选库中每个联合候选 $(k,m)$，从当前状态克隆离散事件队列仿真器（不注入未来新到达），首步执行 $(k,m)$、随后两步执行级联安全分配与悬停，记录三步确定性推进的完成数 $\Delta S_{\mathrm{det}}^{(3)}$、过期数 $\Delta E_{\mathrm{det}}^{(3)}$、断链数 $\Delta D_{\mathrm{det}}^{(3)}$ 及未完成已接纳计数 $U_{\mathrm{det}}^{(3)}=\max(A_{\mathrm{det}}^{(3)}-S_{\mathrm{det}}^{(3)},0)$，结合拥塞门控系数 $(\eta_{\mathrm{pen}}(s),\zeta(s))$（拥塞门控触发时取 $(0.45,0)$，否则取 $(0.15,0.25)$）与上游基础神经评分 $s_{km}^{\mathrm{neu}}$ 构造确定性三步基础分：
 \begin{equation}
@@ -239,11 +246,11 @@ $\mathbf x_V(s)$ & 价值网络输入 & $34$ & $14$ 维公共上下文 $\mathbf 
 
 借鉴数据聚合（DAgger）思想\cite{ross2011dagger}，第一轮在初始先验选择器与均匀探索混合轨迹上采集状态（常规时段每 $4$ 个宏步采样一次状态，突发前夕与高峰窗口 $t\in[40,100)\,\mathrm{s}$ 加密至每 $2$ 个宏步采样一次）；第二轮由第一轮联合蒸馏学生在环境闭环中运行并按相同步距补充其诱导状态上的教师标注，合并两轮状态集继续训练。优化器采用 Adam（初始学习率 $0.008$ 配合余弦退火调度、L2 权重衰减 $10^{-4}$、梯度范数裁剪阈值 $5.0$、每轮最多 $32$ 个训练 epoch、小批量大小 $16$），按独立验证集上的教师 KL 散度选择最优蒸馏检查点。该两轮数据聚合旨在缓解离线先验轨迹与学生闭环状态分布之间的协变量偏移，在线测试时蒸馏学生完全不再调用教师规划器。
 
-\section{反事实辅助 PPO 微调与神经引导在线控制}
+\section{反事实辅助策略微调与神经引导在线控制设计}
 \label{sec:ch5-rl}
 \label{sec:ch5-deployment}
 
-\subsection{完整真实轨迹奖励与状态价值}
+\subsection{真实轨迹奖励函数与集中式价值估计}
 
 真实环境轨迹按照策略采样的联合动作执行分配及运动。令 $\Delta S_t$、$\Delta E_t$ 和 $\Delta D_t$ 分别为宏步 $t$ 内新增按时完成、过期移除和无线断链事件数，环境即时奖励定义为：
 \begin{equation}
@@ -269,7 +276,7 @@ $\mathbf x_V(s)$ & 价值网络输入 & $34$ & $14$ 维公共上下文 $\mathbf 
 \end{equation}
 队列排空终止处下一状态价值与后续优势置零。Critic 仅使用真实轨迹回报目标 $\widehat R_t$，最小化阈值 $\delta_H=5.0$ 的平滑 Huber 损失加 $10^{-4}$ 的 L2 参数正则（梯度范数裁剪阈值 $5.0$），反事实分支评分不作为 Critic 回归标签。
 
-\subsection{共同工作负载基线与短视界反事实评分}
+\subsection{基于共同随机数的反事实优势估计}
 
 在训练采样中，每个训练工作负载同步运行 $N_t=2$ 条独立采样动作流，利用同源外生到达流（共同随机数）构造留一法（Leave-One-Out）协变量基线\cite{kleijnen1988analyzing,kool2019buy}。对第 $i$ 条动作流，定义阻尼留一优势：
 \begin{equation}
@@ -336,17 +343,16 @@ $\mathbf x_V(s)$ & 价值网络输入 & $34$ & $14$ 维公共上下文 $\mathbf 
 至此，定理 5.4.1 证毕。
 \end{proof}
 
-需指出的是，若公共波动与动作残差存在负协方差或候选残差之间存在强负相关（使 $\operatorname{Var}(\tilde{\varepsilon}_{\mathcal{B}_t})>\operatorname{Var}(\varepsilon)$），需按上述一般恒等式逐项核算净方差变化；同时，实际实现中的候选集 $\mathcal B_t$ 包含确定性 Top-3 候选且采用式~\eqref{eq:ch5-cf-adv} 的组标准差缩放与截断，因此定理 5.4.1 的意义在于阐明共享到达流消去公共加性负载波动的代数机理，而不将实际混合更新宣称为无偏策略梯度。图~\ref{fig:ch5-crn-tree} 汇总了真实双流交互轨迹、每四步触发的共同随机数三步反事实克隆树与 Critic 回归目标严格隔离的协同训练数据流。
+需指出的是，若公共波动与动作残差存在负协方差或候选残差之间存在强负相关（使 $\operatorname{Var}(\tilde{\varepsilon}_{\mathcal{B}_t})>\operatorname{Var}(\varepsilon)$），需按上述一般恒等式逐项核算净方差变化；同时，实际实现中的候选集 $\mathcal B_t$ 包含确定性 Top-3 候选且采用式~\eqref{eq:ch5-cf-adv} 的组标准差缩放与截断，因此定理 5.4.1 的意义在于阐明共享到达流消去公共加性负载波动的代数机理，而不将实际混合更新宣称为无偏策略梯度。图~\ref{fig:ch5-crn-tree} 汇总了由（1）两轮 DAgger 离线规划蒸馏（训后教师退出在线环路）、（2）冻结蒸馏锚点 $\pi_{\mathrm{ref}}$ 约束下真实双流交互轨迹（独占更新价值网络 $V_\psi$）与每四步触发的共同随机数三步反事实展开树（输出组相对优势 $\widehat A_{\mathrm{cf}}$）协同微调、以及（3）零前瞻直接采样与熵校准先验 $\widetilde p$ 剪枝引导 Top-6 MPC 构成的三阶段全流程架构。
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{../docs/figures/fig5_03_distill_crn_mpc_framework.pdf}
 \bicaption{两轮规划蒸馏、共同随机数三步反事实辅助 PPO 微调与双模式在线控制全流程架构}{End-to-end framework of two-round planning distillation, CRN counterfactual-assisted PPO fine-tuning, and dual-mode online control}
 \label{fig:ch5-crn-tree}
-\sysufignote{阶段 I 以离线三步规划教师 $Q_T(s,k,m)$ 执行两轮 DAgger 数据聚合蒸馏（训后退出在线环路）；阶段 II 结合双流留一真实轨迹（独占更新 $V_\psi$）与每 $4$ 步触发的共同随机数三步反事实克隆树（消去公共波动 $\zeta_{\mathrm{com}}$）协同更新联合策略；阶段 III 支持零在线前瞻采样与熵校准 Top-6 MPC 两种部署预算。}
 \end{figure}
 
-\subsection{联合裁剪目标与训练组合}
+\subsection{联合裁剪优化目标与策略微调流程}
 
 Actor 沿用 PPO 裁剪替代目标\cite{schulman2017proximal}。对联合动作 $b=(k,m)$，定义概率比与裁剪损失：
 \begin{equation}
@@ -403,7 +409,7 @@ KL 系数 $\beta_{\mathrm{KL}}$ & $0.015$ & $0.015$ \\
 按各上游模型组的验证集 DSR 从严格正更新轮次中选择检查点，冻结后执行盲测确认评估\;
 \end{algorithm}
 
-\subsection{零在线前瞻与神经引导 Top-6 MPC}
+\subsection{零前瞻快速推理与神经引导模型预测控制}
 
 在线部署阶段设置两种不同计算预算的控制模式（完整流程见算法~\ref{alg:ch5-dynamic-control}）。第一种为“零在线仿真前瞻模式”：控制器在当前公开观察上构建候选库与解析特征，按式~\eqref{eq:ch5-joint-policy}（采样温度 $1.0$）直接采样联合动作并提交实际环境，在线不调用任何离散事件队列仿真器克隆推演，也不查询离线教师（但仍执行上游提议模型、候选安全校验与定义 5.3.1 的解析排队特征计算，故单步耗时并非纯神经网络矩阵乘法开销）。第二种为借鉴学习型模型预测控制思想\cite{hewing2020learning}构建的“神经引导 Top-6 模型预测控制（MPC）模式”：本章利用学习到的联合策略分布将全候选网格裁剪至高先验概率子集，并结合短视界共同随机数队列推演完成在线择优。
 
@@ -473,28 +479,26 @@ KL 系数 $\beta_{\mathrm{KL}}$ & $0.015$ & $0.015$ \\
 
 在统计推断协议上，为严格保留同一工作负载内三组上游模型与两条动作流之间的相关性，采用以独立确认工作负载 $w\in\{1,\ldots,8\}$ 为整群抽样单元的 $B=10{,}000$ 次配对分块 Bootstrap：记控制方案 $c$ 在工作负载 $w$ 下跨 $3\times 2=6$ 个回合汇总的按时完成请求数为 $S_{c,w}$、生成请求数为 $G_w$，第 $b$ 次重采样有放回抽取 $8$ 个工作负载簇索引 $(w_1^*,\ldots,w_8^*)$ 并计算重采样累计 DSR 差值 $\Delta\mathrm{DSR}^{*(b)}=\big[\sum_{\ell=1}^8(S_{c,w_\ell^*}-S_{c',w_\ell^*})\big]/\big(\sum_{\ell=1}^8 G_{w_\ell^*}\big)$，取双侧分位数构造单比较 $95\%$ 置信区间、预设主检验族（$N_{\mathrm{comp}}=8$，分位水平 $0.05/8$）Bonferroni 区间以及覆盖全集 $N_{\mathrm{comp}}=31$ 项比较（分位水平 $0.05/31$）的 Bonferroni 同时置信区间。以下分三个仿真案例依次分析 $17$ 种控制方案综合性能对比、规划蒸馏与反事实微调递进消融以及在线决策推理耗时折中。
 
-\subsection{跨时隙动态排队下多控制策略综合性能对比案例}
+\subsection{跨时隙动态排队控制性能对比仿真}
 
 本章评估的 $17$ 种控制方案按设计机制分为五组：（1）先验与单分支或事后拼接基线组（$4$ 种）：初始先验选择器、仅下层 RL、仅上层 RL 与单层训练后拼接；（2）双分支冷启动 RL 组（$3$ 种）：去耦冷启动 RL、无期望向量冷启动 RL 与联合冷启动 RL；（3）两轮规划蒸馏组（$3$ 种）：去耦蒸馏、无期望向量蒸馏与联合蒸馏；（4）蒸馏热启动反事实辅助微调组（$3$ 种）：去耦微调、无期望向量微调与联合微调；（5）在线前瞻与神经引导 Top-6 MPC 组（$4$ 种）：在线规划基线、先验 Top-6 MPC、蒸馏 Top-6 MPC 与微调 Top-6 MPC。
 
-为完整揭示“阶段 I 离线规划蒸馏 + 阶段 II 在策略反事实微调”两阶段范式的优化收敛轨迹，图~\ref{fig:ch5-reward-convergence} 联合展示了两轮 DAgger 蒸馏的验证集教师前向 KL 散度、跨两阶段全生命周期的闭环回合净环境奖励 $R_{\mathrm{env}}=\sum_t(\Delta S_t-0.65\Delta E_t-0.05\Delta D_t)=S-0.65E-0.05D$（剥离式~\eqref{eq:ch5-real-reward} 中步内队列疏导塑形差项后的真实任务净收益）以及阶段 II 按同分布训练工作负载簇（奇数轮采样簇 $R_1$：$940000\sim940005$；偶数轮采样高负载簇 $R_2$：$940006\sim940011$）分组的采样塑形回报 $\hat{R}_{\mathrm{shape}}=\sum_t r_t$。由图~\ref{fig:ch5-reward-convergence}(a) 可见，第二轮闭环数据聚合使联合蒸馏、去耦蒸馏与无期望向量蒸馏的教师前向 KL 散度在全部三组上游谱系上一致下降（联合蒸馏由 $1.524\pm 0.081$ 降至 $1.458\pm 0.078$）。由图~\ref{fig:ch5-reward-convergence}(b) 可见，阶段 I 蒸馏使联合策略在独立验证集（$941000\sim941002$，每点 $18$ 个配对回合）上的闭环净奖励从初始先验的 $410.87\pm 23.73$ 大幅跃升 $+288.07$ 至 $698.94\pm 10.37$，随后阶段 II 四轮反事实辅助 PPO 微调单调攀升至 $761.59\pm 18.55$（阶段 II 再增 $+62.65$，累计提升 $+350.72$）；反观跳过阶段 I 的联合冷启动 RL 始终停滞在 $389.22\sim 431.42$ 的低位区间。同时，图~\ref{fig:ch5-reward-convergence}(c) 表明，消除奇偶轮工作负载簇切换引起的表观基线波动后，联合微调在簇 $R_1$ 上由 $+193.42$ 升至 $+214.54$、在簇 $R_2$ 上稳定维持正值（四轮均值 $+172.30$），而联合冷启动 RL 因严重队列积压与超期惩罚持续处于负值区间（四轮均值 $-61.18$）。
+为完整揭示“阶段 I 离线规划蒸馏 + 阶段 II 在策略反事实微调”两阶段范式的优化收敛轨迹，图~\ref{fig:ch5-reward-convergence} 联合展示了两轮 DAgger 蒸馏的验证集教师前向 KL 散度、跨两阶段全生命周期的闭环回合净环境奖励 $R_{\mathrm{env}}=\sum_t(\Delta S_t-0.65\Delta E_t-0.05\Delta D_t)=S-0.65E-0.05D$（剥离式~\eqref{eq:ch5-real-reward} 中步内队列疏导塑形差项后的真实任务净收益）以及阶段 II 按同分布训练工作负载簇（奇数轮采样簇 $R_1$：$940000\sim940005$；偶数轮采样高负载簇 $R_2$：$940006\sim940011$）分组的采样塑形回报 $\hat{R}_{\mathrm{shape}}=\sum_t r_t$（图中误差棒、阴影带及本段“$\pm$”数值均表示跨 $n=3$ 组固定上游预训练模型的均值 $\pm 1\,\mathrm{SEM}$）。由图~\ref{fig:ch5-reward-convergence}(a) 可见，第二轮闭环数据聚合使联合蒸馏、去耦蒸馏与无期望向量蒸馏的教师前向 KL 散度在全部三组上游谱系上一致下降（联合蒸馏由 $1.524\pm 0.081$ 降至 $1.458\pm 0.078$）。由图~\ref{fig:ch5-reward-convergence}(b) 可见，阶段 I 蒸馏热启动（绿色底纹区）使联合策略在独立验证集（$941000\sim941002$，每点 $18$ 个配对回合）上的闭环净奖励从初始先验的 $410.87\pm 23.73$ 大幅跃升 $+288.07$ 至 $698.94\pm 10.37$，随后阶段 II 四轮反事实辅助 PPO 微调单调攀升至 $761.59\pm 18.55$（阶段 II 再增 $+62.65$，累计提升 $+350.72$）；反观跳过阶段 I 的联合冷启动 RL 始终停滞在 $389.22\sim 431.42$ 的低位区间。同时，图~\ref{fig:ch5-reward-convergence}(c) 表明，消除奇偶轮工作负载簇切换引起的表观基线波动后，联合微调在簇 $R_1$ 上由 $+193.42$ 升至 $+214.54$、在簇 $R_2$ 上稳定维持正值（四轮均值 $+172.30$），而联合冷启动 RL 因严重队列积压与超期惩罚持续处于负值区间（四轮均值 $-61.18$）。
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{../docs/figures/fig5_08_two_stage_reward_convergence.pdf}
 \bicaption{两阶段全流程训练收敛轨迹：规划蒸馏 KL 下降、闭环净环境奖励跃升与同簇塑形回报演化}{Two-stage training convergence: planning distillation KL reduction, closed-loop net task reward progression, and intra-cluster shaped rollout return}
 \label{fig:ch5-reward-convergence}
-\sysufignote{误差棒与阴影带均表示跨 $n=3$ 组固定上游预训练谱系的均值 $\pm 1\,\mathrm{SEM}$。（a）阶段 I 两轮 DAgger 规划蒸馏在验证状态集上的教师前向 KL 散度；（b）从初始先验经阶段 I 蒸馏热启动（绿色底纹）至阶段 II 四轮 PPO 更新的独立验证集闭环回合净奖励 $R_{\mathrm{env}}=S-0.65E-0.05D$（每检查点 $18$ 个配对回合）；（c）阶段 II 在策略交互采样的塑形累计回报 $\hat{R}_{\mathrm{shape}}=\sum_t r_t$（按奇偶轮交替采样的同分布训练簇 $R_1$ 与 $R_2$ 分组）。}
 \end{figure}
 
-与上述奖励收敛轨迹相印证，图~\ref{fig:ch5-dynamic-validation}(a) 展示了 PPO 更新轮次上的独立验证集 DSR 演化曲线，表~\ref{tab:ch5-dynamic-main} 与图~\ref{fig:ch5-dynamic-arms} 给出了全部 $17$ 种控制方案在盲测确认集上的完整性能对比、接纳—完成率相空间定位及核心配对效应区间。在相同候选动作接口下，初始先验选择器 DSR 为 $44.30\%$，联合冷启动 RL 为 $44.25\%$（表明缺乏规划先验引导的直接冷启动 RL 难以跨越跨时隙长视距信用分配障碍），两轮规划蒸馏学生大幅跃升至 $48.04\%$（较初始先验提升 $+3.74$ 个百分点，按时完成 $121{,}079$ 个请求），联合反事实辅助微调在零在线仿真前瞻下进一步提升至 $48.74\%$（完成 $122{,}842$ 个请求），而结合神经先验剪枝的微调 Top-6 MPC 达到全场最高的 $49.31\%$（完成 $124{,}280$ 个请求）。
+与上述奖励收敛轨迹相印证，图~\ref{fig:ch5-dynamic-validation}(a) 展示了蒸馏热启动微调与冷启动 RL 在 PPO 更新轮次上的独立验证集 DSR 演化曲线，表~\ref{tab:ch5-dynamic-main} 与图~\ref{fig:ch5-dynamic-arms} 给出了全部 $17$ 种控制方案在 $48$ 个盲测确认回合（累计 $G=252{,}024$）上的完整性能对比：其中图~\ref{fig:ch5-dynamic-arms}(a) 展示各方案的全程累计 DSR（大圆点）及三组固定上游预训练模型的子集 DSR（小圆点），图~\ref{fig:ch5-dynamic-arms}(b) 展示代表性方案在接纳率 $\alpha$ 与条件完成率 $\eta$ 相平面上的定位，图~\ref{fig:ch5-dynamic-effects}(c) 给出核心机制比较的配对 $\Delta\mathrm{DSR}$ 森林图（红色竖直虚线为零参考线，粗线为单比较 $95\%$ 置信区间，细线为全集 $N_{\mathrm{comp}}=31$ 项 Bonferroni 同时置信区间，星号表示同时置信区间严格位于零线右侧且不含零点）。在相同候选动作接口下，初始先验选择器 DSR 为 $44.30\%$，联合冷启动 RL 为 $44.25\%$（表明缺乏规划先验引导的直接冷启动 RL 难以跨越跨时隙长视距信用分配障碍），两轮规划蒸馏学生大幅跃升至 $48.04\%$（较初始先验提升 $+3.74$ 个百分点，按时完成 $121{,}079$ 个请求），联合反事实辅助微调在零在线仿真前瞻下进一步提升至 $48.74\%$（完成 $122{,}842$ 个请求），而结合神经先验剪枝的微调 Top-6 MPC 达到全场最高的 $49.31\%$（完成 $124{,}280$ 个请求）。
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{../docs/figures/fig5_05_training_counterfactual_coupling.pdf}
 \bicaption{验证集收敛演化、反事实辅助受控开关消融与运动分支方案依赖度审计}{Validation convergence, controlled counterfactual switch ablation, and motion-branch plan-dependence audit}
 \label{fig:ch5-dynamic-validation}
-\sysufignote{（a）蒸馏热启动微调与冷启动 RL 在独立验证集上的逐轮 DSR 曲线；（b）固定蒸馏初值与暖启动超参数下关闭（$w_{\mathrm{cf}}=0$）与启用（$w_{\mathrm{cf}}=1.25$）反事实辅助模块的确认集配对哑铃对比；（c）验证状态集上运动分支对候选分配的 $L_1$ 依赖度审计（去耦方案精确为 $0.00$，联合微调达 $0.95$）。}
 \end{figure}
 
 \input{docs/tables/ch5_dynamic_main.tex}
@@ -505,16 +509,15 @@ KL 系数 $\beta_{\mathrm{KL}}$ & $0.015$ & $0.015$ \\
 \bicaption{全部十七种控制方案的盲测确认集 DSR、接纳—质量相图与关键配对效应森林图}{Confirmation DSR across all seventeen schemes, admission--quality phase map, and key paired-effect forest plot}
 \label{fig:ch5-dynamic-arms}
 \label{fig:ch5-dynamic-effects}
-\sysufignote{（a）$17$ 种方案在 $48$ 个盲测确认回合（累计 $G=252{,}024$）上的全程 DSR 及三组上游预训练模型子集分布；（b）代表性方案在接纳率 $\alpha$ 与条件完成率 $\eta$ 相平面上的演化定位；（c）核心机制比较的配对 $\Delta\mathrm{DSR}$（粗线为单比较 $95\%$ 区间，细线为全集 $N_{\mathrm{comp}}=31$ 项 Bonferroni 同时置信区间，星号表示严格跨过零线）。}
 \end{figure}
 
-\subsection{规划蒸馏、反事实微调与神经引导 MPC 递进增益消融案例}
+\subsection{核心控制模块递进增益消融仿真}
 
 联合微调在盲测确认集上按时完成 $122{,}842$ 个请求，较联合蒸馏的 $121{,}079$ 个净增 $1{,}763$ 个。全程 DSR 配对差值为 $+0.70$ 个百分点，单比较 $95\%$ 置信区间为 $[+0.51,+0.88]$，主检验族（$N_{\mathrm{comp}}=8$）Bonferroni 区间为 $[+0.43,+0.96]$，全集 $N_{\mathrm{comp}}=31$ 项 Bonferroni 同时置信区间为 $[+0.39,+0.98]$ 个百分点；在三组固定上游预训练模型（组编号 $0,1,2$，每组在相同 $8$ 个工作负载 $\times\ 2$ 个动作流上的生成请求数均为 $84{,}008$，合计 $252{,}024$）上，联合微调按时完成请求数分别为 $41{,}050$、$40{,}892$、$40{,}900$（子集累计 DSR 分别为 $48.86\%$、$48.68\%$、$48.69\%$），联合蒸馏按时完成数分别为 $40{,}468$、$40{,}250$、$40{,}361$（子集累计 DSR 分别为 $48.17\%$、$47.91\%$、$48.05\%$），逐模型组差值分别为 $+0.70$、$+0.76$、$+0.64$ 个百分点（以 $n=3$ 组上游模型为聚类单位的配对 $t_{\mathrm{df}=2}$ 的 $95\%$ 区间为 $[+0.55,+0.85]$ 个百分点），改善方向高度一致。该结果证明完整环境闭环交互与反事实辅助 PPO 微调稳定提升了离线蒸馏学生的闭环服务能力。
 
 \input{docs/tables/ch5_dynamic_effects.tex}
 
-为进一步剥离暖启动微调配置下“短视界反事实组辅助模块”的独立增量贡献，表~\ref{tab:ch5-cf-ablation} 与图~\ref{fig:ch5-dynamic-validation}(b) 给出了在完全相同的冻结蒸馏学生起点（联合蒸馏 $48.04\%$、去耦蒸馏 $47.96\%$）、相同的 $48$ 个确认回合（工作负载 $955000\sim955007$，全集累计生成 $252{,}024$ 个任务）和相同暖启动超参数（表~\ref{tab:ch5-dynamic-hyper} 右列）下，关闭反事实辅助项（$K_{\mathrm{cf}}=0,\ w_{\mathrm{cf}}=0.0$，即纯在策略 PPO-GAE 暖启动微调）与启用反事实辅助项（$K_{\mathrm{cf}}=4,\ w_{\mathrm{cf}}=1.25$）的受控开关消融对比。在保持特征编码、网络拓扑、PPO-GAE 更新与零前瞻测试路径完全一致的受控条件下，两组实验仅改变上述反事实辅助开关。
+为进一步剥离暖启动微调配置下“短视界反事实组辅助模块”的独立增量贡献，表~\ref{tab:ch5-cf-ablation} 与图~\ref{fig:ch5-dynamic-validation}(b)（空心圆与实心圆分别对应关闭与启用反事实辅助的确认集配对哑铃对比）给出了在完全相同的冻结蒸馏学生起点（联合蒸馏 $48.04\%$、去耦蒸馏 $47.96\%$）、相同的 $48$ 个确认回合（工作负载 $955000\sim955007$，全集累计生成 $252{,}024$ 个任务）和相同暖启动超参数（表~\ref{tab:ch5-dynamic-hyper} 右列）下，关闭反事实辅助项（$K_{\mathrm{cf}}=0,\ w_{\mathrm{cf}}=0.0$，即纯在策略 PPO-GAE 暖启动微调）与启用反事实辅助项（$K_{\mathrm{cf}}=4,\ w_{\mathrm{cf}}=1.25$）的受控开关消融对比。在保持特征编码、网络拓扑、PPO-GAE 更新与零前瞻测试路径完全一致的受控条件下，两组实验仅改变上述反事实辅助开关。
 
 \begin{table}[!htbp]
 \centering
@@ -542,24 +545,23 @@ KL 系数 $\beta_{\mathrm{KL}}$ & $0.015$ & $0.015$ \\
 
 \item 固定暖启动配置下反事实辅助模块的增量收益：在保持蒸馏初值与暖启动超参数完全一致的前提下，当 $w_{\mathrm{cf}}=0$ 时，三种暖启动微调策略的 DSR 分别为 $47.92\%$、$47.89\%$ 和 $48.05\%$，相对各自蒸馏起点的差值（$-0.04$、$-0.15$、$+0.01$ 个百分点）置信区间全部跨零（联合微调三组上游模型差值为 $+0.04$、$+0.05$、$-0.07$ 个百分点），表明在当前 $4$ 轮更新预算下，单靠稀疏单步轨迹的在策略 PPO-GAE 未检出相对蒸馏学生的净提升。启用每 $4$ 步一次的共同随机数反事实辅助模块（$w_{\mathrm{cf}}=1.25$）后，去耦微调、无期望向量微调与联合微调在全部三组上游模型上均取得一致正向改善，全集累计分别多完成 $1{,}243$、$1{,}870$ 和 $1{,}742$ 个请求（净增 $+0.49$、$+0.74$ 和 $+0.69$ 个百分点，其中联合微调逐组净差为 $+0.66$、$+0.71$、$+0.71$ 个百分点），从而使联合微调相对蒸馏学生实现 $+0.70$ 个百分点的全 $N_{\mathrm{comp}}=31$ 项 Bonferroni 显著提升。该对比定量证实了共同随机数三步反事实组辅助模块在突破跨时隙信用分配瓶颈上的关键增量价值。
 
-\item 微调组内部双分支耦合参数化的证据边界：在同样启用蒸馏热启动与反事实辅助（$w_{\mathrm{cf}}=1.25$）的条件下，联合微调（$48.74\%$）相对去耦微调（$48.41\%$）高 $+0.33$ 个百分点（$95\%$ 置信区间为 $[-0.08,+0.84]$，三组上游模型差值分别为 $+0.49$、$-0.14$、$+0.65$ 个百分点），相对无期望向量微调（$48.63\%$）高 $+0.11$ 个百分点（$95\%$ 置信区间为 $[-0.15,+0.41]$，三组上游模型差值分别为 $-0.31$、$+0.42$、$+0.21$ 个百分点）。表~\ref{tab:ch5-dynamic-effects} 与图~\ref{fig:ch5-dynamic-effects}(c) 如实报告这些跨零结果，说明当规划蒸馏热启动与反事实组辅助同时在场时，候选分配特征与上游先验本身已捕获大部分队列负载结构，双分支条件化与期望向量 $\mathbf{C}_{\mathrm{upper}}(s,k)$ 主要承担保持槽位置换同变性的结构化参数化职责（图~\ref{fig:ch5-dynamic-validation}(c)），在全程 DSR 上仅提供边际正点估计而未达统计显著；与此同时，在已接纳任务条件完成率 $\eta$ 上，联合微调（全集累计 $92.69\%$，$48$ 回合算术均值 $92.73\%$）相对去耦微调（$91.79\%$，回合均值 $91.85\%$）与无期望向量微调（$92.10\%$，回合均值 $92.17\%$）分别呈现 $+0.90$ 个百分点与 $+0.59$ 个百分点的描述性改善，体现了更审慎的高质量准入与执行协调倾向。
+\item 微调组内部双分支耦合参数化的证据边界：在同样启用蒸馏热启动与反事实辅助（$w_{\mathrm{cf}}=1.25$）的条件下，联合微调（$48.74\%$）相对去耦微调（$48.41\%$）高 $+0.33$ 个百分点（$95\%$ 置信区间为 $[-0.08,+0.84]$，三组上游模型差值分别为 $+0.49$、$-0.14$、$+0.65$ 个百分点），相对无期望向量微调（$48.63\%$）高 $+0.11$ 个百分点（$95\%$ 置信区间为 $[-0.15,+0.41]$，三组上游模型差值分别为 $-0.31$、$+0.42$、$+0.21$ 个百分点）。表~\ref{tab:ch5-dynamic-effects} 与图~\ref{fig:ch5-dynamic-effects}(c) 如实报告这些跨零结果，说明当规划蒸馏热启动与反事实组辅助同时在场时，候选分配特征与上游先验本身已捕获大部分队列负载结构，双分支条件化与期望向量 $\mathbf{C}_{\mathrm{upper}}(s,k)$ 主要承担保持槽位置换同变性的结构化参数化职责（图~\ref{fig:ch5-dynamic-validation}(c) 对验证状态集上运动分支条件分布最大 $L_1$ 方案依赖度的审计显示，去耦方案精确为 $0.00$，联合冷启动为 $0.53$，联合微调达 $0.95$），在全程 DSR 上仅提供边际正点估计而未达统计显著；与此同时，在已接纳任务条件完成率 $\eta$ 上，联合微调（全集累计 $92.69\%$，$48$ 回合算术均值 $92.73\%$）相对去耦微调（$91.79\%$，回合均值 $91.85\%$）与无期望向量微调（$92.10\%$，回合均值 $92.17\%$）分别呈现 $+0.90$ 个百分点与 $+0.59$ 个百分点的描述性改善，体现了更审慎的高质量准入与执行协调倾向。
 \end{enumerate}
 
 在引入神经引导在线前瞻后，微调 Top-6 MPC 的 DSR 达 $49.31\%$，显著高于在线规划基线的 $48.56\%$（全集累计多完成 $1{,}898$ 个请求，提升 $+0.75$ 个百分点，单比较 $95\%$ 区间为 $[+0.41,+1.16]$，主检验族 $N_{\mathrm{comp}}=8$ 的 Bonferroni 区间为 $[+0.29,+1.35]$，全集 $N_{\mathrm{comp}}=31$ 项 Bonferroni 区间为 $[+0.25,+1.42]$ 个百分点；三组上游模型下微调 Top-6 MPC 的子集 DSR 分别为 $49.50\%$、$49.37\%$、$49.07\%$，在线规划基线分别为 $48.64\%$、$48.51\%$、$48.53\%$，逐组差值分别为 $+0.86$、$+0.86$、$+0.54$ 个百分点，配对 $t_{\mathrm{df}=2}$ 的 $95\%$ 区间为 $[+0.30,+1.21]$ 个百分点）。在同一 Top-6 MPC 框架内，先验 Top-6 MPC 为 $45.46\%$，蒸馏 Top-6 MPC 为 $49.10\%$，微调 Top-6 MPC 为 $49.31\%$（显著优于先验 Top-6 MPC $+3.85$ 个百分点，相对蒸馏 Top-6 MPC 高 $+0.21$ 个百分点、$95\%$ 区间 $[-0.06,+0.48]$ 跨零）。与此同时，零在线仿真前瞻的联合微调（$48.74\%$）相对在线规划基线（$48.56\%$）高 $+0.18$ 个百分点（$95\%$ 区间 $[-0.168,+0.605]$，$90\%$ 区间 $[-0.128,+0.523]$，在 $\pm 0.50$ 个百分点界值下满足单侧非劣效判定，在 $\pm 0.75$ 个百分点界值下满足双单侧等效判定）。
 
-图~\ref{fig:ch5-dynamic-service} 进一步将六种代表性控制方案的生成请求分解为按时完成、接纳后过期与未接纳过期三类结局，并给出高峰窗口（$t\in[50,100)\,\mathrm{s}$，$G_{\mathrm{peak}}=144{,}186$）与非高峰时段（$t\in[0,50)\cup[100,200)\,\mathrm{s}$，$G_{\mathrm{nonpeak}}=107{,}838$）的分阶段 DSR 对比。全集累计计数下，联合微调的接纳率 $\alpha$ 为 $52.58\%$（$132{,}524/\allowbreak 252{,}024$），接纳后条件完成率 $\eta$ 为 $92.69\%$（$122{,}842/\allowbreak 132{,}524$，$48$ 回合算术均值为 $92.73\%$）；在线规划基线的接纳率为 $51.76\%$（$130{,}436/\allowbreak 252{,}024$），条件完成率为 $93.83\%$（$122{,}382/\allowbreak 130{,}436$）；微调 Top-6 MPC 则以 $51.38\%$ 的审慎接纳率实现高达 $95.98\%$ 的条件完成率。按到达时段拆分可见：初始先验选择器在高峰与非高峰时段的 DSR 分别为 $39.08\%$ 与 $51.28\%$；联合蒸馏提升至 $41.44\%$ 与 $56.87\%$；零前瞻联合微调进一步达 $41.85\%$ 与 $57.96\%$（在非高峰阶段略高于在线规划基线的 $57.84\%$ 与微调 Top-6 MPC 的 $57.86\%$）；而在突发到达强度激增四倍的高峰窗口内，微调 Top-6 MPC 的高峰 DSR 达到 $42.92\%$，较在线规划基线（$41.62\%$）显著高出 $+1.30$ 个百分点，表明学习先验引导下的在线队列前瞻在重度突发拥塞期具有突出的抗饱和调度优势。
+图~\ref{fig:ch5-dynamic-service}(a)--(b) 进一步将六种代表性控制方案的生成请求分解为按时完成、接纳后过期与未接纳过期三类结局，并给出平峰前、突发高峰（$t\in[50,100)\,\mathrm{s}$，$G_{\mathrm{peak}}=144{,}186$）与恢复期的分到达批次 DSR 对比（非高峰汇总 $t\in[0,50)\cup[100,200)\,\mathrm{s}$，$G_{\mathrm{nonpeak}}=107{,}838$）。全集累计计数下，联合微调的接纳率 $\alpha$ 为 $52.58\%$（$132{,}524/\allowbreak 252{,}024$），接纳后条件完成率 $\eta$ 为 $92.69\%$（$122{,}842/\allowbreak 132{,}524$，$48$ 回合算术均值为 $92.73\%$）；在线规划基线的接纳率为 $51.76\%$（$130{,}436/\allowbreak 252{,}024$），条件完成率为 $93.83\%$（$122{,}382/\allowbreak 130{,}436$）；微调 Top-6 MPC 则以 $51.38\%$ 的审慎接纳率实现高达 $95.98\%$ 的条件完成率。按到达时段拆分可见：初始先验选择器在高峰与非高峰时段的 DSR 分别为 $39.08\%$ 与 $51.28\%$；联合蒸馏提升至 $41.44\%$ 与 $56.87\%$；零前瞻联合微调进一步达 $41.85\%$ 与 $57.96\%$（在非高峰阶段略高于在线规划基线的 $57.84\%$ 与微调 Top-6 MPC 的 $57.86\%$）；而在突发到达强度激增四倍的高峰窗口内，微调 Top-6 MPC 的高峰 DSR 达到 $42.92\%$，较在线规划基线（$41.62\%$）显著高出 $+1.30$ 个百分点，表明学习先验引导下的在线队列前瞻在重度突发拥塞期具有突出的抗饱和调度优势。图~\ref{fig:ch5-dynamic-service}(c) 在代表性确认工作负载 $955000$ 上的逐秒累计未结与过期请求数轨迹（粉色底纹标示 $t\in[50,100)\,\mathrm{s}$ 四倍突发高峰窗口）亦直观印证了这一趋势，微调 Top-6 MPC 较初始先验选择器累计减少 $443$ 次过期。
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{../docs/figures/fig5_06_cohort_peak_queue_dynamics.pdf}
 \bicaption{代表性方案的请求三结局构成、分到达批次 DSR 与突发窗口累计未结过期演化}{Request outcome breakdown, arrival-cohort DSR, and cumulative unserved/expired trajectory across the burst window}
 \label{fig:ch5-dynamic-service}
-\sysufignote{（a）按全集累计生成请求 $G$ 分解的三类服务结局占比；（b）按到达时刻划分平峰前、突发高峰与恢复期的分批次 DSR（微调 Top-6 MPC 高峰期较在线规划高 $+1.30$ 个百分点）；（c）代表性确认工作负载 $955000$ 上逐秒累计未结与过期请求数轨迹（微调 Top-6 MPC 较初始先验减少 $443$ 次过期）。}
 \end{figure}
 
-\subsection{在线决策推理耗时与服务质量折中分析案例}
+\subsection{在线决策耗时与服务质量折中仿真}
 
-表~\ref{tab:ch5-dynamic-cost} 详细列出了七种代表性方案在远程 Linux 实验服务器上（限定数值代数库单线程运行 OMP/\allowbreak MKL/\allowbreak OPENBLAS/\allowbreak NUMEXPR\_\allowbreak NUM\_\allowbreak THREADS\allowbreak =1 并以多进程并发执行确认评估回合）实测的单步决策平均耗时、第 $95$ 百分位尾延迟（$\mathrm{P95}$）、超 $1\,\mathrm{s}$ 步占比与在线仿真计数；图~\ref{fig:ch5-dynamic-cost} 则从“全程 DSR--平均耗时帕累托前沿”与“分运行阶段单步平均耗时”两个互补视角揭示服务质量与计算预算的折中结构。由图~\ref{fig:ch5-dynamic-cost}(a) 可见，联合蒸馏（$0.439\,\mathrm{s},\ 48.04\%$）、联合微调（$0.520\,\mathrm{s},\ 48.74\%$）、蒸馏 Top-6 MPC（$0.711\,\mathrm{s},\ 49.10\%$）与微调 Top-6 MPC（$0.722\,\mathrm{s},\ 49.31\%$）共同构成经验帕累托前沿，其中零前瞻联合微调与神经引导 Top-6 MPC 在全程 DSR 与平均耗时两个维度上均严格帕累托支配在线规划基线（$1.602\,\mathrm{s},\ 48.56\%$）：联合微调耗时降低 $67.5\%$（提速约 $3.08$ 倍），微调 Top-6 MPC 耗时降低 $54.9\%$ 且多完成 $1{,}898$ 个请求。在线仿真计数显示，在线规划基线在 $48$ 个确认回合中累计调用了 $1{,}664{,}565$ 个确定性队列仿真步，微调 Top-6 MPC 仅调用 $58{,}173$ 个预测候选克隆分支，而联合微调的两类在线队列仿真计数均严格为零。
+表~\ref{tab:ch5-dynamic-cost} 详细列出了七种代表性方案在远程 Linux 实验服务器上（限定数值代数库单线程运行 OMP/\allowbreak MKL/\allowbreak OPENBLAS/\allowbreak NUMEXPR\_\allowbreak NUM\_\allowbreak THREADS\allowbreak =1 并以多进程并发执行确认评估回合）实测的单步决策平均耗时、第 $95$ 百分位尾延迟（$\mathrm{P95}$）、超 $1\,\mathrm{s}$ 步占比与在线仿真计数；图~\ref{fig:ch5-dynamic-cost} 则从“全程 DSR--平均耗时帕累托前沿”（图~\ref{fig:ch5-dynamic-cost}(a)）、“分运行阶段单步平均耗时”（图~\ref{fig:ch5-dynamic-cost}(b)）与“零前瞻内部子阶段耗时占比分解”（图~\ref{fig:ch5-dynamic-cost}(c)）三个互补视角揭示服务质量与计算预算的折中结构。由图~\ref{fig:ch5-dynamic-cost}(a) 可见，联合蒸馏（$0.439\,\mathrm{s},\ 48.04\%$）、联合微调（$0.520\,\mathrm{s},\ 48.74\%$）、蒸馏 Top-6 MPC（$0.711\,\mathrm{s},\ 49.10\%$）与微调 Top-6 MPC（$0.722\,\mathrm{s},\ 49.31\%$）共同构成经验帕累托前沿，其中零前瞻联合微调与神经引导 Top-6 MPC 在全程 DSR 与平均耗时两个维度上均严格帕累托支配在线规划基线（$1.602\,\mathrm{s},\ 48.56\%$）：联合微调耗时降低 $67.5\%$（提速约 $3.08$ 倍），微调 Top-6 MPC 耗时降低 $54.9\%$ 且多完成 $1{,}898$ 个请求。在线仿真计数显示，在线规划基线在 $48$ 个确认回合中累计调用了 $1{,}664{,}565$ 个确定性队列仿真步，微调 Top-6 MPC 仅调用 $58{,}173$ 个预测候选克隆分支，而联合微调的两类在线队列仿真计数均严格为零。
 
 \input{docs/tables/ch5_dynamic_cost.tex}
 
@@ -568,7 +570,6 @@ KL 系数 $\beta_{\mathrm{KL}}$ & $0.015$ & $0.015$ \\
 \includegraphics[width=\textwidth]{../docs/figures/fig5_07_decision_cost_pareto.pdf}
 \bicaption{服务质量—决策耗时帕累托前沿、分运行阶段耗时对比与零前瞻内部子模块开销分解}{Empirical DSR--runtime Pareto frontier, operating-stage decision time, and internal zero-lookahead runtime breakdown}
 \label{fig:ch5-dynamic-cost}
-\sysufignote{（a）盲测确认集七种代表性方案的全程 DSR 与单步平均耗时帕累托前沿；（b）平峰期（$t<40\,\mathrm{s}$）、突发拥塞窗口（$40\leq t<105\,\mathrm{s}$）与恢复排空期（$t\geq 105\,\mathrm{s}$）的分阶段耗时对比；（c）零前瞻联合微调内部四类子阶段耗时占比（双分支策略网络张量前向仅占 $0.21\%$ 即约 $1.1\,\mathrm{ms}$）。}
 \end{figure}
 
 结合图~\ref{fig:ch5-dynamic-cost}(b)--(c) 与表~\ref{tab:ch5-dynamic-cost} 可客观界定实时性边界并定量拆解耗时来源：在当前纯 Python 原型实现与多进程并发评估环境下（Intel Xeon Gold 6248R 处理器），联合微调与微调 Top-6 MPC 在全部 $48$ 个确认回合（共 $9{,}696$ 个宏决策步）上的单步耗时中位数分别为 $0.273\,\mathrm{s}$ 和 $0.372\,\mathrm{s}$，$\mathrm{P95}$ 尾延迟分别为 $1.297\,\mathrm{s}$ 和 $2.203\,\mathrm{s}$，单步耗时超过 $1.0\,\mathrm{s}$ 宏步长的比例分别为 $16.9\%$ 和 $24.5\%$（在线规划基线则达 $\mathrm{P95}=5.998\,\mathrm{s}$、超限比例 $29.7\%$）。按运行阶段拆分可见，在平峰期（$t<40\,\mathrm{s}$）与恢复排空期（$t\geq 105\,\mathrm{s}$），联合蒸馏（$0.224\,\mathrm{s}/\allowbreak 0.241\,\mathrm{s}$）、联合微调（$0.294\,\mathrm{s}/\allowbreak 0.260\,\mathrm{s}$）与微调 Top-6 MPC（$0.344\,\mathrm{s}/\allowbreak 0.326\,\mathrm{s}$）均远低于 $1.0\,\mathrm{s}$ 时隙步长；超限尾延迟主要集中于到达强度激增四倍、在途活跃队列深度骤升的突发拥塞窗口（$40\leq t<105\,\mathrm{s}$，在线规划基线阶段均值飙升至 $3.817\,\mathrm{s}$，而联合蒸馏、联合微调与微调 Top-6 MPC 分别压制在 $0.868\,\mathrm{s}$、$1.048\,\mathrm{s}$ 与 $1.546\,\mathrm{s}$，其中 Top-6 三步克隆队列推演相对零前瞻方案全程平均仅增量耗时 $0.202\,\mathrm{s}$，折合每个候选分支约 $33.6\,\mathrm{ms}$）。对零前瞻联合微调内部四个串行子阶段的细粒度计时剖析（跨三组上游模型共 $606$ 个完整决策步）表明：上游虚拟队列顺序前缀分配提议、运动候选构造与回归打分占总耗时的 $73.7\%$，级联安全方案注入与空间救援防碰几何扫描占 $3.2\%$，$K\times N_{\mathrm{mot}}$ 组释放时间串联排队与未来到达解析特征提取占 $22.9\%$，而双分支候选等变策略网络本身的前向张量推理仅占 $0.21\%$（折算约 $1.1\,\mathrm{ms}$）。这证明超过 $99.7\%$ 的零前瞻原型耗时源自解释型 Python 中的对象深拷贝（deepcopy）与串行事件循环开销，而非神经网络前向计算。由于当前仿真采用“零决策等待延迟”理想原型假设（即物理队列推进未挂起等待控制器计算结束），上述计时结果支持所提框架在相同软件栈下相对全候选在线规划显著压降平均计算开销，但尚不构成硬实时闭环部署保证；面向实际宏基站边缘服务器落地，将上述串行排队特征算子与候选构造器以 C++ 编译重写并结合候选网格批量向量化并行，可将常规在线求解延迟压缩至毫秒量级，并配合极端超限时的本地零通信安全回退动作 $(k_{\mathrm{safe}},\mathbf{0})$ 形成完整实时闭环保障。
