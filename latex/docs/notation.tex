@@ -5,7 +5,7 @@
     \item[$\mathcal{I},\ M$] 地面用户终端（UE）集合与总数量（主配置 $M=100$；第四章敏感性含 $60\sim 140$ 及 $3$）
     \item[$H,\ \tau,\ T$] UAV 固定飞行高度（$100\,\mathrm{m}$）、宏决策时隙长度（$1.0\,\mathrm{s}$）与回合步数（第三章 $T=1000$；第五章到达窗口 $200\,\mathrm{s}$）
     \item[$\mathbf{q}_u(t),\ \mathbf{w}_m(t)$] UAV $u$ 与地面 UE $m$ 在时隙 $t$ 的二维水平坐标（$\mathrm{m}$）
-    \item[$\mathbf{p}_u(t),\ \mathbf{p}_m(t)$] UAV $u$ 与地面 UE $m$ 在时隙 $t$ 的三维空间坐标（$\mathrm{m}$）
+    \item[$d_{mu}(t),\ d_{uv}(t),\ d_{u,\mathrm{M}}(t)$] 终端—无人机、机间协作与无人机—宏基站三维欧氏距离（$\mathrm{m}$）
     \item[$v_{\max},\ d_{\min},\ \mathcal{E}(\cdot)$] UAV 最大水平飞行速度（$15\,\mathrm{m/s}$）、最小水平安全间距（$200\,\mathrm{m}$）与确定性几何可行性修复算子
     \item[$R_c,\ R_s$] UAV 自然覆盖服务半径（$100\,\mathrm{m}$）与需求/邻机感知半径（$460\,\mathrm{m}$）
     \item[$\mathcal{U}_u(t),\ \mathcal{C}_m^{\mathrm{cov}}(t)$] 时隙 $t$ 关联至 UAV $u$ 的终端集合与覆盖终端 $m$ 的候选无人机集合
@@ -13,7 +13,7 @@
     \item[$G,\ A,\ S$] 评估单元内实际生成、自然覆盖接纳、在截止期前完成的服务请求计数
     \item[$\mathrm{DSR},\ \alpha,\ \eta$] 端到端截止期满足率（$S/G$）、自然覆盖接纳率（$A/G$）与接纳后条件按时完成率（$S/A$）
     \item[$J,\ c_m(t)$] Jain 公平性指数与终端 $m$ 各类请求在单时隙步长 $\tau$ 内完成交互的累计历史频次
-    \item[$g_{ij}(t),\ R,\ \sigma^2$] 三维无线链路功率增益、可达传输速率（$\mathrm{bit/s}$）与加性高斯白噪声功率（$10^{-13}\,\mathrm{W}$）
+    \item[$g(d),\ R,\ \sigma^2$] 三维视距无线链路功率增益、可达传输速率（$\mathrm{bit/s}$）与加性高斯白噪声功率（$10^{-13}\,\mathrm{W}$）
     \item[$P^{\mathrm{comm}},\ G_0g_0$] 无线发射功率（$0.5\,\mathrm{W}$）与单位距离自由空间信道参考增益常数（$3.244132\times 10^{-4}$）
     \item[$B^{\mathrm{edge}},\ B^{\mathrm{inter}},\ B^{\mathrm{bh}}$] 边缘接入带宽（$40\,\mathrm{MHz}$）、机间协作带宽（$20\,\mathrm{MHz}$）与回传带宽（$0.75\,\mathrm{MHz}$）
     \item[$\beta$] 服务与内容流行度 Zipf 分布偏斜指数（$\beta=0.8$）
@@ -27,17 +27,17 @@
     \item[$b_m,\ a_m,\ \mathcal{C}_m$] 请求 $m$ 的目标执行节点分配变量与硬可行候选节点集合
     \item[$N_j(\mathbf{b}),\ f_{m,j}$] 单时隙协议中分配至 UAV $j$ 的最终批量请求数与等份共享计算频率 $F_j/N_j(\mathbf{b})$
     \item[$o_{u,t},\ \mathbf{o}_t$] 第三章上层单 UAV 定长局部观测（$295$ 维，含 $4$ 邻机槽与 $30$ 用户槽）与五机联合观测
-    \item[$\mathbf{o}_u^{\mathrm{offload}},\ \mathbf{o}_u^{\mathrm{low}},\ \mathbf{r}_{u,m}$] 第三章下层单 UAV 卸载观测（$1405$ 维）、五维来源特征与百槽十四维请求特征
+    \item[$\mathbf{x}_{u,m},\ \mathbf{o}_u^{\mathrm{offload}}$] 第三章上层七维终端槽位特征向量与下层单 UAV 卸载观测（$1405$ 维，含五维本机特征与百槽十四维请求特征）
     \item[$\pi_\theta,\ V_\phi,\ V_\psi$] 参数化策略网络（Actor）与状态价值评价网络（Critic）
     \item[$r_u,\ r_t^{\mathrm{low}}$] 第三章上层含违例惩罚的个体轨迹奖励与下层含自适应违例乘子的团队卸载奖励
     \item[$\lambda_{\mathrm{dsr}},\ \lambda_{\mathrm{mbs}}$] 第三章下层针对条件完成率目标与 MBS 负载上限的自适应惩罚乘子
     \item[$\gamma,\ \lambda_{\mathrm{GAE}},\ \varepsilon$] 强化学习折扣因子、广义优势估计（GAE）平滑系数与 PPO 裁剪系数
     \item[$\mathbf{Q}_u^h,\ \mathbf{K}_i^h,\ \mathbf{V}_i^h,\ d_h$] 多头交叉注意力第 $h$ 头的查询、键、值向量与单头维度（$d_h=8$）
     \item[{$F(\mathbf{a})=(F_1(\mathbf{a}),F_2(\mathbf{a}))$}] 第四章 MC-ITR 的严格二元字典序目标（超时请求总数 $F_1$ 与平均归一化时延 $F_2$）
-    \item[$\mathcal{N}_1(\mathbf{a}),\ R_{\max}$] 第四章单请求迁移邻域集合与局部搜索最大迭代轮数预算（$1000$）
+    \item[$\mathcal{N}_1(\mathbf{a}),\ N_{\mathrm{nbr}},\ R_{\max}$] 第四章单请求迁移邻域集合、单轮候选迁移数与局部搜索最大迭代轮数预算（$1000$）
     \item[$\mathcal{K}(s),\ \mathcal{D}_{\mathrm{mot}}(s),\ N_{\mathrm{mot}}$] 第五章候选卸载分配方案集合（$K$ 项）与候选五机联合位移集合（$N_{\mathrm{mot}}$ 项）
     \item[$P(s),\ k_{\mathrm{safe}},\ R_{\mathrm{rescue}}(s,m)$] 第五章冻结先验加权拥塞压力、保守安全分配方案与待接纳需求空间救援评分
-    \item[$\tilde{\varsigma}_{n,j}^{\mathrm{rel}},\ \tilde{\mathcal{C}}_j(\varsigma)$] 第五章串联排队近似中的任务 CPU 释放时刻与相对时刻 $\varsigma$ 下节点 $j$ 的就绪任务集
+    \item[$\tilde{d}_n,\ \tilde{\varsigma}_{n,j}^{\mathrm{rel}},\ \tilde{\mathcal{C}}_j(\varsigma)$] 第五章任务剩余时限余量（$d_n-t$）、CPU 释放时刻与相对时刻 $\varsigma$ 下节点 $j$ 的就绪任务集
     \item[$\widehat{C}(s,k,m),\ \widehat{O}(s,k,m)$] 两阶段串联排队近似输出的预计可按时完成量与预计排队溢出量
     \item[$\mathbf{c}(s),\ \mathbf{a}_k,\ \mathbf{m}_{km},\ \mathbf{x}_V(s)$] 第五章公共上下文（$14$ 维）、分配特征（$14$ 维）、运动特征（$16$ 维）与价值网络输入（$34$ 维）
     \item[{$\boldsymbol{\phi}_{km},\ \mathbf{C}_{\mathrm{upper}}(s,k)$}] 第五章运动核心交互四维特征向量与上层运动分支加权的期望耦合向量
