@@ -34,10 +34,15 @@
     \label{eq:ch2-sensing-neighbors}
 \end{equation}
 
-记地面终端 $m\in\mathcal{I}$ 的候选覆盖无人机集为 $\mathcal{C}_m^{\mathrm{cov}}(t)=\{v\in\mathcal{U}:\|\mathbf{w}_m(t)-\mathbf{q}_v(t)\|_2\le R_c\}$。在自然覆盖接纳规则下，仅当 $\mathcal{C}_m^{\mathrm{cov}}(t)\neq\varnothing$ 时，终端 $m$ 方可接入网络并按最近邻准则关联至唯一的服务无人机 $u_m^\star(t)$，距离相等时取最小无人机编号打破平局，由此得到无人机 $u$ 的关联终端集：
+记地面终端 $m\in\mathcal{I}$ 的候选覆盖无人机集为 $\mathcal{C}_m^{\mathrm{cov}}(t)=\{v\in\mathcal{U}:\|\mathbf{w}_m(t)-\mathbf{q}_v(t)\|_2\le R_c\}$。在自然覆盖接纳规则下，仅当 $\mathcal{C}_m^{\mathrm{cov}}(t)\neq\varnothing$ 时，终端 $m$ 方可接入网络并按最近邻准则关联至唯一的服务无人机 $u_m^\star(t)$，距离相等时取最小无人机编号打破平局，未进入覆盖范围时记 $u_m^\star(t)=\varnothing$，由此得到关联映射与各无人机关联终端集：
 \begin{equation}
-    u_m^\star(t)=\arg\min_{v\in\mathcal{C}_m^{\mathrm{cov}}(t)}\|\mathbf{w}_m(t)-\mathbf{q}_v(t)\|_2,\qquad
-    \mathcal{U}_u(t)=\big\{m\in\mathcal{I}:\mathcal{C}_m^{\mathrm{cov}}(t)\neq\varnothing,\ u_m^\star(t)=u\big\}.
+    \begin{aligned}
+    u_m^\star(t)&=\begin{cases}
+    \mathop{\arg\min}^{\mathrm{lex}}\limits_{v\in\mathcal{C}_m^{\mathrm{cov}}(t)}\big(\|\mathbf{w}_m(t)-\mathbf{q}_v(t)\|_2,\,v\big), & \mathcal{C}_m^{\mathrm{cov}}(t)\neq\varnothing,\\
+    \varnothing, & \mathcal{C}_m^{\mathrm{cov}}(t)=\varnothing,
+    \end{cases}\\
+    \mathcal{U}_u(t)&=\big\{m\in\mathcal{I}:u_m^\star(t)=u\big\}.
+    \end{aligned}
     \label{eq:ch2-natural-association}
 \end{equation}
 未进入任何无人机物理覆盖半径的地面终端集合记为 $\mathcal{U}_{\mathrm{uncov}}(t)=\mathcal{I}\setminus\bigcup_{u=1}^{N}\mathcal{U}_u(t)$。其生成的请求因缺乏物理接入链路而无法在当步通过后端卸载策略直接交由宏基站或远端无人机处理：在协议 I 的单时隙批量结算规则下，当步未覆盖请求直接记为未接纳失败请求；在协议 II 的跨时隙持续排队规则下，未覆盖请求处于待接纳等待状态，若在截止期前因无人机机动进入覆盖范围则由最近无人机首次接纳，若直至截止期仍未被覆盖则作为未接纳过期失败请求结算。
@@ -65,7 +70,7 @@
     \ \|\mathbf q_u-\mathbf q_v\|_2\geq d_{\min},\ \forall u\neq v\right\}.
     \label{eq:ch2-joint-geometry}
 \end{equation}
-由于分散式策略网络独立输出的原始位移提案不一定天然落入非凸可行集 $\mathcal{Q}_{\mathrm{joint}}$，环境通过确定性可行性修复算子 $\mathcal{E}(\cdot)$ 将原始提案映射为物理可执行位移，其几何修复机理如图~\ref{fig:mec_architecture}(b) 所示：首先对单步步长与边界 $\mathcal{Q}$ 进行裁剪，随后对间距小于 $d_{\min}$ 的无人机对执行有限轮对称排斥推离与步长重投影；若有限轮迭代后仍存在间距冲突，则将冲突无人机回退至上一时隙可行位置 $\mathbf{q}_u(t)$ 直至满足数值容差 $10^{-3}\,\mathrm{m}$，其中协议 II 还进一步沿宏步内线性运动轨迹连续校验全路径最小间距。记无人机 $u$ 的开覆盖圆盘为 $\mathcal{D}_u^\circ(t)=\{\mathbf{w}\in\mathbb{R}^2:\|\mathbf{w}-\mathbf{q}_u(t)\|_2<R_c\}$，基于上述几何与安全间距约束，可得如下性质：
+由于分散式策略网络独立输出的原始位移提案不一定天然落入非凸可行集 $\mathcal{Q}_{\mathrm{joint}}$，环境通过确定性可行性修复算子 $\mathcal{E}(\cdot)$ 将原始提案映射为物理可执行位移，其几何修复机理如图~\ref{fig:mec_architecture}(b) 所示：首先对单步步长与边界 $\mathcal{Q}$ 进行裁剪，随后对间距小于 $d_{\min}$ 的无人机对执行有限轮对称排斥推离与步长重投影；若有限轮迭代后仍存在间距冲突，则将冲突无人机回退至上一时隙可行位置 $\mathbf{q}_u(t)$ 直至满足数值容差 $10^{-3}\,\mathrm{m}$（容差边界内的微小浮点偏差下，式~\eqref{eq:ch2-natural-association} 的字典序最近邻准则仍严格保证各机关联终端集互不相交），其中协议 II 还进一步沿宏步内线性运动轨迹连续校验全路径最小间距。记无人机 $u$ 的开覆盖圆盘为 $\mathcal{D}_u^\circ(t)=\{\mathbf{w}\in\mathbb{R}^2:\|\mathbf{w}-\mathbf{q}_u(t)\|_2<R_c\}$，基于上述几何与安全间距约束，可得如下性质：
 
 \begin{lemma}
 当无人机集群位置满足 $\mathbf{q}(t)\in\mathcal{Q}_{\mathrm{joint}}$ 且 $d_{\min}\geq 2R_c$ 时，各无人机的开覆盖圆盘 $\mathcal{D}_u^\circ(t)$ 互不相交，且式~\eqref{eq:ch2-natural-association} 定义的集合族 $\{\mathcal{U}_1(t),\allowbreak\ldots,\allowbreak\mathcal{U}_N(t),\allowbreak\mathcal{U}_{\mathrm{uncov}}(t)\}$ 两两互不相交且并集等于 $\mathcal{I}$（即构成全体地面终端集合 $\mathcal{I}$ 允许空子集的互斥完备划分）。
@@ -215,7 +220,7 @@
     =\alpha\cdot\eta,
     \label{eq:ch1-dsr-factorization}
 \end{equation}
-其中 $\alpha=A/G$ 为自然覆盖接纳率，$\eta=S/A$ 为接纳后条件按时完成率；当 $A=0$ 时约定 $\eta=0$ 且 $\mathrm{DSR}=0$。同时，记地面终端 $m\in\mathcal{I}$ 截至时隙 $t$ 在单时隙步长阈值 $T_m\le\tau$ 内成功完成计算服务或内容获取请求的累计交互频次为 $c_m(t)$，全体终端的累计交互均衡性由 Jain 公平性指数\cite{jain1984quantitative}衡量：
+其中 $\alpha=A/G$ 为自然覆盖接纳率，$\eta=S/A$ 为接纳后条件按时完成率；当 $G=0$ 时约定 $\alpha=0,\ \eta=0,\ \mathrm{DSR}=0$，当 $G>0$ 且 $A=0$ 时约定 $\eta=0$ 且 $\mathrm{DSR}=0$。同时，记地面终端 $m\in\mathcal{I}$ 截至时隙 $t$ 在单时隙步长阈值 $T_m\le\tau$ 内成功完成计算服务或内容获取请求的累计交互频次为 $c_m(t)$，全体终端的累计交互均衡性由 Jain 公平性指数\cite{jain1984quantitative}衡量：
 \begin{equation}
     J(t)=\frac{\left(\sum_{m=1}^{M}c_m(t)\right)^2}
     {M\sum_{m=1}^{M}c_m(t)^2+\epsilon_0},

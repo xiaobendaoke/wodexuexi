@@ -1,0 +1,3216 @@
+﻿源文件,行,PDF,印刷,定位依据,止行,类型,编号,原文
+abstract,12,9,I,文段,12,行内,,$9.82$
+abstract,12,9,I,文段,12,行内,,$2.85$
+abstract,14,10,II,文段,14,行内,,$29.2\%$
+abstract,14,10,II,文段,14,行内,,$28.5\%$
+abstract,14,10,II,文段,14,行内,,$7.7\%$
+abstract,14,10,II,文段,14,行内,,$11.7\%$
+abstract,16,10,II,文段,16,行内,,$4.44$
+abstract,16,10,II,文段,16,行内,,$67.5\%$
+abstract,16,10,II,文段,16,行内,,$5.01$
+abstract,16,10,II,文段,16,行内,,$54.9\%$
+abstract,24,12,IV,文段,24,行内,,$9.82$
+abstract,24,12,IV,文段,24,行内,,$2.85$
+abstract,26,12,IV,文段,26,行内,,$29.2\%$
+abstract,26,12,IV,文段,26,行内,,$28.5\%$
+abstract,26,12,IV,文段,26,行内,,$7.7\%$
+abstract,26,12,IV,文段,26,行内,,$11.7\%$
+abstract,28,13,V,文段,28,行内,,$4.44$
+abstract,28,13,V,文段,28,行内,,$67.5\%$
+abstract,28,13,V,文段,28,行内,,$5.01$
+abstract,28,13,V,文段,28,行内,,$54.9\%$
+chap02,22,33,13,文段,22,行内,,$L_{\mathrm{area}}\times L_{\mathrm{area}}$
+chap02,22,33,13,文段,22,行内,,$N$
+chap02,22,33,13,文段,22,行内,,"$\mathcal{U}=\{1,2,\ldots,N\}$"
+chap02,22,33,13,文段,22,行内,,$M$
+chap02,22,33,13,文段,22,行内,,"$\mathcal{I}=\{1,2,\ldots,M\}$"
+chap02,22,33,13,文段,22,行内,,"$700\times 700\,\mathrm{m}^2$"
+chap02,22,33,13,文段,22,行内,,$N=5$
+chap02,22,33,13,文段,22,行内,,$M=100$
+chap02,22,33,13,文段,22,行内,,"$\mathbf{q}_{\mathrm{MBS}}=(350,350)\,\mathrm{m}$"
+chap02,22,33,13,文段,22,行内,,"$H_{\mathrm{MBS}}=30\,\mathrm{m}$"
+chap02,22,33,13,文段,22,行内,,"$t\in\{0,1,\ldots,T-1\}$"
+chap02,22,33,13,文段,22,行内,,"$\tau=1.0\,\mathrm{s}$"
+chap02,31,33,13,文段,31,行内,,$t$
+chap02,31,33,13,文段,31,行内,,$u\in\mathcal{U}$
+chap02,31,33,13,文段,31,行内,,"$\mathbf{q}_u(t)=(x_u(t),y_u(t))\in\mathbb{R}^2$"
+chap02,31,33,13,文段,31,行内,,"$H=100\,\mathrm{m}$"
+chap02,31,33,13,文段,31,行内,,$m\in\mathcal{I}$
+chap02,31,33,13,文段,31,行内,,"$\mathbf{w}_m(t)=(x_m(t),y_m(t))\in\mathbb{R}^2$"
+chap02,31,33,13,文段,31,行内,,"$R_c=100\,\mathrm{m}$"
+chap02,31,33,13,文段,31,行内,,"$R_s=460\,\mathrm{m}$"
+chap02,31,33,13,文段,31,行内,,$R_s>R_c$
+chap02,31,33,13,文段,31,行内,,$u$
+chap02,32,33,13,aux,35,编号,2-1,"\begin{equation}
+    \mathcal N_u(t)=\{v\in\mathcal{U}\setminus\{u\}:\|\mathbf q_u(t)-\mathbf q_v(t)\|_2\leq R_s\}.
+    \label{eq:ch2-sensing-neighbors}
+\end{equation}"
+chap02,37,34,14,文段,37,行内,,$m\in\mathcal{I}$
+chap02,37,34,14,文段,37,行内,,$\mathcal{C}_m^{\mathrm{cov}}(t)=\{v\in\mathcal{U}:\|\mathbf{w}_m(t)-\mathbf{q}_v(t)\|_2\le R_c\}$
+chap02,37,34,14,文段,37,行内,,$\mathcal{C}_m^{\mathrm{cov}}(t)\neq\varnothing$
+chap02,37,34,14,文段,37,行内,,$m$
+chap02,37,34,14,文段,37,行内,,$u_m^\star(t)$
+chap02,37,34,14,文段,37,行内,,$u_m^\star(t)=\varnothing$
+chap02,38,34,14,aux,47,编号,2-2,"\begin{equation}
+    \begin{aligned}
+    u_m^\star(t)&=\begin{cases}
+    \mathop{\arg\min}^{\mathrm{lex}}\limits_{v\in\mathcal{C}_m^{\mathrm{cov}}(t)}\big(\|\mathbf{w}_m(t)-\mathbf{q}_v(t)\|_2,\,v\big), & \mathcal{C}_m^{\mathrm{cov}}(t)\neq\varnothing,\\
+    \varnothing, & \mathcal{C}_m^{\mathrm{cov}}(t)=\varnothing,
+    \end{cases}\\
+    \mathcal{U}_u(t)&=\big\{m\in\mathcal{I}:u_m^\star(t)=u\big\}.
+    \end{aligned}
+    \label{eq:ch2-natural-association}
+\end{equation}"
+chap02,48,34,14,文段,48,行内,,$\mathcal{U}_{\mathrm{uncov}}(t)=\mathcal{I}\setminus\bigcup_{u=1}^{N}\mathcal{U}_u(t)$
+chap02,56,34,14,文段,56,行内,,"$\tau=1.0\,\mathrm{s}$"
+chap02,59,34,14,文段,59,行内,,$u$
+chap02,59,34,14,文段,59,行内,,$t$
+chap02,59,34,14,文段,59,行内,,$\boldsymbol{\delta}_u(t)\in\mathbb{R}^2$
+chap02,59,34,14,文段,59,行内,,"$v_{\max}=15\,\mathrm{m/s}$"
+chap02,59,34,14,文段,59,行内,,"$50\,\mathrm{m}$"
+chap02,59,34,14,文段,59,行内,,"$\mathcal{Q}=[50\,\mathrm{m},650\,\mathrm{m}]^2$"
+chap02,60,34,14,aux,65,编号,2-3,"\begin{equation}
+    \mathbf q_u(t+1)=\mathbf q_u(t)+\boldsymbol\delta_u(t),\qquad
+    \|\boldsymbol\delta_u(t)\|_2\leq v_{\max}\tau=15\,\mathrm{m},\qquad
+    \mathbf q_u(t+1)\in\mathcal Q.
+    \label{eq:ch2-swarm-motion}
+\end{equation}"
+chap02,66,34,14,文段,66,行内,,"$d_{\min}=200\,\mathrm{m}$"
+chap02,67,34,14,aux,72,编号,2-4,"\begin{equation}
+    \mathcal Q_{\mathrm{joint}}=
+    \left\{(\mathbf q_1,\ldots,\mathbf q_N):\mathbf q_u\in\mathcal Q,
+    \ \|\mathbf q_u-\mathbf q_v\|_2\geq d_{\min},\ \forall u\neq v\right\}.
+    \label{eq:ch2-joint-geometry}
+\end{equation}"
+chap02,73,35,15,文段,73,行内,,$\mathcal{Q}_{\mathrm{joint}}$
+chap02,73,35,15,文段,73,行内,,$\mathcal{E}(\cdot)$
+chap02,73,35,15,文段,73,行内,,$\mathcal{Q}$
+chap02,73,35,15,文段,73,行内,,$d_{\min}$
+chap02,73,35,15,文段,73,行内,,$\mathbf{q}_u(t)$
+chap02,73,35,15,文段,73,行内,,"$10^{-3}\,\mathrm{m}$"
+chap02,73,35,15,文段,73,行内,,$u$
+chap02,73,35,15,文段,73,行内,,$\mathcal{D}_u^\circ(t)=\{\mathbf{w}\in\mathbb{R}^2:\|\mathbf{w}-\mathbf{q}_u(t)\|_2<R_c\}$
+chap02,76,35,15,文段,76,行内,,$\mathbf{q}(t)\in\mathcal{Q}_{\mathrm{joint}}$
+chap02,76,35,15,文段,76,行内,,$d_{\min}\geq 2R_c$
+chap02,76,35,15,文段,76,行内,,$\mathcal{D}_u^\circ(t)$
+chap02,76,35,15,文段,76,行内,,"$\{\mathcal{U}_1(t),\allowbreak\ldots,\allowbreak\mathcal{U}_N(t),\allowbreak\mathcal{U}_{\mathrm{uncov}}(t)\}$"
+chap02,76,35,15,文段,76,行内,,$\mathcal{I}$
+chap02,76,35,15,文段,76,行内,,$\mathcal{I}$
+chap02,80,35,15,文段,80,行内,,$u\neq v$
+chap02,80,35,15,文段,80,行内,,$\mathbf{w}\in\mathcal{D}_u^\circ(t)\cap\mathcal{D}_v^\circ(t)$
+chap02,81,35,15,邻近估计,83,无号,,"\[
+    \|\mathbf{q}_u(t)-\mathbf{q}_v(t)\|_2\leq\|\mathbf{w}-\mathbf{q}_u(t)\|_2+\|\mathbf{w}-\mathbf{q}_v(t)\|_2<2R_c\leq d_{\min}.
+\]"
+chap02,84,35,15,文段,84,行内,,$\|\mathbf{q}_u(t)-\mathbf{q}_v(t)\|_2\geq d_{\min}$
+chap02,84,35,15,文段,84,行内,,$m$
+chap02,84,35,15,文段,84,行内,,"$\mathcal{U}_{\min(u,v)}(t)$"
+chap02,84,35,15,文段,84,行内,,$\mathcal{U}_{\mathrm{uncov}}(t)=\mathcal{I}\setminus\bigcup_{u=1}^N\mathcal{U}_u(t)$
+chap02,84,35,15,文段,84,行内,,$\mathcal{I}$
+chap02,87,35,15,文段,87,行内,,$d_{\min}=2R_c$
+chap02,87,35,15,文段,87,行内,,$N$
+chap02,92,35,15,文段,92,行内,,$m$
+chap02,92,35,15,文段,92,行内,,$u$
+chap02,92,35,15,文段,92,行内,,$u$
+chap02,92,35,15,文段,92,行内,,$v$
+chap02,92,35,15,文段,92,行内,,$u$
+chap02,93,35,15,aux,100,编号,2-5,"\begin{equation}
+    \begin{aligned}
+    d_{mu}(t)&=\sqrt{\|\mathbf w_m(t)-\mathbf q_u(t)\|_2^2+H^2},\qquad
+    d_{uv}(t)=\|\mathbf q_u(t)-\mathbf q_v(t)\|_2,\\
+    d_{u,\mathrm{M}}(t)&=\sqrt{\|\mathbf q_u(t)-\mathbf q_{\mathrm{MBS}}\|_2^2+(H-H_{\mathrm{MBS}})^2}.
+    \end{aligned}
+    \label{eq:ch2-distance}
+\end{equation}"
+chap02,104,36,16,文段,104,行内,,$\|\mathbf{w}_m(t)-\mathbf{q}_u(t)\|_2\leq R_c=H$
+chap02,104,36,16,文段,104,行内,,$45^\circ$
+chap02,104,36,16,文段,104,行内,,$B^{\mathrm{edge}}$
+chap02,104,36,16,文段,104,行内,,$B^{\mathrm{inter}}$
+chap02,104,36,16,文段,104,行内,,$B^{\mathrm{bh}}$
+chap02,104,36,16,文段,104,行内,,$N_{\mathrm{act}}\ge 1$
+chap02,104,36,16,文段,104,行内,,$P^{\mathrm{comm}}$
+chap02,104,36,16,文段,104,行内,,$1/N_{\mathrm{act}}$
+chap02,107,36,16,文段,107,行内,,"$B\in\{B^{\mathrm{edge}},B^{\mathrm{inter}},B^{\mathrm{bh}}\}$"
+chap02,107,36,16,文段,107,行内,,$P^{\mathrm{comm}}$
+chap02,107,36,16,文段,107,行内,,"$d\in\{d_{mu}(t),d_{uv}(t),d_{u,\mathrm{M}}(t)\}$"
+chap02,107,36,16,文段,107,行内,,$g(d)=G_0g_0/d^2$
+chap02,107,36,16,文段,107,行内,,$G_0g_0=3.244132\times 10^{-4}$
+chap02,107,36,16,文段,107,行内,,$\sigma^2$
+chap02,107,36,16,文段,107,行内,,$N_{\mathrm{act}}\ge 1$
+chap02,107,36,16,文段,107,行内,,$\mathrm{bit/s}$
+chap02,108,36,16,aux,111,编号,2-6,"\begin{equation}
+    R=\frac{B}{N_{\mathrm{act}}}\log_2\left(1+\frac{P^{\mathrm{comm}}g(d)}{\sigma^2}\right).
+    \label{eq:ch2-link-rate}
+\end{equation}"
+chap02,112,36,16,文段,112,行内,,$N_{\mathrm{act}}$
+chap02,112,36,16,文段,112,行内,,$N_{\mathrm{act}}=1$
+chap02,112,36,16,文段,112,行内,,$L_m$
+chap02,112,36,16,文段,112,行内,,"$8\,\mathrm{bit/Byte}$"
+chap02,113,36,16,aux,116,编号,2-7,"\begin{equation}
+    T^{\mathrm{tx}}_m=\frac{8L_m}{R}.
+    \label{eq:ch2-byte-bit}
+\end{equation}"
+chap02,125,36,16,文段,125,行内,,$t$
+chap02,125,36,16,文段,125,行内,,$\mathcal{M}(t)$
+chap02,125,36,16,文段,125,行内,,"$\mathcal{J}=\{1,\ldots,N,\mathrm{MBS}\}$"
+chap02,125,36,16,文段,125,行内,,$m\in\mathcal{M}(t)$
+chap02,125,36,16,文段,125,行内,,"$(L_m,C_m,D_m,s(m))$"
+chap02,125,36,16,文段,125,行内,,$L_m$
+chap02,125,36,16,文段,125,行内,,$C_m$
+chap02,125,36,16,文段,125,行内,,$D_m$
+chap02,125,36,16,文段,125,行内,,$s(m)$
+chap02,125,36,16,文段,125,行内,,$s=s(m)$
+chap02,125,36,16,文段,125,行内,,$\mathrm{cycles/Byte}$
+chap02,125,36,16,文段,125,行内,,$\omega_s$
+chap02,126,36,16,aux,129,编号,2-8,"\begin{equation}
+    C_m=\omega_{s(m)} L_m.
+    \label{eq:ch2-cycles}
+\end{equation}"
+chap02,130,36,16,文段,130,行内,,$s$
+chap02,130,36,16,文段,130,行内,,$B_s$
+chap02,130,36,16,文段,130,行内,,$j\in\mathcal{U}$
+chap02,130,36,16,文段,130,行内,,$S_j^{\mathrm{cache}}$
+chap02,130,36,16,文段,130,行内,,$t$
+chap02,130,36,16,文段,130,行内,,$s$
+chap02,130,36,16,文段,130,行内,,"$h_{j,s}(t)\in\{0,1\}$"
+chap02,131,37,17,aux,134,编号,2-9,"\begin{equation}
+    \sum_s h_{j,s}(t)B_s\leq S_j^{\mathrm{cache}},
+    \label{eq:ch2-cache-capacity}
+\end{equation}"
+chap02,137,37,17,文段,137,行内,,$u=u_m^\star(t)$
+chap02,137,37,17,文段,137,行内,,$m$
+chap02,137,37,17,文段,137,行内,,$b_m\in\mathcal{J}$
+chap02,139,37,17,文段,139,行内,,$b_m=u$
+chap02,139,37,17,文段,139,行内,,$u$
+chap02,139,37,17,文段,139,行内,,"$h_{u,s(m)}(t)=0$"
+chap02,139,37,17,文段,139,行内,,$u$
+chap02,140,37,17,文段,140,行内,,$b_m=j\in\mathcal{U}\setminus\{u\}$
+chap02,140,37,17,文段,140,行内,,$u$
+chap02,140,37,17,文段,140,行内,,$\|\mathbf{q}_u-\mathbf{q}_j\|_2\le R_s$
+chap02,140,37,17,文段,140,行内,,$j$
+chap02,140,37,17,文段,140,行内,,$j$
+chap02,141,37,17,文段,141,行内,,$b_m=\mathrm{MBS}$
+chap02,141,37,17,文段,141,行内,,$u$
+chap02,157,38,18,文段,157,行内,,$\mathcal{M}(t)$
+chap02,157,38,18,文段,157,行内,,$j\in\mathcal{U}$
+chap02,157,38,18,文段,157,行内,,$F_j$
+chap02,157,38,18,文段,157,行内,,$\mathbf{b}=(b_m)_{m\in\mathcal{M}(t)}$
+chap02,157,38,18,文段,157,行内,,$j$
+chap02,157,38,18,文段,157,行内,,$N_j(\mathbf{b})=\sum_{m\in\mathcal{M}(t)}\mathbb{I}\{b_m=j\}$
+chap02,157,38,18,文段,157,行内,,"$f_{m,j}=F_j/N_j(\mathbf{b})$"
+chap02,158,38,18,aux,162,编号,2-10,"\begin{equation}
+    T^{\mathrm{cmp}}_{m,j}=\frac{C_m}{f_{m,j}}
+    =\frac{C_m N_j(\mathbf{b})}{F_j},\qquad N_j(\mathbf{b})\geq 1.
+    \label{eq:ch2-shared-computation}
+\end{equation}"
+chap02,163,38,18,文段,163,行内,,$m^\star$
+chap02,163,38,18,文段,163,行内,,$j\in\mathcal{U}$
+chap02,163,38,18,文段,163,行内,,$j'\in\mathcal{U}$
+chap02,163,38,18,文段,163,行内,,$\mathbf{b}'$
+chap02,163,38,18,文段,163,行内,,$m\neq m^\star$
+chap02,164,38,18,aux,168,编号,2-11,"\begin{equation}
+    \Delta T_m^{\mathrm{cmp}}(\mathbf{b}\to\mathbf{b}')=
+    -\frac{C_m}{F_j}\mathbb{I}\{b_m=j\}+\frac{C_m}{F_{j'}}\mathbb{I}\{b_m=j'\},\qquad m\neq m^\star.
+    \label{eq:ch2-batch-externality}
+\end{equation}"
+chap02,169,38,18,文段,169,行内,,$F_{\mathrm{M}}$
+chap02,169,38,18,文段,169,行内,,$m$
+chap02,169,38,18,文段,169,行内,,$\mathbf{b}$
+chap02,169,38,18,文段,169,行内,,$T_m(\mathbf{b})$
+chap02,169,38,18,文段,169,行内,,$\mathbf{b}$
+chap02,169,38,18,文段,169,行内,,$F_1(\mathbf{b})$
+chap02,169,38,18,文段,169,行内,,$F_2(\mathbf{b})$
+chap02,170,38,18,aux,174,编号,2-12,"\begin{equation}
+    F_1(\mathbf{b})=\sum_{m\in\mathcal{M}(t)}\mathbb{I}\big\{T_m(\mathbf{b})>D_m\big\},\qquad
+    F_2(\mathbf{b})=\frac{1}{\max(|\mathcal{M}(t)|,1)}\sum_{m\in\mathcal{M}(t)}\frac{T_m(\mathbf{b})}{D_m},
+    \label{eq:ch2-lexicographic-pair}
+\end{equation}"
+chap02,175,38,18,文段,175,行内,,$F(\mathbf{b}')<_{\mathrm{lex}}F(\mathbf{b})$
+chap02,176,39,19,aux,181,编号,2-13,"\begin{equation}
+    \Big(F_1(\mathbf{b}') < F_1(\mathbf{b})\Big)
+    \ \lor\ 
+    \Big(F_1(\mathbf{b}') = F_1(\mathbf{b})\ \land\ F_2(\mathbf{b}') < F_2(\mathbf{b})\Big).
+    \label{eq:ch2-matching-cost}
+\end{equation}"
+chap02,197,40,20,aux,197,行内,,"$f_{m,j}=F_j/N_j(\mathbf{b})$"
+chap02,198,40,20,aux,198,行内,,$25$
+chap02,198,40,20,aux,198,行内,,$50$
+chap02,198,40,20,aux,198,行内,,$\beta=0.8$
+chap02,198,40,20,aux,198,行内,,$200$
+chap02,198,40,20,aux,198,行内,,$4$
+chap02,198,40,20,aux,198,行内,,"$1.0\,\mathrm{s}$"
+chap02,198,40,20,aux,198,行内,,$10$
+chap02,198,40,20,aux,198,行内,,"$0.1\,\mathrm{s}$"
+chap02,199,40,20,aux,199,行内,,$100$
+chap02,199,40,20,aux,199,行内,,$5$
+chap02,199,40,20,aux,199,行内,,$100$
+chap02,199,40,20,aux,199,行内,,$5$
+chap02,199,40,20,aux,199,行内,,"$200\,\mathrm{m}$"
+chap02,200,40,20,aux,200,行内,,$\mathrm{DSR}$
+chap02,216,39,19,文段,216,行内,,$G$
+chap02,216,39,19,文段,216,行内,,$A$
+chap02,216,39,19,文段,216,行内,,$S$
+chap02,216,39,19,文段,216,行内,,$G>0$
+chap02,216,39,19,文段,216,行内,,$A>0$
+chap02,216,39,19,文段,216,行内,,$\mathrm{DSR}$
+chap02,217,41,21,aux,222,编号,2-14,"\begin{equation}
+    \mathrm{DSR}=\frac{S}{G}
+    =\frac{A}{G}\cdot\frac{S}{A}
+    =\alpha\cdot\eta,
+    \label{eq:ch1-dsr-factorization}
+\end{equation}"
+chap02,223,41,21,文段,223,行内,,$\alpha=A/G$
+chap02,223,41,21,文段,223,行内,,$\eta=S/A$
+chap02,223,41,21,文段,223,行内,,$G=0$
+chap02,223,41,21,文段,223,行内,,"$\alpha=0,\ \eta=0,\ \mathrm{DSR}=0$"
+chap02,223,41,21,文段,223,行内,,$G>0$
+chap02,223,41,21,文段,223,行内,,$A=0$
+chap02,223,41,21,文段,223,行内,,$\eta=0$
+chap02,223,41,21,文段,223,行内,,$\mathrm{DSR}=0$
+chap02,223,41,21,文段,223,行内,,$m\in\mathcal{I}$
+chap02,223,41,21,文段,223,行内,,$t$
+chap02,223,41,21,文段,223,行内,,$T_m\le\tau$
+chap02,223,41,21,文段,223,行内,,$c_m(t)$
+chap02,224,41,21,aux,228,编号,2-15,"\begin{equation}
+    J(t)=\frac{\left(\sum_{m=1}^{M}c_m(t)\right)^2}
+    {M\sum_{m=1}^{M}c_m(t)^2+\epsilon_0},
+    \label{eq:ch2-jain}
+\end{equation}"
+chap02,229,41,21,文段,229,行内,,$\epsilon_0=10^{-9}$
+chap02,229,41,21,文段,229,行内,,$\pi^{(1)}$
+chap02,229,41,21,文段,229,行内,,$\pi^{(0)}$
+chap02,229,41,21,文段,229,行内,,"$b\in\{1,\ldots,n\}$"
+chap02,229,41,21,文段,229,行内,,$G_b>0$
+chap02,229,41,21,文段,229,行内,,"$A_b^{(1)}>0,\ A_b^{(0)}>0$"
+chap02,229,41,21,文段,229,行内,,$\pi^{(k)}$
+chap02,229,41,21,文段,229,行内,,$b$
+chap02,229,41,21,文段,229,行内,,$\alpha_b^{(k)}=A_b^{(k)}/G_b$
+chap02,229,41,21,文段,229,行内,,$\eta_b^{(k)}=S_b^{(k)}/A_b^{(k)}$
+chap02,229,41,21,文段,229,行内,,"$k\in\{0,1\}$"
+chap02,232,41,21,文段,232,行内,,$b$
+chap02,232,41,21,文段,232,行内,,$d_b=\mathrm{DSR}_b^{(1)}-\mathrm{DSR}_b^{(0)}$
+chap02,233,41,21,aux,237,编号,2-16,"\begin{equation}
+    d_b=\frac{S_b^{(1)}-S_b^{(0)}}{G_b}
+    =\bar{\eta}_b\big(\alpha_b^{(1)}-\alpha_b^{(0)}\big)+\bar{\alpha}_b\big(\eta_b^{(1)}-\eta_b^{(0)}\big).
+    \label{eq:ch2-dsr-symmetric-diff}
+\end{equation}"
+chap02,238,41,21,文段,238,行内,,$\bar{\alpha}_b=(\alpha_b^{(1)}+\alpha_b^{(0)})/2$
+chap02,238,41,21,文段,238,行内,,$\bar{\eta}_b=(\eta_b^{(1)}+\eta_b^{(0)})/2$
+chap02,242,41,21,文段,242,行内,,$G_b^{(1)}=G_b^{(0)}=G_b$
+chap02,242,41,21,文段,242,行内,,$\bar{\alpha}_b$
+chap02,242,41,21,文段,242,行内,,$\bar{\eta}_b$
+chap02,242,41,21,文段,242,行内,,$\pm\frac{1}{2}\alpha_b^{(0)}\eta_b^{(1)}$
+chap02,242,41,21,文段,242,行内,,$\pm\frac{1}{2}\alpha_b^{(1)}\eta_b^{(0)}$
+chap02,243,41,21,邻近估计,247,无号,,"\[
+    \bar{\eta}_b\big(\alpha_b^{(1)}-\alpha_b^{(0)}\big)+\bar{\alpha}_b\big(\eta_b^{(1)}-\eta_b^{(0)}\big)
+    =\alpha_b^{(1)}\eta_b^{(1)}-\alpha_b^{(0)}\eta_b^{(0)}
+    =\frac{S_b^{(1)}-S_b^{(0)}}{G_b}=d_b.
+\]"
+chap02,251,41,21,文段,251,行内,,$\bar{\eta}_b(\alpha_b^{(1)}-\alpha_b^{(0)})$
+chap02,251,41,21,文段,251,行内,,$\bar{\alpha}_b(\eta_b^{(1)}-\eta_b^{(0)})$
+chap02,251,41,21,文段,251,行内,,$t$
+chap02,251,41,21,文段,251,行内,,$\{d_b\}_{b=1}^n$
+chap02,253,42,22,文段,253,行内,,"$t\in\{0,\ldots,T-1\}$"
+chap02,253,42,22,文段,253,行内,,$s_t\in\mathcal{S}$
+chap02,253,42,22,文段,253,行内,,$a_t\sim\pi_\theta(\cdot\mid o_t)$
+chap02,253,42,22,文段,253,行内,,"$P(s_{t+1}\mid s_t,a_t)$"
+chap02,253,42,22,文段,253,行内,,$r_t$
+chap02,253,42,22,文段,253,行内,,"$\gamma\in(0,1)$"
+chap02,254,42,22,aux,257,编号,2-17,"\begin{equation}
+    \mathcal{J}(\theta)=\mathbb{E}_{\pi_\theta}\left[\sum_{t=0}^{T-1}\gamma^t r_t\right].
+    \label{eq:ch2-return}
+\end{equation}"
+chap02,258,42,22,文段,258,行内,,$V_\phi(s_T)=0$
+chap02,258,42,22,文段,258,行内,,$V_\phi$
+chap02,258,42,22,文段,258,行内,,$\delta_t=r_t+\gamma V_\phi(s_{t+1})-V_\phi(s_t)$
+chap02,258,42,22,文段,258,行内,,$\widehat{A}_t=\sum_{l=0}^{T-1-t}(\gamma\lambda_{\mathrm{GAE}})^l\delta_{t+l}$
+chap02,258,42,22,文段,258,行内,,$\rho_t(\theta)=\pi_\theta(a_t\mid o_t)/\pi_{\theta_{\mathrm{old}}}(a_t\mid o_t)$
+chap02,259,42,22,aux,264,编号,2-18,"\begin{equation}
+    L_{\mathrm{clip}}(\theta)=\mathbb{E}_{\pi_{\theta_{\mathrm{old}}}}\left[
+       \min\Big(\rho_t(\theta)\widehat{A}_t,\,
+       \operatorname{clip}\big(\rho_t(\theta),1-\varepsilon,1+\varepsilon\big)\widehat{A}_t\Big)\right].
+    \label{eq:ch2-ppo-clip}
+\end{equation}"
+chap03,26,44,24,文段,26,行内,,$N=5$
+chap03,26,44,24,文段,26,行内,,"$\mathcal{U}=\{1,\ldots,N\}$"
+chap03,26,44,24,文段,26,行内,,"$(350,350,30)\,\mathrm{m}$"
+chap03,26,44,24,文段,26,行内,,$M=100$
+chap03,26,44,24,文段,26,行内,,"$\mathcal{I}=\{1,\ldots,M\}$"
+chap03,26,44,24,文段,26,行内,,"$15\,\mathrm{m}$"
+chap03,26,44,24,文段,26,行内,,$85\%$
+chap03,26,44,24,文段,26,行内,,"$100\,\mathrm{m}$"
+chap03,26,44,24,文段,26,行内,,"$400\,\mathrm{m}$"
+chap03,26,44,24,文段,26,行内,,$15\%$
+chap03,26,44,24,文段,26,行内,,"$R_c=100\,\mathrm{m}$"
+chap03,26,44,24,文段,26,行内,,"$d_{\min}=200\,\mathrm{m}=2R_c$"
+chap03,26,44,24,文段,26,行内,,$\{\mathcal{U}_u(t)\}_{u=1}^N$
+chap03,26,44,24,文段,26,行内,,$G$
+chap03,26,44,24,文段,26,行内,,$A$
+chap03,26,44,24,文段,26,行内,,"$R_s=460\,\mathrm{m}$"
+chap03,26,44,24,文段,26,行内,,$30$
+chap03,35,44,24,文段,35,行内,,$u$
+chap03,35,44,24,文段,35,行内,,$\mathbf{z}_u\in\mathbb{R}^2$
+chap03,35,44,24,文段,35,行内,,"$\mathbf{a}_u=\operatorname{clip}(\mathbf{z}_u,-1,1)$"
+chap03,36,44,24,aux,41,编号,3-1,"\begin{equation}
+    \widetilde{\Delta\mathbf q}_u
+    =v_{\max}\tau\min(\|\mathbf a_u\|_2,1)
+      \frac{\mathbf a_u}{\|\mathbf a_u\|_2+\epsilon_0}.
+    \label{eq:ch3-radial-action}
+\end{equation}"
+chap03,42,44,24,文段,42,行内,,"$v_{\max}=15\,\mathrm{m/s}$"
+chap03,42,44,24,文段,42,行内,,"$\tau=1.0\,\mathrm{s}$"
+chap03,42,44,24,文段,42,行内,,$\epsilon_0=10^{-9}$
+chap03,42,44,24,文段,42,行内,,"$(1,1)$"
+chap03,42,44,24,文段,42,行内,,$\sqrt{2}>1$
+chap03,42,44,24,文段,42,行内,,"$v_{\max}\tau=15\,\mathrm{m}$"
+chap03,42,44,24,文段,42,行内,,$\mathcal{E}$
+chap03,42,44,24,文段,42,行内,,$40$
+chap03,42,44,24,文段,42,行内,,"$\mathcal{Q}=[50\,\mathrm{m},650\,\mathrm{m}]^2$"
+chap03,44,44,24,文段,44,行内,,$t$
+chap03,44,44,24,文段,44,行内,,$\mathbf{q}(t)$
+chap03,44,44,24,文段,44,行内,,$\mathbf{h}(t)$
+chap03,44,44,24,文段,44,行内,,$\mathbf{b}(t)$
+chap03,44,44,24,文段,44,行内,,$\{T_m(t)\}$
+chap03,44,44,24,文段,44,行内,,$T_m(t)\leq D_m$
+chap03,44,44,24,文段,44,行内,,$\mathbf{q}(t+1)$
+chap03,44,44,24,文段,44,行内,,$\mathbf{b}(t)$
+chap03,44,44,24,文段,44,行内,,$\mathbf{a}(t)$
+chap03,44,44,24,文段,44,行内,,$\mathbf{q}(t+1)$
+chap03,46,45,25,文段,46,行内,,$N_{\mathrm{act}}=1$
+chap03,46,45,25,文段,46,行内,,$u$
+chap03,46,45,25,文段,46,行内,,$m\in\mathcal{U}_u(t)$
+chap03,46,45,25,文段,46,行内,,"$B^{\mathrm{edge}}=40\,\mathrm{MHz}$"
+chap03,46,45,25,文段,46,行内,,$n_u^{\mathrm{assoc}}(t)=|\mathcal{U}_u(t)|\geq 1$
+chap03,47,45,25,aux,52,编号,3-2,"\begin{equation}
+    R^{\mathrm{edge}}_{m,u}(t)=
+    \frac{B^{\mathrm{edge}}}{n_u^{\mathrm{assoc}}(t)}
+    \log_2\left(1+\frac{P^{\mathrm{comm}}g_{m,u}(t)}{\sigma^2}\right).
+    \label{eq:edge-rate}
+\end{equation}"
+chap03,53,45,25,文段,53,行内,,$n_u^{\mathrm{assoc}}(t)$
+chap03,53,45,25,文段,53,行内,,$N_u(t)$
+chap03,53,45,25,文段,53,行内,,$n_u^{\mathrm{assoc}}(t)$
+chap03,53,45,25,文段,53,行内,,$N_u(t)$
+chap03,60,45,25,文段,60,行内,,$25$
+chap03,60,45,25,文段,60,行内,,$50$
+chap03,60,45,25,文段,60,行内,,$75$
+chap03,60,45,25,文段,60,行内,,$\beta=0.8$
+chap03,60,45,25,文段,60,行内,,"$s\in\{1,\ldots,75\}$"
+chap03,60,45,25,文段,60,行内,,$r_s$
+chap03,61,46,26,aux,64,编号,3-3,"\begin{equation}
+    \Pr(s)=\frac{r_s^{-\beta}}{\sum_{k=1}^{75}r_k^{-\beta}}.
+    \label{eq:ch3-zipf}
+\end{equation}"
+chap03,65,46,26,文段,65,行内,,"$B_s\in[10^6,\allowbreak 5\times 10^6)\,\mathrm{B}$"
+chap03,65,46,26,文段,65,行内,,"$\omega_s\in[1200,\allowbreak 2800)\,\mathrm{cycles/B}$"
+chap03,65,46,26,文段,65,行内,,$m\in\mathcal{I}$
+chap03,65,46,26,文段,65,行内,,$s_m$
+chap03,65,46,26,文段,65,行内,,"$s_m\in\{1,\ldots,25\}$"
+chap03,65,46,26,文段,65,行内,,$\mathrm{type}_m=1$
+chap03,65,46,26,文段,65,行内,,"$L_m\in[10^6,\allowbreak 5\times 10^6)\,\mathrm{B}$"
+chap03,65,46,26,文段,65,行内,,$C_m=\omega_{s_m}L_m$
+chap03,65,46,26,文段,65,行内,,"$D_m\in[0.65,\allowbreak 2.10]\,\mathrm{s}$"
+chap03,65,46,26,文段,65,行内,,"$p_m\in\{1,2,3\}$"
+chap03,65,46,26,文段,65,行内,,"$s_m\in\{26,\ldots,75\}$"
+chap03,65,46,26,文段,65,行内,,$\mathrm{type}_m=2$
+chap03,65,46,26,文段,65,行内,,$B_{s_m}$
+chap03,65,46,26,文段,65,行内,,"$\tau=1.0\,\mathrm{s}$"
+chap03,67,46,26,文段,67,行内,,$t$
+chap03,67,46,26,文段,67,行内,,"$\mathcal{M}(t)=\{m\in\mathcal{I}:u_m^\star(t)\neq\varnothing,\ \mathrm{type}_m=1\}$"
+chap03,67,46,26,文段,67,行内,,$A_t=|\mathcal{M}(t)|$
+chap03,67,46,26,文段,67,行内,,$\mathbf{b}$
+chap03,67,46,26,文段,67,行内,,$F_j/N_j(\mathbf{b})$
+chap03,67,46,26,文段,67,行内,,"$F_{\mathrm{M}}=200\,\mathrm{GHz}$"
+chap03,67,46,26,文段,67,行内,,"$h_{j,s}(t)\in\{0,1\}$"
+chap03,67,46,26,文段,67,行内,,"$U_m=8L_m/R^{\mathrm{edge}}_{m,u}$"
+chap03,67,46,26,文段,67,行内,,"$V_{j,s}=8B_s/R^{\mathrm{bh}}_{j,\mathrm{M}}$"
+chap03,67,46,26,文段,67,行内,,"$I_{m,u,v}=8L_m/R^{\mathrm{inter}}_{u,v}$"
+chap03,68,46,26,aux,75,编号,3-4,"\begin{equation}
+    \begin{aligned}
+    T_m^{\mathrm{local}}&=U_m+(1-h_{u,s_m})V_{u,s_m}+C_mN_u/F_u,\\
+    T_m^{\mathrm{coop}}(v)&=U_m+I_{m,u,v}+(1-h_{v,s_m})V_{v,s_m}+C_mN_v/F_v,\\
+    T_m^{\mathrm{MBS}}&=U_m+8L_m/R^{\mathrm{bh}}_{u,\mathrm M}+C_m/F_{\mathrm M}.
+    \end{aligned}
+    \label{eq:ch3-service-three-paths}
+\end{equation}"
+chap03,77,46,26,aux,87,编号,3-5,"\begin{equation}
+    \begin{aligned}
+    T_m^{\mathrm{content,local}}&=(1-h_{u,s_m})8B_{s_m}/R^{\mathrm{bh}}_{u,\mathrm M}
+                                +8B_{s_m}/R^{\mathrm{edge}}_{m,u},\\
+    T_m^{\mathrm{content,coop}}(v)&=(1-h_{v,s_m})8B_{s_m}/R^{\mathrm{bh}}_{v,\mathrm M}
+                 +8B_{s_m}/R^{\mathrm{inter}}_{v,u}+8B_{s_m}/R^{\mathrm{edge}}_{m,u},\\
+    T_m^{\mathrm{content,MBS}}&=8B_{s_m}/R^{\mathrm{bh}}_{u,\mathrm M}
+                              +8B_{s_m}/R^{\mathrm{edge}}_{m,u}.
+    \end{aligned}
+    \label{eq:ch3-content-three-paths}
+\end{equation}"
+chap03,89,46,26,文段,89,行内,,"$h_{j,s}(t)$"
+chap03,89,46,26,文段,89,行内,,"$\chi_{u,s}$"
+chap03,89,46,26,文段,89,行内,,$50$
+chap03,90,46,26,aux,94,编号,3-6,"\begin{equation}
+    H_{u,s}(t+1)=\beta_c\nu_{u,s}(t)+(1-\beta_c)H_{u,s}(t),\qquad
+    \chi_{u,s}(t+1)=\frac{H_{u,s}(t+1)}{B_s}.
+    \label{eq:ch3-cache-score}
+\end{equation}"
+chap03,95,46,26,文段,95,行内,,"$\nu_{u,s}(t)$"
+chap03,95,46,26,文段,95,行内,,$\beta_c=0.75$
+chap03,95,46,26,文段,95,行内,,$r_s$
+chap03,95,46,26,文段,95,行内,,$S_v^{\mathrm{cache}}$
+chap03,95,46,26,文段,95,行内,,"$h_{v,s}(t)$"
+chap03,96,47,27,aux,100,编号,3-7,"\begin{equation}
+    \widehat h_{v,s}=
+    \left[1+\exp\left(\gamma_c\left(r_s-\frac{S_v^{\mathrm{cache}}}{\overline B}\right)\right)\right]^{-1},
+    \label{eq:ch3-cache-belief}
+\end{equation}"
+chap03,101,47,27,文段,101,行内,,$\overline{B}$
+chap03,101,47,27,文段,101,行内,,$\gamma_c=0.5$
+chap03,108,47,27,文段,108,行内,,$\mathrm{DSR}=S/G=\alpha\eta$
+chap03,108,47,27,文段,108,行内,,$I$
+chap03,109,47,27,aux,114,编号,3-8,"\begin{equation}
+    \overline{\mathrm{DSR}}
+    =\bar\alpha\bar\eta+
+    \frac{1}{I}\sum_{i=1}^{I}(\alpha_i-\bar\alpha)(\eta_i-\bar\eta).
+    \label{eq:ch3-mean-decomposition}
+\end{equation}"
+chap03,115,47,27,文段,115,行内,,$T_m^{\mathrm{metric}}(t)$
+chap03,115,47,27,文段,115,行内,,$T_m(t)$
+chap03,115,47,27,文段,115,行内,,"$T^{\mathrm{pen}}=20.0\,\mathrm{s}$"
+chap03,115,47,27,文段,115,行内,,$\bar{T}_{\mathrm{sys}}^{\mathrm{pen}}=\frac{1}{G}\sum_{t=0}^{T-1}\allowbreak\sum_{m=1}^{M}\allowbreak T_m^{\mathrm{metric}}(t)$
+chap03,115,47,27,文段,115,行内,,$T^{\mathrm{pen}}$
+chap03,115,47,27,文段,115,行内,,$m\in\mathcal{M}(t)$
+chap03,115,47,27,文段,115,行内,,$J(t)$
+chap03,117,47,27,文段,117,行内,,$t$
+chap03,117,47,27,文段,117,行内,,"$s_t=\big(\mathbf{q}(t),\allowbreak\mathbf{h}(t),\allowbreak\{\mathbf{w}_m(t),\boldsymbol{\xi}_m(t)\}_{m\in\mathcal{I}}\big)$"
+chap03,117,47,27,文段,117,行内,,$\boldsymbol{\xi}_m(t)$
+chap03,117,47,27,文段,117,行内,,$m$
+chap03,117,47,27,文段,117,行内,,$u\in\mathcal{U}$
+chap03,117,47,27,文段,117,行内,,"$o_{u,t}=\Phi_u(s_t)$"
+chap03,120,47,27,文段,120,行内,,$s_t\neq s_t'$
+chap03,120,47,27,文段,120,行内,,$\mathcal{U}_{\mathrm{uncov}}(s_t)$
+chap03,120,47,27,文段,120,行内,,$\mathcal{U}_{\mathrm{uncov}}(s_t')$
+chap03,120,47,27,文段,120,行内,,$\Phi_u(s_t)=\Phi_u(s_t')$
+chap03,120,47,27,文段,120,行内,,$\Phi_u$
+chap03,120,47,27,文段,120,行内,,"$(s_t,s_t')$"
+chap03,123,47,27,文段,123,行内,,$\min_{v\in\mathcal{U}}\|\mathbf{w}_m(t)-\mathbf{q}_v(t)\|_2>R_c$
+chap03,123,47,27,文段,123,行内,,$m\in\mathcal{U}_{\mathrm{uncov}}(t)$
+chap03,123,47,27,文段,123,行内,,$\Phi_u^{\mathrm{assoc}}$
+chap03,126,48,28,文段,126,行内,,"$o_{u,t}=\Phi_u^{\mathrm{assoc}}(s_t)$"
+chap03,126,48,28,文段,126,行内,,$u$
+chap03,126,48,28,文段,126,行内,,$\mathcal{U}_u(t)$
+chap03,126,48,28,文段,126,行内,,$\min_{v\in\mathcal{U}}\|\mathbf{w}_m(t)-\mathbf{q}_v(t)\|_2>R_c$
+chap03,126,48,28,文段,126,行内,,$m\in\mathcal{U}_{\mathrm{uncov}}(t)$
+chap03,126,48,28,文段,126,行内,,$s_t\to s_t'$
+chap03,126,48,28,文段,126,行内,,"$\pi_\theta(\mathbf{z}_u\mid o_{u,t})$"
+chap03,126,48,28,文段,126,行内,,$\theta$
+chap03,127,48,28,aux,131,编号,3-9,"\begin{equation}
+    \pi_\theta\big(\mathbf{z}_u\mid\Phi_u^{\mathrm{assoc}}(s_t)\big)=\pi_\theta\big(\mathbf{z}_u\mid\Phi_u^{\mathrm{assoc}}(s_t')\big),\qquad
+    \frac{\partial\nabla_\theta\log\pi_\theta\big(\mathbf{z}_u\mid\Phi_u^{\mathrm{assoc}}(s_t)\big)}{\partial\mathbf{w}_m(t)}=\mathbf{0}.
+    \label{eq:ch3-aliasing-theorem}
+\end{equation}"
+chap03,135,48,28,文段,135,行内,,$\min_{v\in\mathcal{U}}\|\mathbf{w}_m(t)-\mathbf{q}_v(t)\|_2>R_c$
+chap03,135,48,28,文段,135,行内,,$m\in\mathcal{U}_{\mathrm{uncov}}(t)$
+chap03,135,48,28,文段,135,行内,,$\mathbf{w}_m(t)$
+chap03,135,48,28,文段,135,行内,,$\mathbf{w}_m'(t)$
+chap03,135,48,28,文段,135,行内,,$\min_{v\in\mathcal{U}}\|\mathbf{w}_m'(t)-\mathbf{q}_v(t)\|_2>R_c$
+chap03,135,48,28,文段,135,行内,,$\mathcal{U}_u(t)$
+chap03,135,48,28,文段,135,行内,,"$o_{u,t}=\Phi_u^{\mathrm{assoc}}(s_t)$"
+chap03,135,48,28,文段,135,行内,,$\mathbf{w}_m(t)$
+chap03,135,48,28,文段,135,行内,,$\Phi_u^{\mathrm{assoc}}(s_t')=\Phi_u^{\mathrm{assoc}}(s_t)$
+chap03,135,48,28,文段,135,行内,,$\mathbf{z}_u$
+chap03,135,48,28,文段,135,行内,,$\theta$
+chap03,135,48,28,文段,135,行内,,"$o_{u,t}$"
+chap03,135,48,28,文段,135,行内,,$\mathbf{w}_m(t)$
+chap03,135,48,28,文段,135,行内,,"$\nabla_\theta\log\pi_\theta(\mathbf{z}_u\mid o_{u,t})$"
+chap03,135,48,28,文段,135,行内,,$\mathbf{w}_m(t)$
+chap03,135,48,28,文段,135,行内,,$\mathbf{w}_m(t)$
+chap03,147,48,28,文段,147,行内,,"$\langle\mathcal{U},\allowbreak\mathcal{S},\allowbreak\{\mathcal{O}_u\}_{u\in\mathcal{U}},\allowbreak\{\mathcal{Z}_u\}_{u\in\mathcal{U}},\allowbreak P,\allowbreak\{r_u\}_{u\in\mathcal{U}},\allowbreak\gamma\rangle$"
+chap03,147,48,28,文段,147,行内,,"$\mathcal{U}=\{1,\ldots,N\}$"
+chap03,147,48,28,文段,147,行内,,$\mathcal{S}$
+chap03,147,48,28,文段,147,行内,,$\mathcal{O}_u\subset\mathbb{R}^{295}$
+chap03,147,48,28,文段,147,行内,,$R_s$
+chap03,147,48,28,文段,147,行内,,$\mathcal{Z}_u=\mathbb{R}^2$
+chap03,147,48,28,文段,147,行内,,$\gamma=0.99$
+chap03,147,48,28,文段,147,行内,,"$o_{u,t}\in\mathcal{O}_u$"
+chap03,147,48,28,文段,147,行内,,"$\mathbf{o}_t=(o_{1,t},\ldots,o_{N,t})$"
+chap03,150,48,28,aux,155,编号,3-10,"\begin{equation}
+    r_t^{\mathrm{shared}}=
+    W_{\mathrm{fair}}J(t)-W_{\mathrm{lat}}\widehat{L}_t+W_{\mathrm{dsr}}\frac{S_t}{G_t}
+    -0.5\rho_{\mathrm{MBS},t},
+    \label{eq:upper-reward}
+\end{equation}"
+chap03,156,49,29,文段,156,行内,,$\widehat{L}_t=\frac{1}{MT^{\mathrm{pen}}+\epsilon_0}\sum_{m=1}^{M}T_m^{\mathrm{metric}}(t)$
+chap03,156,49,29,文段,156,行内,,"$\rho_{\mathrm{MBS},t}$"
+chap03,156,49,29,文段,156,行内,,$G_t$
+chap03,156,49,29,文段,156,行内,,$G_t=0$
+chap03,156,49,29,文段,156,行内,,"$S_t/G_t=0,\ \rho_{\mathrm{MBS},t}=0$"
+chap03,156,49,29,文段,156,行内,,$W_{\mathrm{fair}}=W_{\mathrm{lat}}=W_{\mathrm{dsr}}=1.0$
+chap03,156,49,29,文段,156,行内,,$u$
+chap03,157,49,29,aux,162,编号,3-11,"\begin{equation}
+    r_{u,t}=0.1\left[r_t^{\mathrm{shared}}
+    -10\mathbb{I}\{\mathrm{boundary}_{u,t}\}
+    -10\mathbb{I}\{\mathrm{collision}_{u,t}\}\right].
+    \label{eq:ch3-final-reward}
+\end{equation}"
+chap03,163,49,29,文段,163,行内,,$t$
+chap03,163,49,29,文段,163,行内,,$\mathbf{q}(t)$
+chap03,163,49,29,文段,163,行内,,"$\mathbf{z}_{u,t}$"
+chap03,163,49,29,文段,163,行内,,$\mathbf{q}(t+1)$
+chap03,171,49,29,文段,171,行内,,$u$
+chap03,171,49,29,文段,171,行内,,$o_u\in\mathbb{R}^{295}$
+chap03,171,49,29,文段,171,行内,,$77$
+chap03,171,49,29,文段,171,行内,,"$700\,\mathrm{m}$"
+chap03,171,49,29,文段,171,行内,,$75$
+chap03,171,49,29,文段,171,行内,,$4\times 2=8$
+chap03,171,49,29,文段,171,行内,,"$R_s=460\,\mathrm{m}$"
+chap03,171,49,29,文段,171,行内,,$4$
+chap03,171,49,29,文段,171,行内,,$(\mathbf{q}_v-\mathbf{q}_u)/R_s$
+chap03,171,49,29,文段,171,行内,,$30\times 7=210$
+chap03,172,49,29,aux,181,编号,3-12,"\begin{equation}
+    \mathbf x_{u,m}=\left[
+    \frac{\mathbf w_m-\mathbf q_u}{700},\
+    \mathrm{type}_m,\
+    \frac{\widetilde{L}_m}{5\times10^6},\
+    \frac{s_m}{75},\
+    \frac{\widetilde{D}_m}{2.10},\
+    \frac{\widetilde{p}_m}{3}\right]\in\mathbb{R}^7.
+    \label{eq:ch3-ue-slot}
+\end{equation}"
+chap03,182,49,29,文段,182,行内,,$\mathrm{type}_m=1$
+chap03,182,49,29,文段,182,行内,,$\widetilde{L}_m=L_m$
+chap03,182,49,29,文段,182,行内,,$\widetilde{D}_m=D_m$
+chap03,182,49,29,文段,182,行内,,$\widetilde{p}_m=p_m$
+chap03,182,49,29,文段,182,行内,,$\mathrm{type}_m=2$
+chap03,182,49,29,文段,182,行内,,$\widetilde{L}_m=B_{s_m}$
+chap03,182,49,29,文段,182,行内,,"$\widetilde{D}_m=0,\ \widetilde{p}_m=0$"
+chap03,182,49,29,文段,182,行内,,"$\mathrm{type}_m\in\{1,2\}$"
+chap03,192,50,30,aux,192,行内,,$77$
+chap03,192,50,30,aux,192,行内,,$2+75$
+chap03,193,50,30,aux,193,行内,,$4\times2=8$
+chap03,194,50,30,aux,194,行内,,$30\times7=210$
+chap03,196,50,30,aux,196,行内,,$295$
+chap03,201,50,30,文段,201,行内,,$K_{\mathrm{slot}}=30$
+chap03,201,50,30,文段,201,行内,,$\mathcal{U}_u(t)$
+chap03,201,50,30,文段,201,行内,,$u$
+chap03,201,50,30,文段,201,行内,,"$d_{\min}=200\,\mathrm{m}$"
+chap03,201,50,30,文段,201,行内,,$30$
+chap03,201,50,30,文段,201,行内,,$\mathcal{A}_u^{\mathrm{srv}}(t)=\{m\in\mathcal{U}_u(t):\mathrm{type}_m=1\}$
+chap03,201,50,30,文段,201,行内,,$100$
+chap03,201,50,30,文段,201,行内,,$14$
+chap03,201,50,30,文段,201,行内,,$5$
+chap03,201,50,30,文段,201,行内,,$1405$
+chap03,201,50,30,文段,201,行内,,$\mathbf{o}_u^{\mathrm{offload}}$
+chap03,201,50,30,文段,201,行内,,$5$
+chap03,201,50,30,文段,201,行内,,$14$
+chap03,201,50,30,文段,201,行内,,"$\{0,1,\ldots,6\}$"
+chap03,203,50,30,文段,203,行内,,$\mathcal{U}_u(t)$
+chap03,203,50,30,文段,203,行内,,$K_{\mathrm{slot}}=30$
+chap03,203,50,30,文段,203,行内,,"$\mathcal{U}_{u,\mathrm{vis}}(t)=\operatorname{Top}_{K_{\mathrm{slot}}}(\mathcal{U}_u(t))$"
+chap03,203,50,30,文段,203,行内,,$u$
+chap03,203,50,30,文段,203,行内,,"$R_s=460\,\mathrm{m}$"
+chap03,203,50,30,文段,203,行内,,$\mathcal{V}_u^{\mathrm{un}}(t)=\{m\in\mathcal{U}_{\mathrm{uncov}}(t):\|\mathbf{w}_m(t)-\mathbf{q}_u(t)\|_2\leq R_s\}$
+chap03,203,50,30,文段,203,行内,,$\mathcal{V}_u^{\mathrm{un}}(t)$
+chap03,203,50,30,文段,203,行内,,"$K_u^{\mathrm{un}}(t)=\min\big(|\mathcal{V}_u^{\mathrm{un}}(t)|,\,K_{\mathrm{slot}}-|\mathcal{U}_{u,\mathrm{vis}}(t)|\big)$"
+chap03,203,50,30,文段,203,行内,,"$\mathcal{V}_{u,\mathrm{vis}}^{\mathrm{un}}(t)$"
+chap03,203,50,30,文段,203,行内,,"$\mathcal{U}_{u,\mathrm{vis}}(t)$"
+chap03,203,50,30,文段,203,行内,,$30$
+chap03,204,50,30,aux,209,编号,3-13,"\begin{equation}
+    \mathcal U_{u,\mathrm{vis}}(t)=\operatorname{Top}_{K_{\mathrm{slot}}}\!\big(\mathcal U_u(t)\big),\quad
+    \mathcal L_u(t)=\mathcal U_{u,\mathrm{vis}}(t)\cup\mathcal V_{u,\mathrm{vis}}^{\mathrm{un}}(t),\quad
+    |\mathcal L_u(t)|\leq K_{\mathrm{slot}}=30.
+    \label{eq:ch3-slot-selection}
+\end{equation}"
+chap03,210,50,30,文段,210,行内,,$\mathcal{V}_u^{\mathrm{un}}(t)$
+chap03,210,50,30,文段,210,行内,,$\mathrm{type}_m$
+chap03,210,50,30,文段,210,行内,,$\widetilde{D}_m$
+chap03,213,51,31,文段,213,行内,,$|\mathcal{U}_u(t)|<K_{\mathrm{slot}}=30$
+chap03,213,51,31,文段,213,行内,,$\Phi_u^{\mathrm{ext}}(s_t)$
+chap03,213,51,31,文段,213,行内,,$\Phi_u^{\mathrm{assoc}}(s_t)$
+chap03,213,51,31,文段,213,行内,,$295$
+chap03,213,51,31,文段,213,行内,,$\|\mathbf{w}_m(t)-\mathbf{q}_u(t)\|_2<R_s$
+chap03,213,51,31,文段,213,行内,,"$m\in\mathcal{V}_{u,\mathrm{vis}}^{\mathrm{un}}(t)$"
+chap03,213,51,31,文段,213,行内,,$\mathbf{w}_m(t)$
+chap03,217,51,31,文段,217,行内,,$|\mathcal{U}_u(t)|<K_{\mathrm{slot}}$
+chap03,217,51,31,文段,217,行内,,$\mathcal{U}_u(t)$
+chap03,217,51,31,文段,217,行内,,$|\mathcal{U}_u(t)|$
+chap03,217,51,31,文段,217,行内,,"$\mathcal{V}_{u,\mathrm{vis}}^{\mathrm{un}}(t)$"
+chap03,217,51,31,文段,217,行内,,$K_{\mathrm{slot}}=30$
+chap03,217,51,31,文段,217,行内,,$77+8+30\times 7=295$
+chap03,217,51,31,文段,217,行内,,$R_c<\min_{v\in\mathcal{U}}\|\mathbf{w}_m(t)-\mathbf{q}_v(t)\|_2$
+chap03,217,51,31,文段,217,行内,,$\|\mathbf{w}_m(t)-\mathbf{q}_u(t)\|_2<R_s$
+chap03,217,51,31,文段,217,行内,,"$m\in\mathcal{V}_{u,\mathrm{vis}}^{\mathrm{un}}(t)$"
+chap03,218,51,31,邻近估计,221,无号,,"\[
+    \frac{\partial\mathbf{x}_{u,m}^{(1:2)}}{\partial\mathbf{w}_m(t)}=\frac{1}{700}\mathbf{I}_2,\qquad
+    \operatorname{rank}\!\left(\frac{\partial\Phi_u^{\mathrm{ext}}(s_t)}{\partial\mathbf{w}_m(t)}\right)=2.
+\]"
+chap03,225,51,31,文段,225,行内,,$12$
+chap03,225,51,31,文段,225,行内,,$25$
+chap03,225,51,31,文段,225,行内,,$12$
+chap03,225,51,31,文段,225,行内,,$18$
+chap03,225,51,31,文段,225,行内,,$12$
+chap03,225,51,31,文段,225,行内,,$18$
+chap03,225,51,31,文段,225,行内,,"$100\,\mathrm{m}$"
+chap03,231,51,31,文段,231,行内,,$77$
+chap03,231,51,31,文段,231,行内,,$2$
+chap03,231,51,31,文段,231,行内,,$7$
+chap03,231,51,31,文段,231,行内,,$64$
+chap03,231,51,31,文段,231,行内,,$\mathbf{e}_u\in\mathbb{R}^{64}$
+chap03,231,51,31,文段,231,行内,,$8$
+chap03,232,51,31,aux,240,编号,3-14,"\begin{equation}
+    \mathbf Q_u^h=\mathbf e_uW_Q^h,\quad
+    \mathbf K_i^h=\mathbf e_iW_K^h,\quad
+    \mathbf V_i^h=\mathbf e_iW_V^h,\quad
+    a_{u,i}^h=
+    \frac{\exp\big(\mathbf Q_u^h(\mathbf K_i^h)^\top/\sqrt{d_h}\big)}
+    {\sum_{k\in\mathcal V_u}\exp\big(\mathbf Q_u^h(\mathbf K_k^h)^\top/\sqrt{d_h}\big)}.
+    \label{eq:ch3-cross-attention}
+\end{equation}"
+chap03,241,52,32,文段,241,行内,,$d_h=64/8=8$
+chap03,241,52,32,文段,241,行内,,$\mathcal{V}_u$
+chap03,241,52,32,文段,241,行内,,$-\infty$
+chap03,241,52,32,文段,241,行内,,"$\mathbf{c}_u^h=\sum_{i\in\mathcal{V}_u}a_{u,i}^h\mathbf{V}_i^h$"
+chap03,241,52,32,文段,241,行内,,$64$
+chap03,241,52,32,文段,241,行内,,$64$
+chap03,241,52,32,文段,241,行内,,$192$
+chap03,241,52,32,文段,241,行内,,$192\to 128\to 64$
+chap03,241,52,32,文段,241,行内,,$\mathbf{f}_u\in\mathbb{R}^{64}$
+chap03,251,52,32,文段,251,行内,,$\mathbf{o}_t\in\mathbb{R}^{N\times 295}$
+chap03,251,52,32,文段,251,行内,,$295\to 128\to 64$
+chap03,251,52,32,文段,251,行内,,$64$
+chap03,251,52,32,文段,251,行内,,$N=5$
+chap03,251,52,32,文段,251,行内,,$8$
+chap03,251,52,32,文段,251,行内,,$128$
+chap03,251,52,32,文段,251,行内,,$128\to 128\to 1$
+chap03,251,52,32,文段,251,行内,,"$V_{\phi,u}(\mathbf{o}_t)$"
+chap03,256,52,32,文段,256,行内,,"$\boldsymbol{\mu}_\theta(o_u)=\tanh(W\mathbf{f}_u+\mathbf{b})\in(-1,1)^2$"
+chap03,256,52,32,文段,256,行内,,"$[-20,2]$"
+chap03,256,52,32,文段,256,行内,,$\boldsymbol{\sigma}$
+chap03,256,52,32,文段,256,行内,,"$\mathbf{z}_u\sim\mathcal{N}\big(\boldsymbol{\mu}_\theta(o_u),\allowbreak\operatorname{diag}(\boldsymbol{\sigma}^2)\big)$"
+chap03,257,53,33,aux,263,编号,3-15,"\begin{equation}
+    \log\pi_\theta(\mathbf z_u\mid o_u)
+    =-\sum_{k=1}^{2}\left[
+    \frac{(z_{u,k}-\mu_{u,k})^2}{2\sigma_k^2}
+    +\log\sigma_k+\tfrac12\log(2\pi)\right].
+    \label{eq:ch3-normal-policy}
+\end{equation}"
+chap03,264,53,33,文段,264,行内,,"$\mathbf{z}_{u,t}$"
+chap03,264,53,33,文段,264,行内,,$\boldsymbol{\mu}_\theta(o_u)$
+chap03,264,53,33,文段,264,行内,,$T=1000$
+chap03,264,53,33,文段,264,行内,,"$\widehat{R}_{u,t}$"
+chap03,264,53,33,文段,264,行内,,$\beta_H=0.005$
+chap03,269,53,33,aux,269,行内,,$E$
+chap03,270,53,33,aux,270,行内,,$\theta$
+chap03,270,53,33,aux,270,行内,,$\phi$
+chap03,272,53,33,aux,272,行内,,$e\leftarrow1$
+chap03,272,53,33,aux,272,行内,,$E$
+chap03,273,53,33,aux,273,行内,,$\mathbf o_0$
+chap03,274,53,33,aux,274,行内,,$t\leftarrow0$
+chap03,274,53,33,aux,274,行内,,$999$
+chap03,275,53,33,aux,275,行内,,"$\mathbf z_{u,t}$"
+chap03,276,53,33,aux,276,行内,,"$V_{\phi,u}$"
+chap03,277,53,33,aux,277,行内,,"$\operatorname{clip}(\mathbf z_{u,t},-1,1)$"
+chap03,281,53,33,aux,281,行内,,"$\widehat R_{u,t}$"
+chap03,282,53,33,aux,282,行内,,$k\leftarrow1$
+chap03,282,53,33,aux,282,行内,,$8$
+chap03,283,53,33,aux,283,行内,,$256$
+chap03,290,53,33,文段,290,行内,,$5$
+chap03,290,53,33,文段,290,行内,,$14$
+chap03,290,53,33,文段,290,行内,,$19$
+chap03,290,53,33,文段,290,行内,,$19\to 128\to 128\to 7$
+chap03,290,53,33,文段,290,行内,,$7025$
+chap03,290,53,33,文段,290,行内,,$1405$
+chap03,290,53,33,文段,290,行内,,$1405\to 128\to 128\to 1$
+chap03,291,54,34,文段,291,行内,,$64$
+chap03,291,54,34,文段,291,行内,,$8$
+chap03,291,54,34,文段,291,行内,,$192$
+chap03,291,54,34,文段,291,行内,,$192\to 128\to 7$
+chap03,291,54,34,文段,291,行内,,$1405$
+chap03,291,54,34,文段,291,行内,,$64$
+chap03,291,54,34,文段,291,行内,,$8$
+chap03,291,54,34,文段,291,行内,,$128\to 128\to 1$
+chap03,294,54,34,文段,294,行内,,$A_t>0$
+chap03,294,54,34,文段,294,行内,,$r_t^{\mathrm{low}}$
+chap03,295,54,34,aux,306,编号,3-16,"\begin{equation}
+    \begin{aligned}
+    r_t^{\mathrm{low}}&=w_{\mathrm{dsr}}^{\mathrm{low}}\frac{S_t}{A_t}
+     -w_{\mathrm{lat}}^{\mathrm{low}}\frac{\sum_{m\in\mathcal M(t)}T_m(t)}{A_t T^{\mathrm{pen}}}
+     -w_{\mathrm{mbs}}^{\mathrm{low}}\rho_{\mathrm{MBS},t}^{\mathrm{low}}\\
+    &\quad-\lambda_{\mathrm{dsr}}\max\!\left(0,\mathrm{DSR}_{\mathrm{target}}^{\mathrm{low}}-\frac{S_t}{A_t}\right)
+     -\lambda_{\mathrm{mbs}}\max\!\left(0,\rho_{\mathrm{MBS},t}^{\mathrm{low}}-\eta_{\mathrm{MBS}}^{\max}\right),\\
+    \lambda_{\mathrm{dsr}}&\leftarrow\operatorname{clip}\!\big(\lambda_{\mathrm{dsr}}+\alpha_\lambda\bar v_{\mathrm{dsr}},\,0,\,\lambda_{\max}\big),\qquad
+    \lambda_{\mathrm{mbs}}\leftarrow\operatorname{clip}\!\big(\lambda_{\mathrm{mbs}}+\alpha_\lambda\bar v_{\mathrm{mbs}},\,0,\,\lambda_{\max}\big).
+    \end{aligned}
+    \label{eq:ch3-lower-reward-lagrange}
+\end{equation}"
+chap03,307,54,34,文段,307,行内,,$w_{\mathrm{dsr}}^{\mathrm{low}}=3.40$
+chap03,307,54,34,文段,307,行内,,$w_{\mathrm{lat}}^{\mathrm{low}}=4.0$
+chap03,307,54,34,文段,307,行内,,$w_{\mathrm{mbs}}^{\mathrm{low}}=0.35$
+chap03,307,54,34,文段,307,行内,,"$\rho_{\mathrm{MBS},t}^{\mathrm{low}}$"
+chap03,307,54,34,文段,307,行内,,$\mathrm{DSR}_{\mathrm{target}}^{\mathrm{low}}=0.18$
+chap03,307,54,34,文段,307,行内,,$\eta_{\mathrm{MBS}}^{\max}=0.03$
+chap03,307,54,34,文段,307,行内,,$\alpha_\lambda=0.1$
+chap03,307,54,34,文段,307,行内,,$\lambda_{\max}=10.0$
+chap03,307,54,34,文段,307,行内,,$\lambda_{\mathrm{dsr}}(0)=\lambda_{\mathrm{mbs}}(0)=0$
+chap03,307,54,34,文段,307,行内,,"$\bar{v}_{\mathrm{dsr}},\bar{v}_{\mathrm{mbs}}\geq 0$"
+chap03,307,54,34,文段,307,行内,,$A_t=0$
+chap03,307,54,34,文段,307,行内,,$r_t^{\mathrm{low}}$
+chap03,307,54,34,文段,307,行内,,$0$
+chap03,307,54,34,文段,307,行内,,$1.50D_m$
+chap03,307,54,34,文段,307,行内,,$1.35$
+chap03,307,54,34,文段,307,行内,,$0.25$
+chap03,307,54,34,文段,307,行内,,"$\bar{v}_{\mathrm{dsr}},\bar{v}_{\mathrm{mbs}}$"
+chap03,307,54,34,文段,307,行内,,$\eta_{\mathrm{MBS}}^{\max}=0.03$
+chap03,324,55,35,aux,324,行内,,$700\times700$
+chap03,324,55,35,aux,324,行内,,$\mathrm{m}^2$
+chap03,324,55,35,aux,324,行内,,$\tau$
+chap03,324,55,35,aux,324,行内,,$1.0$
+chap03,324,55,35,aux,324,行内,,$\mathrm{s}$
+chap03,325,55,35,aux,325,行内,,$N$
+chap03,325,55,35,aux,325,行内,,$M$
+chap03,325,55,35,aux,325,行内,,$5$
+chap03,325,55,35,aux,325,行内,,$100$
+chap03,325,55,35,aux,325,行内,,$T$
+chap03,325,55,35,aux,325,行内,,$1000$
+chap03,326,55,35,aux,326,行内,,$H$
+chap03,326,55,35,aux,326,行内,,$100$
+chap03,326,55,35,aux,326,行内,,$\mathrm{m}$
+chap03,326,55,35,aux,326,行内,,$v_{\max}$
+chap03,326,55,35,aux,326,行内,,$15$
+chap03,326,55,35,aux,326,行内,,$\mathrm{m/s}$
+chap03,327,55,35,aux,327,行内,,$d_{\min}$
+chap03,327,55,35,aux,327,行内,,$200$
+chap03,327,55,35,aux,327,行内,,$\mathrm{m}$
+chap03,327,55,35,aux,327,行内,,$15$
+chap03,327,55,35,aux,327,行内,,$\mathrm{m}$
+chap03,328,55,35,aux,328,行内,,$R_c$
+chap03,328,55,35,aux,328,行内,,$100$
+chap03,328,55,35,aux,328,行内,,$\mathrm{m}$
+chap03,328,55,35,aux,328,行内,,$R_s$
+chap03,328,55,35,aux,328,行内,,$460$
+chap03,328,55,35,aux,328,行内,,$\mathrm{m}$
+chap03,329,55,35,aux,329,行内,,$F_u$
+chap03,329,55,35,aux,329,行内,,"$[75{,}60{,}70{,}85{,}50]$"
+chap03,329,55,35,aux,329,行内,,$\mathrm{GHz}$
+chap03,329,55,35,aux,329,行内,,"$(350{,}350{,}30)$"
+chap03,329,55,35,aux,329,行内,,$\mathrm{m}$
+chap03,330,55,35,aux,330,行内,,$F_{\mathrm{M}}$
+chap03,330,55,35,aux,330,行内,,$200$
+chap03,330,55,35,aux,330,行内,,$\mathrm{GHz}$
+chap03,330,55,35,aux,330,行内,,$S_u^{\mathrm{cache}}$
+chap03,330,55,35,aux,330,行内,,"$[158{,}171{,}148{,}134{,}162]$"
+chap03,330,55,35,aux,330,行内,,$\mathrm{MB}$
+chap03,331,55,35,aux,331,行内,,$25$
+chap03,331,55,35,aux,331,行内,,$50$
+chap03,331,55,35,aux,331,行内,,$\beta$
+chap03,331,55,35,aux,331,行内,,$0.8$
+chap03,332,55,35,aux,332,行内,,$L_m$
+chap03,332,55,35,aux,332,行内,,$B_s$
+chap03,332,55,35,aux,332,行内,,$1\sim5$
+chap03,332,55,35,aux,332,行内,,$1\sim5$
+chap03,332,55,35,aux,332,行内,,$\mathrm{MB}$
+chap03,332,55,35,aux,332,行内,,$D_m$
+chap03,332,55,35,aux,332,行内,,$0.65\sim2.10$
+chap03,332,55,35,aux,332,行内,,$\mathrm{s}$
+chap03,333,55,35,aux,333,行内,,$\omega_s$
+chap03,333,55,35,aux,333,行内,,$1200\sim2800$
+chap03,333,55,35,aux,333,行内,,$\mathrm{cycles/B}$
+chap03,333,55,35,aux,333,行内,,$p_m$
+chap03,333,55,35,aux,333,行内,,"$\{1,2,3\}$"
+chap03,334,55,35,aux,334,行内,,$B^{\mathrm{edge}}$
+chap03,334,55,35,aux,334,行内,,$40$
+chap03,334,55,35,aux,334,行内,,$\mathrm{MHz}$
+chap03,334,55,35,aux,334,行内,,$B^{\mathrm{inter}}$
+chap03,334,55,35,aux,334,行内,,$20$
+chap03,334,55,35,aux,334,行内,,$\mathrm{MHz}$
+chap03,335,55,35,aux,335,行内,,$B^{\mathrm{bh}}$
+chap03,335,55,35,aux,335,行内,,$0.75$
+chap03,335,55,35,aux,335,行内,,$\mathrm{MHz}$
+chap03,335,55,35,aux,335,行内,,$0.5$
+chap03,335,55,35,aux,335,行内,,$10^{-13}$
+chap03,335,55,35,aux,335,行内,,$\mathrm{W}$
+chap03,336,55,35,aux,336,行内,,$2$
+chap03,336,55,35,aux,336,行内,,$100$
+chap03,336,55,35,aux,336,行内,,$\mathrm{m}$
+chap03,336,55,35,aux,336,行内,,$85$
+chap03,336,55,35,aux,336,行内,,$\%$
+chap03,349,55,35,aux,349,行内,,$\gamma$
+chap03,349,55,35,aux,349,行内,,$0.99$
+chap03,349,55,35,aux,349,行内,,$\lambda_{\mathrm{GAE}}$
+chap03,349,55,35,aux,349,行内,,$0.95$
+chap03,350,55,35,aux,350,行内,,$\varepsilon$
+chap03,350,55,35,aux,350,行内,,$0.2$
+chap03,350,55,35,aux,350,行内,,$\beta_H$
+chap03,350,55,35,aux,350,行内,,$0.005$
+chap03,351,55,35,aux,351,行内,,$3\times10^{-4}$
+chap03,351,55,35,aux,351,行内,,$0.5$
+chap03,352,55,35,aux,352,行内,,$1000$
+chap03,352,55,35,aux,352,行内,,$8$
+chap03,353,55,35,aux,353,行内,,$256$
+chap03,353,55,35,aux,353,行内,,$8$
+chap03,353,55,35,aux,353,行内,,$64$
+chap03,366,56,36,aux,366,行内,,$5$
+chap03,366,56,36,aux,366,行内,,$10$
+chap03,367,56,36,aux,367,行内,,$5$
+chap03,367,56,36,aux,367,行内,,$5$
+chap03,368,56,36,aux,368,行内,,$200$
+chap03,368,56,36,aux,368,行内,,$2\times 10^5$
+chap03,368,56,36,aux,368,行内,,$200$
+chap03,368,56,36,aux,368,行内,,$2\times 10^5$
+chap03,369,56,36,aux,369,行内,,$200$
+chap03,369,56,36,aux,369,行内,,$200$
+chap03,370,56,36,aux,370,行内,,$5$
+chap03,370,56,36,aux,370,行内,,$\times\ 6$
+chap03,370,56,36,aux,370,行内,,$5$
+chap03,370,56,36,aux,370,行内,,$\times\ 6$
+chap03,371,56,36,aux,371,行内,,$10$
+chap03,371,56,36,aux,371,行内,,$50$
+chap03,371,56,36,aux,371,行内,,$20$
+chap03,371,56,36,aux,371,行内,,$100$
+chap03,371,56,36,aux,371,行内,,$600$
+chap03,379,54,34,文段,379,行内,,$10$
+chap03,379,54,34,文段,379,行内,,$5$
+chap03,379,54,34,文段,379,行内,,$50$
+chap03,379,54,34,文段,379,行内,,$600$
+chap03,379,54,34,文段,379,行内,,"$k\in\{1,\ldots,10\}$"
+chap03,379,54,34,文段,379,行内,,$5$
+chap03,379,54,34,文段,379,行内,,"$d_{k,w}$"
+chap03,379,54,34,文段,379,行内,,"$d_k=5^{-1}\sum_{w=1}^{5}d_{k,w}$"
+chap03,379,54,34,文段,379,行内,,$10$
+chap03,379,54,34,文段,379,行内,,$95\%$
+chap03,379,54,34,文段,379,行内,,$t$
+chap03,380,56,36,aux,384,编号,3-17,"\begin{equation}
+    \bar d\ \pm\ t_{0.975,9}\frac{s_d}{\sqrt{10}},\qquad
+    s_d^2=\frac{1}{9}\sum_{k=1}^{10}(d_k-\bar d)^2.
+    \label{eq:ch3-seed-paired-ci}
+\end{equation}"
+chap03,390,56,36,文段,390,行内,,$\Phi_u^{\mathrm{assoc}}$
+chap03,390,56,36,文段,390,行内,,$5$
+chap03,390,56,36,文段,390,行内,,"$\{42,84,126,168,210\}$"
+chap03,390,56,36,文段,390,行内,,$10$
+chap03,390,56,36,文段,390,行内,,$50$
+chap03,399,57,37,aux,399,行内,,$^{\mathrm{a}}$
+chap03,401,57,37,aux,401,行内,,$\mathrm{DSR}=S/G$
+chap03,401,57,37,aux,401,行内,,$0.2390$
+chap03,401,57,37,aux,401,行内,,$0.2507$
+chap03,401,57,37,aux,401,行内,,$+0.0116$
+chap03,401,57,37,aux,401,行内,,$+0.0043$
+chap03,401,57,37,aux,401,行内,,$+0.0199$
+chap03,402,57,37,aux,402,行内,,$\alpha=A/G$
+chap03,402,57,37,aux,402,行内,,$0.4846$
+chap03,402,57,37,aux,402,行内,,$0.5219$
+chap03,402,57,37,aux,402,行内,,$+0.0373$
+chap03,402,57,37,aux,402,行内,,$+0.0033$
+chap03,402,57,37,aux,402,行内,,$+0.0678$
+chap03,403,57,37,aux,403,行内,,$\eta=S/A$
+chap03,403,57,37,aux,403,行内,,$0.4963$
+chap03,403,57,37,aux,403,行内,,$0.4842$
+chap03,403,57,37,aux,403,行内,,$-0.0121$
+chap03,403,57,37,aux,403,行内,,$-0.0362$
+chap03,403,57,37,aux,403,行内,,$+0.0172$
+chap03,404,57,37,aux,404,行内,,$1.6141$
+chap03,404,57,37,aux,404,行内,,$1.6853$
+chap03,404,57,37,aux,404,行内,,$+0.0712$
+chap03,404,57,37,aux,404,行内,,$-0.0370$
+chap03,404,57,37,aux,404,行内,,$+0.1608$
+chap03,405,57,37,aux,405,行内,,$35.22$
+chap03,405,57,37,aux,405,行内,,$33.16$
+chap03,405,57,37,aux,405,行内,,$-2.06$
+chap03,405,57,37,aux,405,行内,,$-4.01$
+chap03,405,57,37,aux,405,行内,,$+0.01$
+chap03,406,57,37,aux,406,行内,,$0.8739$
+chap03,406,57,37,aux,406,行内,,$0.8709$
+chap03,406,57,37,aux,406,行内,,$-0.0030$
+chap03,406,57,37,aux,406,行内,,$-0.0392$
+chap03,406,57,37,aux,406,行内,,$+0.0289$
+chap03,407,57,37,aux,407,行内,,$\rho_{\mathrm{MBS}}^{\mathrm{low}}$
+chap03,407,57,37,aux,407,行内,,$0.0392$
+chap03,407,57,37,aux,407,行内,,$0.0660$
+chap03,407,57,37,aux,407,行内,,$+0.0269$
+chap03,407,57,37,aux,407,行内,,$+0.0053$
+chap03,407,57,37,aux,407,行内,,$+0.0559$
+chap03,410,57,37,aux,410,行内,,$^{\mathrm{a}}$
+chap03,410,57,37,aux,410,行内,,$5$
+chap03,410,57,37,aux,410,行内,,$\times$
+chap03,410,57,37,aux,410,行内,,$10$
+chap03,410,57,37,aux,410,行内,,$50$
+chap03,413,56,36,文段,413,行内,,$\mathrm{DSR}$
+chap03,413,56,36,文段,413,行内,,$0.2507$
+chap03,413,56,36,文段,413,行内,,$0.2390$
+chap03,413,56,36,文段,413,行内,,$+1.16$
+chap03,413,56,36,文段,413,行内,,$95\%$
+chap03,413,56,36,文段,413,行内,,"$[+0.43,+1.99]$"
+chap03,413,56,36,文段,413,行内,,$100$
+chap03,413,56,36,文段,413,行内,,$7025$
+chap03,413,56,36,文段,413,行内,,$\rho_{\mathrm{MBS}}^{\mathrm{low}}$
+chap03,413,56,36,文段,413,行内,,$3.92\%$
+chap03,413,56,36,文段,413,行内,,$6.60\%$
+chap03,413,56,36,文段,413,行内,,$\alpha$
+chap03,413,56,36,文段,413,行内,,$48.46\%$
+chap03,413,56,36,文段,413,行内,,$52.19\%$
+chap03,413,56,36,文段,413,行内,,$+3.73$
+chap03,413,56,36,文段,413,行内,,$\eta$
+chap03,413,56,36,文段,413,行内,,$-1.21$
+chap03,415,57,37,文段,415,行内,,$5$
+chap03,415,57,37,文段,415,行内,,$5$
+chap03,415,57,37,文段,415,行内,,$25$
+chap03,415,57,37,文段,415,行内,,$\mathrm{DSR}$
+chap03,415,57,37,文段,415,行内,,$0.2396$
+chap03,415,57,37,文段,415,行内,,$47.87\%$
+chap03,415,57,37,文段,415,行内,,"$100\,\mathrm{m}$"
+chap03,415,57,37,文段,415,行内,,$52.13\%$
+chap03,415,57,37,文段,415,行内,,$G-S$
+chap03,415,57,37,文段,415,行内,,$68.55\%$
+chap03,415,57,37,文段,415,行内,,"$\{100,300,500,700,900\}$"
+chap03,415,57,37,文段,415,行内,,$50$
+chap03,415,57,37,文段,415,行内,,$1540$
+chap03,415,57,37,文段,415,行内,,$658$
+chap03,415,57,37,文段,415,行内,,$882$
+chap03,415,57,37,文段,415,行内,,$339$
+chap03,415,57,37,文段,415,行内,,$396$
+chap03,415,57,37,文段,415,行内,,$+3.70$
+chap03,415,57,37,文段,415,行内,,$403$
+chap03,415,57,37,文段,415,行内,,$+4.16$
+chap03,415,57,37,文段,415,行内,,$\mathrm{DSR}$
+chap03,428,58,38,文段,428,行内,,$25$
+chap03,428,58,38,文段,428,行内,,$\mathrm{DSR}$
+chap03,428,58,38,文段,428,行内,,$0.2396$
+chap03,428,58,38,文段,428,行内,,$0.2738$
+chap03,428,58,38,文段,428,行内,,$+3.43$
+chap03,428,58,38,文段,428,行内,,$95\%$
+chap03,428,58,38,文段,428,行内,,"$[+1.20,+5.76]$"
+chap03,428,58,38,文段,428,行内,,$47.87\%$
+chap03,428,58,38,文段,428,行内,,$56.63\%$
+chap03,428,58,38,文段,428,行内,,$68.55\%$
+chap03,428,58,38,文段,428,行内,,$59.72\%$
+chap03,428,58,38,文段,428,行内,,$10$
+chap03,428,58,38,文段,428,行内,,$5$
+chap03,438,59,39,aux,438,行内,,$\mathrm{DSR}=S/G$
+chap03,438,59,39,aux,438,行内,,$0.2450$
+chap03,438,59,39,aux,438,行内,,$0.2735$
+chap03,438,59,39,aux,438,行内,,$+0.0285$
+chap03,438,59,39,aux,438,行内,,$+0.0165$
+chap03,438,59,39,aux,438,行内,,$+0.0406$
+chap03,438,59,39,aux,438,行内,,$^{\mathrm{a}}$
+chap03,439,59,39,aux,439,行内,,$\alpha=A/G$
+chap03,439,59,39,aux,439,行内,,$0.4769$
+chap03,439,59,39,aux,439,行内,,$0.5751$
+chap03,439,59,39,aux,439,行内,,$+0.0982$
+chap03,439,59,39,aux,439,行内,,$+0.0538$
+chap03,439,59,39,aux,439,行内,,$+0.1426$
+chap03,439,59,39,aux,439,行内,,$^{\mathrm{a}}$
+chap03,440,59,39,aux,440,行内,,$\eta=S/A$
+chap03,440,59,39,aux,440,行内,,$0.5170$
+chap03,440,59,39,aux,440,行内,,$0.4786$
+chap03,440,59,39,aux,440,行内,,$-0.0385$
+chap03,440,59,39,aux,440,行内,,$-0.0804$
+chap03,440,59,39,aux,440,行内,,$+0.0035$
+chap03,440,59,39,aux,440,行内,,$^{\mathrm{a}}$
+chap03,441,59,39,aux,441,行内,,$1.5765$
+chap03,441,59,39,aux,441,行内,,$1.6553$
+chap03,441,59,39,aux,441,行内,,$+0.0789$
+chap03,441,59,39,aux,441,行内,,$-0.0254$
+chap03,441,59,39,aux,441,行内,,$+0.1831$
+chap03,441,59,39,aux,441,行内,,$^{\mathrm{a}}$
+chap03,442,59,39,aux,442,行内,,$33.73$
+chap03,442,59,39,aux,442,行内,,$28.15$
+chap03,442,59,39,aux,442,行内,,$-5.58$
+chap03,442,59,39,aux,442,行内,,$-8.03$
+chap03,442,59,39,aux,442,行内,,$-3.12$
+chap03,442,59,39,aux,442,行内,,$^{\mathrm{a}}$
+chap03,443,59,39,aux,443,行内,,$0.8665$
+chap03,443,59,39,aux,443,行内,,$0.9210$
+chap03,443,59,39,aux,443,行内,,$+0.0544$
+chap03,443,59,39,aux,443,行内,,$+0.0361$
+chap03,443,59,39,aux,443,行内,,$+0.0728$
+chap03,443,59,39,aux,443,行内,,$^{\mathrm{a}}$
+chap03,446,59,39,aux,446,行内,,$^{\mathrm{a}}$
+chap03,446,59,39,aux,446,行内,,$95\%$
+chap03,446,59,39,aux,446,行内,,$t$
+chap03,446,59,39,aux,446,行内,,$10$
+chap03,446,59,39,aux,446,行内,,$\times$
+chap03,446,59,39,aux,446,行内,,$5$
+chap03,446,59,39,aux,446,行内,,$50$
+chap03,446,59,39,aux,446,行内,,$\bar\alpha\bar\eta=0.4769\times 0.5170=0.2466\neq 0.2450$
+chap03,446,59,39,aux,446,行内,,$0.5751\times 0.4786=0.2752\neq 0.2735$
+chap03,449,58,38,文段,449,行内,,$\mathrm{DSR}$
+chap03,449,58,38,文段,449,行内,,$0.2450$
+chap03,449,58,38,文段,449,行内,,$0.2735$
+chap03,449,58,38,文段,449,行内,,$+2.85$
+chap03,449,58,38,文段,449,行内,,$t$
+chap03,449,58,38,文段,449,行内,,$95\%$
+chap03,449,58,38,文段,449,行内,,"$[+1.65,+4.06]$"
+chap03,449,58,38,文段,449,行内,,$95\%$
+chap03,449,58,38,文段,449,行内,,"$[+1.49,+3.98]$"
+chap03,449,58,38,文段,449,行内,,$10$
+chap03,449,58,38,文段,449,行内,,$9$
+chap03,449,58,38,文段,449,行内,,$50$
+chap03,449,58,38,文段,449,行内,,$42$
+chap03,449,58,38,文段,449,行内,,"$G=9{,}805{,}180$"
+chap03,449,58,38,文段,449,行内,,"$4{,}671{,}766$"
+chap03,449,58,38,文段,449,行内,,"$2{,}401{,}441$"
+chap03,449,58,38,文段,449,行内,,$\mathrm{DSR}$
+chap03,449,58,38,文段,449,行内,,$0.24492$
+chap03,449,58,38,文段,449,行内,,"$5{,}636{,}432$"
+chap03,449,58,38,文段,449,行内,,"$2{,}683{,}032$"
+chap03,449,58,38,文段,449,行内,,$\mathrm{DSR}$
+chap03,449,58,38,文段,449,行内,,$0.27363$
+chap03,449,58,38,文段,449,行内,,"$281{,}591$"
+chap03,464,60,40,文段,464,行内,,$\mathrm{DSR}$
+chap03,464,60,40,文段,464,行内,,$10$
+chap03,464,60,40,文段,464,行内,,$\alpha=A/G$
+chap03,464,60,40,文段,464,行内,,$\eta=S/A$
+chap03,464,60,40,文段,464,行内,,$\alpha$
+chap03,464,60,40,文段,464,行内,,$0.4769$
+chap03,464,60,40,文段,464,行内,,$0.5751$
+chap03,464,60,40,文段,464,行内,,$+9.82$
+chap03,464,60,40,文段,464,行内,,$95\%$
+chap03,464,60,40,文段,464,行内,,"$[+5.38,+14.26]$"
+chap03,464,60,40,文段,464,行内,,$10$
+chap03,464,60,40,文段,464,行内,,$\eta$
+chap03,464,60,40,文段,464,行内,,$0.5170$
+chap03,464,60,40,文段,464,行内,,$0.4786$
+chap03,464,60,40,文段,464,行内,,$-3.85$
+chap03,464,60,40,文段,464,行内,,$95\%$
+chap03,464,60,40,文段,464,行内,,"$[-8.04,+0.35]$"
+chap03,464,60,40,文段,464,行内,,"$1.5765\,\mathrm{s}$"
+chap03,464,60,40,文段,464,行内,,"$1.6553\,\mathrm{s}$"
+chap03,464,60,40,文段,464,行内,,"$+0.0789\,\mathrm{s}$"
+chap03,469,60,40,aux,469,行内,,"$(\alpha,\eta)$"
+chap03,469,60,40,aux,469,行内,,"$(\alpha,\eta)$"
+chap03,473,60,40,文段,473,行内,,$50$
+chap03,473,60,40,文段,473,行内,,$+4.87$
+chap03,473,60,40,文段,473,行内,,$-2.02$
+chap03,473,60,40,文段,473,行内,,$\mathrm{DSR}$
+chap03,473,60,40,文段,473,行内,,$+2.85$
+chap03,473,60,40,文段,473,行内,,$+4.89$
+chap03,473,60,40,文段,473,行内,,$0.02$
+chap03,473,60,40,文段,473,行内,,$\bar{\eta}_b$
+chap03,473,60,40,文段,473,行内,,$\alpha_b^{(1)}-\alpha_b^{(0)}$
+chap03,473,60,40,文段,473,行内,,$\bar{T}_{\mathrm{sys}}^{\mathrm{pen}}$
+chap03,473,60,40,文段,473,行内,,"$33.73\,\mathrm{s}$"
+chap03,473,60,40,文段,473,行内,,"$28.15\,\mathrm{s}$"
+chap03,473,60,40,文段,473,行内,,"$5.58\,\mathrm{s}$"
+chap03,473,60,40,文段,473,行内,,$95\%$
+chap03,473,60,40,文段,473,行内,,"$[-8.03,-3.12]\,\mathrm{s}$"
+chap03,473,60,40,文段,473,行内,,$0.8665$
+chap03,473,60,40,文段,473,行内,,$0.9210$
+chap03,473,60,40,文段,473,行内,,$+0.0544$
+chap03,473,60,40,文段,473,行内,,$95\%$
+chap03,473,60,40,文段,473,行内,,"$[+0.0361,+0.0728]$"
+chap03,475,61,41,文段,475,行内,,$7541$
+chap03,475,61,41,文段,475,行内,,$2203$
+chap03,475,61,41,文段,475,行内,,$1000$
+chap03,475,61,41,文段,475,行内,,$500$
+chap03,480,61,41,aux,480,行内,,$500$
+chap03,492,62,42,aux,492,行内,,$7541$
+chap03,492,62,42,aux,492,行内,,$2203$
+chap03,492,62,42,aux,492,行内,,$1$
+chap03,493,62,42,aux,493,行内,,$\alpha = A/G$
+chap03,493,62,42,aux,493,行内,,$\%$
+chap03,493,62,42,aux,493,行内,,$46.69$
+chap03,493,62,42,aux,493,行内,,$61.25$
+chap03,493,62,42,aux,493,行内,,$+14.56$
+chap03,494,62,42,aux,494,行内,,$\%$
+chap03,494,62,42,aux,494,行内,,$49.02$
+chap03,494,62,42,aux,494,行内,,$65.51$
+chap03,494,62,42,aux,494,行内,,$+16.49$
+chap03,495,62,42,aux,495,行内,,$\eta = S/A$
+chap03,495,62,42,aux,495,行内,,$\%$
+chap03,495,62,42,aux,495,行内,,$55.34$
+chap03,495,62,42,aux,495,行内,,$47.96$
+chap03,495,62,42,aux,495,行内,,$-7.38$
+chap03,496,62,42,aux,496,行内,,$\mathrm{DSR} = S/G$
+chap03,496,62,42,aux,496,行内,,$\%$
+chap03,496,62,42,aux,496,行内,,$25.84$
+chap03,496,62,42,aux,496,行内,,$29.38$
+chap03,496,62,42,aux,496,行内,,$+3.54$
+chap03,497,62,42,aux,497,行内,,$\mathrm{km}$
+chap03,497,62,42,aux,497,行内,,$9.607$
+chap03,497,62,42,aux,497,行内,,$9.890$
+chap03,497,62,42,aux,497,行内,,$+0.283$
+chap03,499,62,42,aux,499,行内,,$6$
+chap03,500,62,42,aux,500,行内,,$\alpha$
+chap03,500,62,42,aux,500,行内,,$\%$
+chap03,500,62,42,aux,500,行内,,$46.71$
+chap03,500,62,42,aux,500,行内,,$60.28$
+chap03,500,62,42,aux,500,行内,,$+13.58$
+chap03,501,62,42,aux,501,行内,,$\eta$
+chap03,501,62,42,aux,501,行内,,$\%$
+chap03,501,62,42,aux,501,行内,,$54.86$
+chap03,501,62,42,aux,501,行内,,$47.95$
+chap03,501,62,42,aux,501,行内,,$-6.91$
+chap03,502,62,42,aux,502,行内,,$\mathrm{DSR}$
+chap03,502,62,42,aux,502,行内,,$\%$
+chap03,502,62,42,aux,502,行内,,$25.62$
+chap03,502,62,42,aux,502,行内,,$28.90$
+chap03,502,62,42,aux,502,行内,,$+3.28$
+chap03,507,61,41,文段,507,行内,,$500$
+chap03,507,61,41,文段,507,行内,,$3$
+chap03,507,61,41,文段,507,行内,,"$(204.9,596.7)\,\mathrm{m}$"
+chap03,507,61,41,文段,507,行内,,"$(151.6,156.0)\,\mathrm{m}$"
+chap03,507,61,41,文段,507,行内,,$34$
+chap03,507,61,41,文段,507,行内,,$14$
+chap03,507,61,41,文段,507,行内,,$5$
+chap03,507,61,41,文段,507,行内,,$5$
+chap03,507,61,41,文段,507,行内,,$500$
+chap03,507,61,41,文段,507,行内,,$4$
+chap03,507,61,41,文段,507,行内,,"$21.0\,\mathrm{m}$"
+chap03,507,61,41,文段,507,行内,,$1$
+chap03,507,61,41,文段,507,行内,,$2$
+chap03,507,61,41,文段,507,行内,,"$d_{\min}=200\,\mathrm{m}$"
+chap03,507,61,41,文段,507,行内,,"$115.9\,\mathrm{m}$"
+chap03,507,61,41,文段,507,行内,,"$109.2\,\mathrm{m}$"
+chap03,507,61,41,文段,507,行内,,$3$
+chap03,507,61,41,文段,507,行内,,$5$
+chap03,507,61,41,文段,507,行内,,$20$
+chap03,507,61,41,文段,507,行内,,$12$
+chap03,507,61,41,文段,507,行内,,"$33{,}778$"
+chap03,507,61,41,文段,507,行内,,"$29{,}344$"
+chap03,507,61,41,文段,507,行内,,$+16.49$
+chap03,507,61,41,文段,507,行内,,$+14.56$
+chap03,507,61,41,文段,507,行内,,$-7.38$
+chap03,507,61,41,文段,507,行内,,$\mathrm{DSR}$
+chap03,507,61,41,文段,507,行内,,$+3.54$
+chap03,507,61,41,文段,507,行内,,$6$
+chap03,507,61,41,文段,507,行内,,$+3.28$
+chap03,509,62,42,文段,509,行内,,"$R_s=460\,\mathrm{m}$"
+chap03,509,62,42,文段,509,行内,,$K_{\mathrm{slot}}=30$
+chap03,514,62,42,文段,514,行内,,$295$
+chap03,514,62,42,文段,514,行内,,"$100\,\mathrm{m}$"
+chap03,514,62,42,文段,514,行内,,"$460\,\mathrm{m}$"
+chap03,514,62,42,文段,514,行内,,$10$
+chap03,514,62,42,文段,514,行内,,$+9.82$
+chap03,514,62,42,文段,514,行内,,$0.2450$
+chap03,514,62,42,文段,514,行内,,$0.2735$
+chap03,514,62,42,文段,514,行内,,$+2.85$
+chap03,514,62,42,文段,514,行内,,$95\%$
+chap03,514,62,42,文段,514,行内,,"$[+1.65,+4.06]$"
+chap03,514,62,42,文段,514,行内,,"$5.58\,\mathrm{s}$"
+chap03,514,62,42,文段,514,行内,,$+0.0544$
+chap03,514,62,42,文段,514,行内,,$-2.02$
+chap04,22,65,45,文段,22,行内,,$\mathcal{M}$
+chap04,22,65,45,文段,22,行内,,$K=|\mathcal{M}|$
+chap04,22,65,45,文段,22,行内,,$M$
+chap04,22,65,45,文段,22,行内,,$m\in\mathcal{M}$
+chap04,22,65,45,文段,22,行内,,$u_m\in\mathcal{U}$
+chap04,22,65,45,文段,22,行内,,$L_m$
+chap04,22,65,45,文段,22,行内,,$B_{s_m}$
+chap04,22,65,45,文段,22,行内,,$C_m=\omega_{s_m}L_m$
+chap04,22,65,45,文段,22,行内,,$D_m$
+chap04,24,65,45,文段,24,行内,,$m$
+chap04,24,65,45,文段,24,行内,,$\mathcal{C}_m$
+chap04,24,65,45,文段,24,行内,,$R_s$
+chap04,24,65,45,文段,24,行内,,$0$
+chap04,24,65,45,文段,24,行内,,$1$
+chap04,24,65,45,文段,24,行内,,$2+j$
+chap04,24,65,45,文段,24,行内,,$j\in\mathcal{N}_{u_m}$
+chap04,24,65,45,文段,24,行内,,$a_m\in\mathcal{C}_m$
+chap04,24,65,45,文段,24,行内,,$d_m(a_m)\in\mathcal{J}$
+chap04,25,65,45,aux,29,编号,4-1,"\begin{equation}
+    \mathcal A=\prod_{m\in\mathcal M}\mathcal C_m,\qquad
+    |\mathcal A|=\prod_{m\in\mathcal M}|\mathcal C_m|.
+    \label{eq:ch4-assignment-space}
+\end{equation}"
+chap04,30,65,45,文段,30,行内,,$\mathcal{C}_m$
+chap04,36,65,45,文段,36,行内,,$m$
+chap04,36,65,45,文段,36,行内,,"$U_m=8L_m/R^{\mathrm{edge}}_{m,u_m}$"
+chap04,36,65,45,文段,36,行内,,$u_m$
+chap04,36,65,45,文段,36,行内,,"$V_{j,s}=8B_s/R^{\mathrm{bh}}_{j,\mathrm{M}}$"
+chap04,36,65,45,文段,36,行内,,"$I_{m,u,v}=8L_m/R^{\mathrm{inter}}_{u,v}$"
+chap04,36,65,45,文段,36,行内,,"$h_{j,s}\in\{0,1\}$"
+chap04,36,65,45,文段,36,行内,,$m$
+chap04,36,65,45,文段,36,行内,,$v\in\mathcal{J}$
+chap04,36,65,45,文段,36,行内,,"$T_{m,v}^{\mathrm{comm}}$"
+chap04,36,65,45,文段,36,行内,,$v=u_m$
+chap04,36,65,45,文段,36,行内,,"$U_m+(1-h_{u_m,s_m})V_{u_m,s_m}$"
+chap04,36,65,45,文段,36,行内,,$v\in\mathcal{N}_{u_m}$
+chap04,36,65,45,文段,36,行内,,"$U_m+I_{m,u_m,v}+(1-h_{v,s_m})V_{v,s_m}$"
+chap04,36,65,45,文段,36,行内,,$v=\mathrm{MBS}$
+chap04,36,65,45,文段,36,行内,,"$U_m+8L_m/R^{\mathrm{bh}}_{u_m,\mathrm{M}}$"
+chap04,36,65,45,文段,36,行内,,$\mathbf{a}\in\mathcal{A}$
+chap04,36,65,45,文段,36,行内,,$j\in\mathcal{J}=\mathcal{U}\cup\{\mathrm{MBS}\}$
+chap04,36,65,45,文段,36,行内,,$\mathcal{M}_j(\mathbf{a})=\{m\in\mathcal{M}:d_m(a_m)=j\}$
+chap04,36,65,45,文段,36,行内,,$N_j(\mathbf{a})=|\mathcal{M}_j(\mathbf{a})|$
+chap04,36,65,45,文段,36,行内,,$F_j/N_j(\mathbf{a})$
+chap04,36,65,45,文段,36,行内,,$j\in\mathcal{U}$
+chap04,36,65,45,文段,36,行内,,"$F_{\mathrm{M}}=200\,\mathrm{GHz}$"
+chap04,36,65,45,文段,36,行内,,$m$
+chap04,36,65,45,文段,36,行内,,$j_m=d_m(a_m)$
+chap04,37,66,46,aux,44,编号,4-2,"\begin{equation}
+    T_m(\mathbf{a})=T_{m,j_m}^{\mathrm{comm}}
+    +\begin{cases}
+    C_m N_{j_m}(\mathbf{a})/F_{j_m}, & j_m\in\mathcal{U},\\
+    C_m/F_{\mathrm{M}}, & j_m=\mathrm{MBS}.
+    \end{cases}
+    \label{eq:ch4-actual-service-paths}
+\end{equation}"
+chap04,45,66,46,文段,45,行内,,"$8L_m/R^{\mathrm{bh}}_{u_m,\mathrm{M}}$"
+chap04,51,66,46,文段,51,行内,,$N_j(\mathbf{a})$
+chap04,51,66,46,文段,51,行内,,"$F_u=60\,\mathrm{GHz}$"
+chap04,51,66,46,文段,51,行内,,"$L_m=2\times10^6\,\mathrm{B}$"
+chap04,51,66,46,文段,51,行内,,"$\omega_m=2000\,\mathrm{cycles/B}$"
+chap04,51,66,46,文段,51,行内,,$C_m=4\times10^9$
+chap04,51,66,46,文段,51,行内,,"$D_m=0.25\,\mathrm{s}$"
+chap04,51,66,46,文段,51,行内,,$2$
+chap04,51,66,46,文段,51,行内,,$4$
+chap04,51,66,46,文段,51,行内,,"$30\,\mathrm{GHz}$"
+chap04,51,66,46,文段,51,行内,,"$15\,\mathrm{GHz}$"
+chap04,51,66,46,文段,51,行内,,"$0.133\,\mathrm{s}$"
+chap04,51,66,46,文段,51,行内,,"$0.267\,\mathrm{s}$"
+chap04,51,66,46,文段,51,行内,,$T_m^{\mathrm{cmp}}/D_m$
+chap04,51,66,46,文段,51,行内,,$0.533$
+chap04,51,66,46,文段,51,行内,,$1.067$
+chap04,60,66,46,文段,60,行内,,$F_1(\mathbf{a})$
+chap04,60,66,46,文段,60,行内,,$F_2(\mathbf{a})$
+chap04,63,67,47,文段,63,行内,,$K=|\mathcal{M}|>0$
+chap04,63,67,47,文段,63,行内,,$\mathbf{a}\in\mathcal{A}$
+chap04,63,67,47,文段,63,行内,,$m\in\mathcal{M}$
+chap04,63,67,47,文段,63,行内,,$i=d_m(a_m)$
+chap04,63,67,47,文段,63,行内,,$j=d_m(c)\neq i$
+chap04,63,67,47,文段,63,行内,,$\mathbf{a}'=\mathbf{a}^{m\to c}$
+chap04,63,67,47,文段,63,行内,,$\Delta F_2=F_2(\mathbf{a}')-F_2(\mathbf{a})$
+chap04,63,67,47,文段,63,行内,,$\Delta F_1=F_1(\mathbf{a}')-F_1(\mathbf{a})$
+chap04,64,67,47,aux,70,编号,4-3,"\begin{equation}
+    \Delta F_2=\frac{1}{K}\left[
+    \frac{\Delta T_m}{D_m}
+    -\mathbb{I}\{i\in\mathcal{U}\}\sum_{k\in\mathcal M_i\setminus\{m\}}\frac{C_k}{F_iD_k}
+    +\mathbb{I}\{j\in\mathcal{U}\}\sum_{\ell\in\mathcal M_j}\frac{C_\ell}{F_jD_\ell}\right],
+    \label{eq:ch4-marginal-normalized-latency}
+\end{equation}"
+chap04,71,67,47,aux,75,编号,4-4,"\begin{equation}
+    \Delta F_1=\sum_{k\in\mathcal H}
+    \Big(\mathbb{I}\{T_k(\mathbf{a})+\Delta T_k>D_k\}-\mathbb{I}\{T_k(\mathbf{a})>D_k\}\Big).
+    \label{eq:ch4-marginal-deadline-count}
+\end{equation}"
+chap04,76,67,47,文段,76,行内,,$\Delta T_r=T_r(\mathbf{a}')-T_r(\mathbf{a})$
+chap04,76,67,47,文段,76,行内,,$r\in\mathcal{M}$
+chap04,76,67,47,文段,76,行内,,$\mathcal{H}=\{m\}\cup(\mathcal{M}_i\setminus\{m\})\cup\mathcal{M}_j$
+chap04,80,67,47,文段,80,行内,,"$T_{r,v}^{\mathrm{comm}}$"
+chap04,80,67,47,文段,80,行内,,$\mathbf{a}$
+chap04,80,67,47,文段,80,行内,,$i\neq j$
+chap04,80,67,47,文段,80,行内,,$\{m\}$
+chap04,80,67,47,文段,80,行内,,$\mathcal{M}_i\setminus\{m\}$
+chap04,80,67,47,文段,80,行内,,$\mathcal{M}_j$
+chap04,80,67,47,文段,80,行内,,$\mathcal{M}\setminus\mathcal{H}$
+chap04,80,67,47,文段,80,行内,,$\mathcal{M}$
+chap04,80,67,47,文段,80,行内,,$\mathcal{M}\setminus\mathcal{H}$
+chap04,80,67,47,文段,80,行内,,$\Delta T_r=0$
+chap04,80,67,47,文段,80,行内,,$k\in\mathcal{M}_i\setminus\{m\}$
+chap04,80,67,47,文段,80,行内,,$\Delta T_k=-\mathbb{I}\{i\in\mathcal{U}\}C_k/F_i$
+chap04,80,67,47,文段,80,行内,,$\ell\in\mathcal{M}_j$
+chap04,80,67,47,文段,80,行内,,$\Delta T_\ell=\mathbb{I}\{j\in\mathcal{U}\}C_\ell/F_j$
+chap04,80,67,47,文段,80,行内,,$\mathcal{M}\setminus\mathcal{H}$
+chap04,81,67,47,邻近估计,86,无号,,"\[
+    \Delta F_2=\frac{1}{K}\sum_{r\in\mathcal{M}}\frac{\Delta T_r}{D_r}
+    =\frac{1}{K}\left(\frac{\Delta T_m}{D_m}
+    +\sum_{k\in\mathcal{M}_i\setminus\{m\}}\frac{\Delta T_k}{D_k}
+    +\sum_{\ell\in\mathcal{M}_j}\frac{\Delta T_\ell}{D_\ell}\right),
+\]"
+chap04,87,67,47,文段,87,行内,,$\Delta T_k$
+chap04,87,67,47,文段,87,行内,,$\Delta T_\ell$
+chap04,87,67,47,文段,87,行内,,$\mathcal{H}$
+chap04,90,67,47,文段,90,行内,,$\Delta T_m<0$
+chap04,90,67,47,文段,90,行内,,$m$
+chap04,90,67,47,文段,90,行内,,$\mathcal{M}_j$
+chap04,90,67,47,文段,90,行内,,$C_\ell/F_j$
+chap04,90,67,47,文段,90,行内,,$\Delta F_1>0$
+chap04,95,68,48,文段,95,行内,,"$40\,\mathrm{GHz}$"
+chap04,95,68,48,文段,95,行内,,"$4\times10^6\,\mathrm{B}$"
+chap04,95,68,48,文段,95,行内,,"$2000\,\mathrm{cycles/B}$"
+chap04,95,68,48,文段,95,行内,,$C_m=8\times10^9$
+chap04,95,68,48,文段,95,行内,,"$0.30\,\mathrm{s}$"
+chap04,95,68,48,文段,95,行内,,"$0.12\,\mathrm{s}$"
+chap04,95,68,48,文段,95,行内,,$5$
+chap04,95,68,48,文段,95,行内,,$3$
+chap04,95,68,48,文段,95,行内,,"$1.25\,\mathrm{s}$"
+chap04,95,68,48,文段,95,行内,,$4$
+chap04,95,68,48,文段,95,行内,,"$1.70\,\mathrm{s}$"
+chap04,95,68,48,文段,95,行内,,$3$
+chap04,95,68,48,文段,95,行内,,"$1.00\,\mathrm{s}$"
+chap04,97,68,48,文段,97,行内,,"$0.30+5\times0.20=1.30\,\mathrm{s}$"
+chap04,97,68,48,文段,97,行内,,"$0.30+3\times0.20=0.90\,\mathrm{s}$"
+chap04,97,68,48,文段,97,行内,,$7$
+chap04,97,68,48,文段,97,行内,,$4$
+chap04,97,68,48,文段,97,行内,,"$0.30+0.12+4\times0.20=1.22\,\mathrm{s}\leq 1.25\,\mathrm{s}$"
+chap04,97,68,48,文段,97,行内,,$4$
+chap04,97,68,48,文段,97,行内,,"$1.10\,\mathrm{s}$"
+chap04,97,68,48,文段,97,行内,,$3$
+chap04,97,68,48,文段,97,行内,,"$1.10\,\mathrm{s}>1.00\,\mathrm{s}$"
+chap04,105,68,48,aux,105,行内,,$\mathrm{s}$
+chap04,105,68,48,aux,105,行内,,$\mathrm{s}$
+chap04,105,68,48,aux,105,行内,,$\mathrm{s}$
+chap04,107,68,48,aux,107,行内,,$1$
+chap04,107,68,48,aux,107,行内,,$1.30$
+chap04,107,68,48,aux,107,行内,,$1.22$
+chap04,108,68,48,aux,108,行内,,$4$
+chap04,108,68,48,aux,108,行内,,$1.30$
+chap04,108,68,48,aux,108,行内,,$1.10$
+chap04,109,68,48,aux,109,行内,,$3$
+chap04,109,68,48,aux,109,行内,,$0.90$
+chap04,109,68,48,aux,109,行内,,$1.10$
+chap04,114,68,48,文段,114,行内,,$1$
+chap04,114,68,48,文段,114,行内,,$0$
+chap04,114,68,48,文段,114,行内,,$1$
+chap04,114,68,48,文段,114,行内,,$3$
+chap04,126,69,49,文段,126,行内,,$\mathcal{M}$
+chap04,126,69,49,文段,126,行内,,$K=|\mathcal{M}|$
+chap04,126,69,49,文段,126,行内,,$\mathbf{a}\in\mathcal{A}$
+chap04,127,69,49,aux,130,编号,4-5,"\begin{equation}
+    F(\mathbf{a})=\big(F_1(\mathbf{a}),\,F_2(\mathbf{a})\big)=\left(\sum_{m\in\mathcal{M}}\mathbb{I}\{T_m(\mathbf{a})>D_m\},\ \frac{1}{\max(K,1)}\sum_{m\in\mathcal{M}}\frac{T_m(\mathbf{a})}{D_m}\right).
+    \label{eq:chapter4-lex-objective}
+\end{equation}"
+chap04,131,69,49,文段,131,行内,,$F_1(\mathbf{a})\in\mathbb{N}$
+chap04,131,69,49,文段,131,行内,,$F_2(\mathbf{a})\in\mathbb{R}_{\geq 0}$
+chap04,131,69,49,文段,131,行内,,$K=0$
+chap04,131,69,49,文段,131,行内,,"$F(\mathbf{a})=(0,0)$"
+chap04,131,69,49,文段,131,行内,,$\mathbf{a}'$
+chap04,131,69,49,文段,131,行内,,$\mathbf{a}$
+chap04,131,69,49,文段,131,行内,,$F(\mathbf{a}')<_{\mathrm{lex}}F(\mathbf{a})$
+chap04,131,69,49,文段,131,行内,,$\big(F_1(\mathbf{a}')<F_1(\mathbf{a})\big)\lor\allowbreak\big(F_1(\mathbf{a}')=F_1(\mathbf{a})\land F_2(\mathbf{a}')<F_2(\mathbf{a})\big)$
+chap04,131,69,49,文段,131,行内,,$F(\mathbf{a}')\leq_{\mathrm{lex}}F(\mathbf{a})$
+chap04,131,69,49,文段,131,行内,,$F(\mathbf{a}')<_{\mathrm{lex}}F(\mathbf{a})$
+chap04,131,69,49,文段,131,行内,,$F(\mathbf{a}')=F(\mathbf{a})$
+chap04,134,69,49,文段,134,行内,,"$(2,0.91)$"
+chap04,134,69,49,文段,134,行内,,"$(3,0.70)$"
+chap04,134,69,49,文段,134,行内,,$2$
+chap04,134,69,49,文段,134,行内,,"$(2,0.89)$"
+chap04,134,69,49,文段,134,行内,,"$(2,0.91)$"
+chap04,134,69,49,文段,134,行内,,$T_m(\mathbf{a})/D_m$
+chap04,136,69,49,文段,136,行内,,$\mathcal{A}$
+chap04,136,69,49,文段,136,行内,,$u$
+chap04,136,69,49,文段,136,行内,,$N_u^{(0)}$
+chap04,136,69,49,文段,136,行内,,"$\max(N_{u_m}^{(0)},1)$"
+chap04,136,69,49,文段,136,行内,,$F_{\mathrm{M}}$
+chap04,136,69,49,文段,136,行内,,$v\in\mathcal{N}_{u_m}$
+chap04,136,69,49,文段,136,行内,,"$\widehat{h}_{v,s_m}$"
+chap04,136,69,49,文段,136,行内,,$N_v^{(0)}+1$
+chap04,154,69,49,文段,154,行内,,$m$
+chap04,155,69,49,aux,158,编号,4-6,"\begin{equation}
+    f_m(\mathbf{a})=\left(\mathbb{I}\{T_m(\mathbf{a})>D_m\},\ \frac{T_m(\mathbf{a})}{D_m}\right).
+    \label{eq:ch4-own-cost}
+\end{equation}"
+chap04,159,69,49,文段,159,行内,,$m$
+chap04,159,69,49,文段,159,行内,,$f_m$
+chap04,159,69,49,文段,159,行内,,$f_m$
+chap04,161,70,50,文段,161,行内,,$f_m$
+chap04,161,70,50,文段,161,行内,,$f_m(\mathbf{a}')<_{\mathrm{lex}}f_m(\mathbf{a})\iff T_m(\mathbf{a}')<T_m(\mathbf{a})$
+chap04,161,70,50,文段,161,行内,,$C_m>0$
+chap04,162,70,50,邻近估计,166,无号,,"\[
+    \Psi(\mathbf{a})=\sum_{m\in\mathcal{M}}\frac{T_{m,d_m(a_m)}^{\mathrm{comm}}}{C_m}
+    +\sum_{u\in\mathcal{U}}\frac{N_u(\mathbf{a})\big(N_u(\mathbf{a})+1\big)}{2F_u}
+    +\frac{N_{\mathrm{MBS}}(\mathbf{a})}{F_{\mathrm{M}}},
+\]"
+chap04,167,70,50,文段,167,行内,,$\Psi(\mathbf{a}')-\Psi(\mathbf{a})=\big(T_m(\mathbf{a}')-T_m(\mathbf{a})\big)/C_m<0$
+chap04,167,70,50,文段,167,行内,,$\Psi(\mathbf{a})$
+chap04,167,70,50,文段,167,行内,,$\Psi(\mathbf{a})$
+chap04,167,70,50,文段,167,行内,,$F(\mathbf{a})$
+chap04,167,70,50,文段,167,行内,,$\Delta\Psi<0$
+chap04,167,70,50,文段,167,行内,,$F_1$
+chap04,169,70,50,文段,169,行内,,$F(\mathbf{a})$
+chap04,174,70,50,文段,174,行内,,$\mathbf{a}\in\mathcal{A}$
+chap04,175,70,50,aux,179,编号,4-7,"\begin{equation}
+    \mathcal N_1(\mathbf a)=
+    \{\mathbf a^{m\to c}:m\in\mathcal M,\ c\in\mathcal C_m\setminus\{a_m\}\},
+    \label{eq:ch4-one-move-neighborhood}
+\end{equation}"
+chap04,180,71,51,文段,180,行内,,$\mathbf{a}^{m\to c}$
+chap04,180,71,51,文段,180,行内,,$\mathbf{a}$
+chap04,180,71,51,文段,180,行内,,$m$
+chap04,180,71,51,文段,180,行内,,$c$
+chap04,180,71,51,文段,180,行内,,$\mathcal{N}_1(\mathbf{a})$
+chap04,180,71,51,文段,180,行内,,$F(\mathbf{a}^{m\to c})<_{\mathrm{lex}}F(\mathbf{a})$
+chap04,187,71,51,aux,187,行内,,$\{\mathcal C_m\}$
+chap04,187,71,51,aux,187,行内,,$\mathbf a^0$
+chap04,187,71,51,aux,187,行内,,$R_{\max}=1000$
+chap04,189,71,51,aux,189,行内,,$\mathbf a\leftarrow\mathbf a^0$
+chap04,189,71,51,aux,189,行内,,$\mathbf v\leftarrow F(\mathbf a)$
+chap04,190,71,51,aux,190,行内,,$r\leftarrow1$
+chap04,190,71,51,aux,190,行内,,$R_{\max}$
+chap04,191,71,51,aux,191,行内,,$\mathrm{best}\leftarrow\varnothing$
+chap04,192,71,51,aux,192,行内,,"$m\in\mathcal M,\ c\in\mathcal C_m\setminus\{a_m\}$"
+chap04,193,71,51,aux,193,行内,,$\mathbf v'=F(\mathbf a^{m\to c})$
+chap04,194,71,51,aux,194,行内,,$\mathbf v'<_{\mathrm{lex}}\mathbf v$
+chap04,195,71,51,aux,195,行内,,"$(\mathbf v',m,c)$"
+chap04,198,71,51,aux,198,行内,,$\mathrm{best}=\varnothing$
+chap04,202,71,51,aux,202,行内,,"$\mathbf a,\mathbf v$"
+chap04,214,71,51,文段,214,行内,,$\mathbf{a}^0\in\mathcal{A}$
+chap04,214,71,51,文段,214,行内,,$r\geq 0$
+chap04,214,71,51,文段,214,行内,,$\mathbf{a}^r$
+chap04,217,71,51,aux,222,编号,4-8,"\begin{equation}
+  F(\mathbf a^{r+1})<_{\mathrm{lex}}F(\mathbf a^r),\qquad
+  F(\mathbf a^r)\leq_{\mathrm{lex}}F(\mathbf a^0),\qquad
+  F_1(\mathbf a^{r+1})\leq F_1(\mathbf a^r)\leq F_1(\mathbf a^0);
+  \label{eq:ch4-strict-descent}
+ \end{equation}"
+chap04,223,72,52,文段,223,行内,,$R_{\max}$
+chap04,223,72,52,文段,223,行内,,"$\min(R_{\max},|\mathcal{A}|-1)$"
+chap04,224,72,52,文段,224,行内,,$\mathbf{a}^*$
+chap04,224,72,52,文段,224,行内,,$\mathbf{a}^*$
+chap04,224,72,52,文段,224,行内,,$\mathcal{N}_1(\mathbf{a}^*)$
+chap04,225,72,52,aux,229,编号,4-9,"\begin{equation}
+  F(\mathbf a^*)\leq_{\mathrm{lex}}F(\mathbf a'),\qquad
+  \forall\mathbf a'\in\mathcal N_1(\mathbf a^*).
+  \label{eq:ch4-conditional-local-optimum}
+ \end{equation}"
+chap04,234,72,52,邻近估计,234,行内,,$\mathbf{a}^{r+1}\in\mathcal{N}_1(\mathbf{a}^r)$
+chap04,234,72,52,邻近估计,234,行内,,$F(\mathbf{a}^{r+1})<_{\mathrm{lex}}F(\mathbf{a}^r)$
+chap04,234,72,52,邻近估计,234,行内,,$<_{\mathrm{lex}}$
+chap04,234,72,52,邻近估计,234,行内,,$r\geq 1$
+chap04,235,72,52,邻近估计,237,无号,,"\[
+    F(\mathbf{a}^r)<_{\mathrm{lex}}F(\mathbf{a}^{r-1})<_{\mathrm{lex}}\cdots<_{\mathrm{lex}}F(\mathbf{a}^1)<_{\mathrm{lex}}F(\mathbf{a}^0).
+\]"
+chap04,238,72,52,文段,238,行内,,$F(\mathbf{a}')<_{\mathrm{lex}}F(\mathbf{a})$
+chap04,238,72,52,文段,238,行内,,$F_1(\mathbf{a}')\leq F_1(\mathbf{a})$
+chap04,238,72,52,文段,238,行内,,$1\leq|\mathcal{C}_m|\leq N+1$
+chap04,238,72,52,文段,238,行内,,$|\mathcal{A}|=\prod_{m\in\mathcal{M}}|\mathcal{C}_m|\leq(N+1)^K<\infty$
+chap04,238,72,52,文段,238,行内,,$<_{\mathrm{lex}}$
+chap04,238,72,52,文段,238,行内,,$0\leq r_1<r_2$
+chap04,238,72,52,文段,238,行内,,$F(\mathbf{a}^{r_2})<_{\mathrm{lex}}F(\mathbf{a}^{r_1})$
+chap04,238,72,52,文段,238,行内,,$\mathbf{a}^{r_2}\neq\mathbf{a}^{r_1}$
+chap04,238,72,52,文段,238,行内,,"$\min(R_{\max},|\mathcal{A}|-1)$"
+chap04,238,72,52,文段,238,行内,,$\mathbf{a}^*$
+chap04,238,72,52,文段,238,行内,,$\mathcal{N}_1(\mathbf{a}^*)$
+chap04,238,72,52,文段,238,行内,,$F(\mathbf{a}')<_{\mathrm{lex}}F(\mathbf{a}^*)$
+chap04,238,72,52,文段,238,行内,,$\mathbb{N}\times\mathbb{R}$
+chap04,238,72,52,文段,238,行内,,$\leq_{\mathrm{lex}}$
+chap04,238,72,52,文段,238,行内,,$\mathbf{a}'\in\mathcal{N}_1(\mathbf{a}^*)$
+chap04,238,72,52,文段,238,行内,,$F(\mathbf{a}^*)\leq_{\mathrm{lex}}F(\mathbf{a}')$
+chap04,241,72,52,文段,241,行内,,$\mathbf{a}^0$
+chap04,241,72,52,文段,241,行内,,"$1,2$"
+chap04,241,72,52,文段,241,行内,,"$0,1$"
+chap04,241,72,52,文段,241,行内,,"$D_1=D_2=1.20\,\mathrm{s}$"
+chap04,241,72,52,文段,241,行内,,"$C_m/F_u=0.60\,\mathrm{s}$"
+chap04,241,72,52,文段,241,行内,,"$1.20\,\mathrm{s}$"
+chap04,241,72,52,文段,241,行内,,"$U_m=0.20\,\mathrm{s}$"
+chap04,241,72,52,文段,241,行内,,"$I=0.10\,\mathrm{s}$"
+chap04,241,72,52,文段,241,行内,,"$V=0.60\,\mathrm{s}$"
+chap04,241,72,52,文段,241,行内,,"$h_{0,s_1}=0,h_{1,s_1}=1$"
+chap04,241,72,52,文段,241,行内,,"$h_{1,s_2}=0,h_{0,s_2}=1$"
+chap04,241,72,52,文段,241,行内,,"$0.80\,\mathrm{s}$"
+chap04,241,72,52,文段,241,行内,,"$0.30\,\mathrm{s}$"
+chap04,241,72,52,文段,241,行内,,"$(0,1)$"
+chap04,241,72,52,文段,241,行内,,"$1.40\,\mathrm{s}$"
+chap04,241,72,52,文段,241,行内,,"$(2,1.167)$"
+chap04,241,72,52,文段,241,行内,,"$(0,0)$"
+chap04,241,72,52,文段,241,行内,,"$(1,1)$"
+chap04,241,72,52,文段,241,行内,,"$(2.00,1.50)\,\mathrm{s}$"
+chap04,241,72,52,文段,241,行内,,"$(1.50,2.00)\,\mathrm{s}$"
+chap04,241,72,52,文段,241,行内,,"$(2,1.458)$"
+chap04,241,72,52,文段,241,行内,,"$(0,1)$"
+chap04,241,72,52,文段,241,行内,,"$(1,0)$"
+chap04,241,72,52,文段,241,行内,,"$0.90\,\mathrm{s}$"
+chap04,241,72,52,文段,241,行内,,"$(0,0.750)$"
+chap04,249,73,53,aux,249,行内,,"$(d_1,d_2)$"
+chap04,249,73,53,aux,249,行内,,"$(0,1)$"
+chap04,249,73,53,aux,249,行内,,"$(0,0)$"
+chap04,249,73,53,aux,249,行内,,"$(1,1)$"
+chap04,249,73,53,aux,249,行内,,"$(1,0)$"
+chap04,251,73,53,aux,251,行内,,"$1,2$"
+chap04,251,73,53,aux,251,行内,,$\mathrm{s}$
+chap04,251,73,53,aux,251,行内,,"$(1.40,\,1.40)$"
+chap04,251,73,53,aux,251,行内,,"$(2.00,\,1.50)$"
+chap04,251,73,53,aux,251,行内,,"$(1.50,\,2.00)$"
+chap04,251,73,53,aux,251,行内,,"$(0.90,\,0.90)$"
+chap04,252,73,53,aux,252,行内,,"$(F_1,F_2)$"
+chap04,252,73,53,aux,252,行内,,"$(2,\,1.167)$"
+chap04,252,73,53,aux,252,行内,,"$(2,\,1.458)$"
+chap04,252,73,53,aux,252,行内,,"$(2,\,1.458)$"
+chap04,252,73,53,aux,252,行内,,"$(0,\,0.750)$"
+chap04,260,73,53,文段,260,行内,,$K=|\mathcal{M}|>0$
+chap04,260,73,53,文段,260,行内,,$\bar{c}=K^{-1}\sum_{m\in\mathcal{M}}|\mathcal{C}_m|$
+chap04,260,73,53,文段,260,行内,,$K=0$
+chap04,260,73,53,文段,260,行内,,"$\bar{c}=0,\ N_{\mathrm{nbr}}=0$"
+chap04,261,73,53,aux,264,编号,4-10,"\begin{equation}
+ N_{\mathrm{nbr}}=\sum_{m\in\mathcal{M}}(|\mathcal C_m|-1)=K(\bar c-1),\qquad K>0.
+ \label{eq:ch4-neighbor-count}
+\end{equation}"
+chap04,265,73,53,文段,265,行内,,$4$
+chap04,265,73,53,文段,265,行内,,$6$
+chap04,265,73,53,文段,265,行内,,$N_{\mathrm{nbr}}\leq 5K$
+chap04,265,73,53,文段,265,行内,,$R$
+chap04,265,73,53,文段,265,行内,,$r_{\mathrm{acc}}$
+chap04,266,73,53,aux,270,编号,4-11,"\begin{equation}
+ Q_{\mathrm{eval}}=1+RN_{\mathrm{nbr}}+r_{\mathrm{acc}},\qquad
+ 0\leq r_{\mathrm{acc}}\leq R\leq R_{\max}.
+ \label{eq:ch4-evaluation-count}
+\end{equation}"
+chap04,272,73,53,文段,272,行内,,$C_{\mathrm{eval}}$
+chap04,272,73,53,文段,272,行内,,$O(RK(\bar{c}-1)C_{\mathrm{eval}})$
+chap04,272,73,53,文段,272,行内,,$\mathcal{A}$
+chap04,272,73,53,文段,272,行内,,"$0.121\,\mathrm{s}$"
+chap04,272,73,53,文段,272,行内,,"$1.083\,\mathrm{s}$"
+chap04,272,73,53,文段,272,行内,,"$3.551\,\mathrm{s}$"
+chap04,272,73,53,文段,272,行内,,"$4.084\,\mathrm{s}$"
+chap04,272,73,53,文段,272,行内,,"$2.880\,\mathrm{s}$"
+chap04,272,73,53,文段,272,行内,,"$T_{m,j}^{\mathrm{comm}}$"
+chap04,272,73,53,文段,272,行内,,$\mathcal{H}$
+chap04,272,73,53,文段,272,行内,,$O(N_i(\mathbf{a})+N_j(\mathbf{a}))$
+chap04,274,73,53,文段,274,行内,,$r=0$
+chap04,283,74,54,文段,283,行内,,$126$
+chap04,283,74,54,文段,283,行内,,$200$
+chap04,283,74,54,文段,283,行内,,$K=9$
+chap04,283,74,54,文段,283,行内,,"$(6,0.947)$"
+chap04,283,74,54,文段,283,行内,,"$(6,0.947)$"
+chap04,283,74,54,文段,283,行内,,$r=0$
+chap04,283,74,54,文段,283,行内,,$F_1$
+chap04,283,74,54,文段,283,行内,,$6\to 5\to 3$
+chap04,283,74,54,文段,283,行内,,$F_2$
+chap04,283,74,54,文段,283,行内,,$0.947$
+chap04,283,74,54,文段,283,行内,,$1.084$
+chap04,283,74,54,文段,283,行内,,$168$
+chap04,283,74,54,文段,283,行内,,$100$
+chap04,283,74,54,文段,283,行内,,$K=21$
+chap04,283,74,54,文段,283,行内,,"$(17,2.502)$"
+chap04,283,74,54,文段,283,行内,,$F_2$
+chap04,283,74,54,文段,283,行内,,$1.134$
+chap04,283,74,54,文段,283,行内,,$1.102$
+chap04,283,74,54,文段,283,行内,,$2$
+chap04,283,74,54,文段,283,行内,,$10$
+chap04,283,74,54,文段,283,行内,,$11$
+chap04,283,74,54,文段,283,行内,,$F_1$
+chap04,283,74,54,文段,283,行内,,$10\to 9\to 9\to 9$
+chap04,283,74,54,文段,283,行内,,$F_1=9$
+chap04,283,74,54,文段,283,行内,,$F_2$
+chap04,283,74,54,文段,283,行内,,$1.131$
+chap04,283,74,54,文段,283,行内,,$1.108$
+chap04,283,74,54,文段,283,行内,,$1.106$
+chap04,293,74,54,文段,293,行内,,"$\mathbf{a}_u^{\mathrm{ref}}(t)=0.4[\cos\theta_u(t),\,\sin\theta_u(t)]^\top$"
+chap04,293,74,54,文段,293,行内,,$\theta_u(t)=2\pi\big(t/1000+(u-1)/N\big)$
+chap04,293,74,54,文段,293,行内,,"$6\,\mathrm{m/s}$"
+chap04,293,74,54,文段,293,行内,,$1000$
+chap04,293,74,54,文段,293,行内,,$600$
+chap04,293,74,54,文段,293,行内,,$\bar{K}=5.807$
+chap04,293,74,54,文段,293,行内,,$10.67\%$
+chap04,303,75,55,aux,303,行内,,$N$
+chap04,303,75,55,aux,303,行内,,$5$
+chap04,303,75,55,aux,303,行内,,$M$
+chap04,303,75,55,aux,303,行内,,$100$
+chap04,304,75,55,aux,304,行内,,"$\{60,80,120,140\}$"
+chap04,304,75,55,aux,304,行内,,"$\{0.6,0.8,1.2,1.4\}$"
+chap04,305,75,55,aux,305,行内,,$3$
+chap04,305,75,55,aux,305,行内,,$10^5$
+chap04,306,75,55,aux,306,行内,,$10$
+chap04,306,75,55,aux,306,行内,,$6$
+chap04,307,75,55,aux,307,行内,,"$\{0,100,\ldots,900\}$"
+chap04,307,75,55,aux,307,行内,,$600$
+chap04,308,75,55,aux,308,行内,,$R_{\max}$
+chap04,308,75,55,aux,308,行内,,$1000$
+chap04,308,75,55,aux,308,行内,,$400$
+chap04,313,75,55,文段,313,行内,,$1$
+chap04,313,75,55,文段,313,行内,,$4$
+chap04,313,75,55,文段,313,行内,,$4$
+chap04,313,75,55,文段,313,行内,,$9$
+chap04,313,75,55,文段,313,行内,,$4$
+chap04,313,75,55,文段,313,行内,,$360$
+chap04,313,75,55,文段,313,行内,,$10^5$
+chap04,313,75,55,文段,313,行内,,$5$
+chap04,313,75,55,文段,313,行内,,$50$
+chap04,313,75,55,文段,313,行内,,$410$
+chap04,313,75,55,文段,313,行内,,$6000$
+chap04,313,75,55,文段,313,行内,,"$w\in\{1,\ldots,10\}$"
+chap04,313,75,55,文段,313,行内,,$60$
+chap04,313,75,55,文段,313,行内,,$c$
+chap04,313,75,55,文段,313,行内,,$b$
+chap04,313,75,55,文段,313,行内,,$d_w$
+chap04,313,75,55,文段,313,行内,,$10$
+chap04,313,75,55,文段,313,行内,,$\bar{d}$
+chap04,313,75,55,文段,313,行内,,$5000$
+chap04,313,75,55,文段,313,行内,,$95\%$
+chap04,314,75,55,aux,319,编号,4-12,"\begin{equation}
+ d_w=\frac{1}{60}\sum_{h=1}^{60}
+ \left(Y_{c,w,h}-Y_{b,w,h}\right),\qquad
+ \bar d=\frac{1}{10}\sum_{w=1}^{10}d_w.
+ \label{eq:ch4-workload-pairing}
+\end{equation}"
+chap04,328,75,55,文段,328,行内,,$M=100$
+chap04,328,75,55,文段,328,行内,,$F_1$
+chap04,328,75,55,文段,328,行内,,$F_2$
+chap04,328,75,55,文段,328,行内,,$\Delta F_1$
+chap04,328,75,55,文段,328,行内,,$95\%$
+chap04,336,76,56,aux,336,行内,,$\downarrow$
+chap04,336,76,56,aux,336,行内,,$F_2$
+chap04,336,76,56,aux,336,行内,,$\mathrm{s}$
+chap04,338,76,56,aux,338,行内,,$2.888$
+chap04,338,76,56,aux,338,行内,,$0.886$
+chap04,338,76,56,aux,338,行内,,$0.121$
+chap04,339,76,56,aux,339,行内,,$2.227$
+chap04,339,76,56,aux,339,行内,,$0.677$
+chap04,339,76,56,aux,339,行内,,$1.083$
+chap04,340,76,56,aux,340,行内,,$2.215$
+chap04,340,76,56,aux,340,行内,,$0.674$
+chap04,340,76,56,aux,340,行内,,$2.347$
+chap04,341,76,56,aux,341,行内,,$2.045$
+chap04,341,76,56,aux,341,行内,,$0.673$
+chap04,341,76,56,aux,341,行内,,$2.880$
+chap04,344,76,56,aux,344,行内,,"$0.121\,\mathrm{s}$"
+chap04,344,76,56,aux,344,行内,,"$1.083\,\mathrm{s}$"
+chap04,344,76,56,aux,344,行内,,"$3.551\,\mathrm{s}$"
+chap04,344,76,56,aux,344,行内,,"$4.084\,\mathrm{s}$"
+chap04,354,77,57,文段,354,行内,,$F_1$
+chap04,354,77,57,文段,354,行内,,$2.045$
+chap04,354,77,57,文段,354,行内,,$2.215$
+chap04,354,77,57,文段,354,行内,,$-0.170$
+chap04,354,77,57,文段,354,行内,,$7.7\%$
+chap04,354,77,57,文段,354,行内,,$95\%$
+chap04,354,77,57,文段,354,行内,,"$[-0.222,\allowbreak -0.122]$"
+chap04,354,77,57,文段,354,行内,,$10$
+chap04,354,77,57,文段,354,行内,,$2.227$
+chap04,354,77,57,文段,354,行内,,$2.888$
+chap04,354,77,57,文段,354,行内,,$-0.182$
+chap04,354,77,57,文段,354,行内,,$-0.843$
+chap04,354,77,57,文段,354,行内,,$95\%$
+chap04,354,77,57,文段,354,行内,,"$[-0.228,\allowbreak -0.133]$"
+chap04,354,77,57,文段,354,行内,,"$[-1.065,\allowbreak -0.628]$"
+chap04,354,77,57,文段,354,行内,,$F_2$
+chap04,354,77,57,文段,354,行内,,$0.6734$
+chap04,354,77,57,文段,354,行内,,$0.8858$
+chap04,354,77,57,文段,354,行内,,$0.6770$
+chap04,354,77,57,文段,354,行内,,$0.2124$
+chap04,354,77,57,文段,354,行内,,$0.0036$
+chap04,354,77,57,文段,354,行内,,$95\%$
+chap04,354,77,57,文段,354,行内,,"$[-0.2493,\allowbreak -0.1743]$"
+chap04,354,77,57,文段,354,行内,,"$[-0.0051,\allowbreak -0.0019]$"
+chap04,354,77,57,文段,354,行内,,$0.6736$
+chap04,354,77,57,文段,354,行内,,$-0.0002$
+chap04,354,77,57,文段,354,行内,,"$[-0.0014,\allowbreak +0.0011]$"
+chap04,354,77,57,文段,354,行内,,$10$
+chap04,354,77,57,文段,354,行内,,$100\%$
+chap04,354,77,57,文段,354,行内,,"$2.880\,\mathrm{s}$"
+chap04,354,77,57,文段,354,行内,,"$4.084\,\mathrm{s}$"
+chap04,361,77,57,文段,361,行内,,"$M\in\{60,\allowbreak 80,\allowbreak 100,\allowbreak 120,\allowbreak 140\}$"
+chap04,361,77,57,文段,361,行内,,"$\{0.6,\allowbreak 0.8,\allowbreak 1.0,\allowbreak 1.2,\allowbreak 1.4\}$"
+chap04,361,77,57,文段,361,行内,,$9$
+chap04,361,77,57,文段,361,行内,,$95\%$
+chap04,376,78,58,aux,376,行内,,$95\%$
+chap04,376,78,58,aux,376,行内,,$\mathrm{s}$
+chap04,378,78,58,aux,378,行内,,$100$
+chap04,378,78,58,aux,378,行内,,$-0.170$
+chap04,378,78,58,aux,378,行内,,"$[{-0.222},{-0.122}]$"
+chap04,378,78,58,aux,378,行内,,$2.880$
+chap04,379,78,58,aux,379,行内,,$60$
+chap04,379,78,58,aux,379,行内,,$-0.060$
+chap04,379,78,58,aux,379,行内,,"$[{-0.078},{-0.042}]$"
+chap04,379,78,58,aux,379,行内,,$0.836$
+chap04,380,78,58,aux,380,行内,,$80$
+chap04,380,78,58,aux,380,行内,,$-0.088$
+chap04,380,78,58,aux,380,行内,,"$[{-0.120},{-0.062}]$"
+chap04,380,78,58,aux,380,行内,,$1.625$
+chap04,381,78,58,aux,381,行内,,$120$
+chap04,381,78,58,aux,381,行内,,$-0.197$
+chap04,381,78,58,aux,381,行内,,"$[{-0.242},{-0.148}]$"
+chap04,381,78,58,aux,381,行内,,$4.595$
+chap04,382,78,58,aux,382,行内,,$140$
+chap04,382,78,58,aux,382,行内,,$-0.223$
+chap04,382,78,58,aux,382,行内,,"$[{-0.263},{-0.177}]$"
+chap04,382,78,58,aux,382,行内,,$6.598$
+chap04,383,78,58,aux,383,行内,,$0.6$
+chap04,383,78,58,aux,383,行内,,$-0.237$
+chap04,383,78,58,aux,383,行内,,"$[{-0.308},{-0.165}]$"
+chap04,383,78,58,aux,383,行内,,$2.784$
+chap04,384,78,58,aux,384,行内,,$0.8$
+chap04,384,78,58,aux,384,行内,,$-0.212$
+chap04,384,78,58,aux,384,行内,,"$[{-0.273},{-0.153}]$"
+chap04,384,78,58,aux,384,行内,,$2.754$
+chap04,385,78,58,aux,385,行内,,$1.2$
+chap04,385,78,58,aux,385,行内,,$-0.143$
+chap04,385,78,58,aux,385,行内,,"$[{-0.188},{-0.103}]$"
+chap04,385,78,58,aux,385,行内,,$2.804$
+chap04,386,78,58,aux,386,行内,,$1.4$
+chap04,386,78,58,aux,386,行内,,$-0.133$
+chap04,386,78,58,aux,386,行内,,"$[{-0.173},{-0.093}]$"
+chap04,386,78,58,aux,386,行内,,$2.704$
+chap04,391,77,57,文段,391,行内,,$9$
+chap04,391,77,57,文段,391,行内,,$95\%$
+chap04,391,77,57,文段,391,行内,,$60$
+chap04,391,77,57,文段,391,行内,,$140$
+chap04,391,77,57,文段,391,行内,,$-0.060$
+chap04,391,77,57,文段,391,行内,,$-0.223$
+chap04,391,77,57,文段,391,行内,,$0.472$
+chap04,391,77,57,文段,391,行内,,$0.874$
+chap04,391,77,57,文段,391,行内,,$1.4$
+chap04,391,77,57,文段,391,行内,,$0.6$
+chap04,391,77,57,文段,391,行内,,$-0.133$
+chap04,391,77,57,文段,391,行内,,$-0.237$
+chap04,391,77,57,文段,391,行内,,$0.636$
+chap04,391,77,57,文段,391,行内,,$0.768$
+chap04,391,77,57,文段,391,行内,,$C_k/F_i$
+chap04,394,77,57,aux,398,编号,4-13,"\begin{equation}
+ \mathbf a^{\mathrm{ex}}\in\underset{\mathbf a\in\mathcal A}{\arg\min}_{\mathrm{lex}}
+ F(\mathbf a)
+ \label{eq:ch4-exact-global}
+\end{equation}"
+chap04,399,79,59,文段,399,行内,,$M=3$
+chap04,399,79,59,文段,399,行内,,$511$
+chap04,399,79,59,文段,399,行内,,$82$
+chap04,399,79,59,文段,399,行内,,$7$
+chap04,399,79,59,文段,399,行内,,$600$
+chap04,399,79,59,文段,399,行内,,$0.025$
+chap04,399,79,59,文段,399,行内,,$0.06080$
+chap04,399,79,59,文段,399,行内,,$M=100$
+chap04,399,79,59,文段,399,行内,,$600$
+chap04,399,79,59,文段,399,行内,,$K\geq 2$
+chap04,399,79,59,文段,399,行内,,"$|\mathcal{A}|\leq 50{,}000$"
+chap04,399,79,59,文段,399,行内,,$354$
+chap04,399,79,59,文段,399,行内,,"$K\in[2,10]$"
+chap04,399,79,59,文段,399,行内,,"$3{,}881.8$"
+chap04,399,79,59,文段,399,行内,,"$49{,}152$"
+chap04,399,79,59,文段,399,行内,,$321$
+chap04,399,79,59,文段,399,行内,,$90.7\%$
+chap04,408,79,59,文段,408,行内,,$354$
+chap04,408,79,59,文段,408,行内,,$F_1$
+chap04,408,79,59,文段,408,行内,,$1.520$
+chap04,408,79,59,文段,408,行内,,$1.113$
+chap04,408,79,59,文段,408,行内,,$1.113$
+chap04,408,79,59,文段,408,行内,,$0.963$
+chap04,408,79,59,文段,408,行内,,$0.890$
+chap04,408,79,59,文段,408,行内,,$F_2$
+chap04,408,79,59,文段,408,行内,,$0.7661$
+chap04,408,79,59,文段,408,行内,,$0.6255$
+chap04,408,79,59,文段,408,行内,,$0.6236$
+chap04,408,79,59,文段,408,行内,,$0.6243$
+chap04,408,79,59,文段,408,行内,,$0.6317$
+chap04,408,79,59,文段,408,行内,,$F_1$
+chap04,408,79,59,文段,408,行内,,$81.4\%$
+chap04,408,79,59,文段,408,行内,,$354$
+chap04,408,79,59,文段,408,行内,,$288$
+chap04,408,79,59,文段,408,行内,,$F_1$
+chap04,408,79,59,文段,408,行内,,$92.9\%$
+chap04,408,79,59,文段,408,行内,,$329$
+chap04,408,79,59,文段,408,行内,,$38.4\%$
+chap04,408,79,59,文段,408,行内,,$136$
+chap04,408,79,59,文段,408,行内,,$58.5\%$
+chap04,408,79,59,文段,408,行内,,$207$
+chap04,408,79,59,文段,408,行内,,$67.1\%$
+chap04,408,79,59,文段,408,行内,,$7.1\%$
+chap04,408,79,59,文段,408,行内,,$25$
+chap04,408,79,59,文段,408,行内,,$F_1$
+chap04,408,79,59,文段,408,行内,,$0.073$
+chap04,408,79,59,文段,408,行内,,$F_2$
+chap04,408,79,59,文段,408,行内,,$0.6317$
+chap04,415,80,60,文段,415,行内,,$10$
+chap04,415,80,60,文段,415,行内,,"$\{7013,\allowbreak 7283,\allowbreak 7541,\allowbreak 7823,\allowbreak 8089,\allowbreak 8353,\allowbreak 8627,\allowbreak 8887,\allowbreak 9151,\allowbreak 9419\}$"
+chap04,415,80,60,文段,415,行内,,$5$
+chap04,415,80,60,文段,415,行内,,"$\{3001,\allowbreak 3037,\allowbreak 3061,\allowbreak 3097,\allowbreak 3121\}$"
+chap04,415,80,60,文段,415,行内,,$50$
+chap04,415,80,60,文段,415,行内,,$400$
+chap04,423,80,60,aux,423,行内,,$F_1\downarrow$
+chap04,423,80,60,aux,423,行内,,$F_2$
+chap04,423,80,60,aux,423,行内,,$\mathrm{s}$
+chap04,425,80,60,aux,425,行内,,$9.238$
+chap04,425,80,60,aux,425,行内,,$0.000$
+chap04,425,80,60,aux,425,行内,,$1.258$
+chap04,425,80,60,aux,425,行内,,$0.0056$
+chap04,426,80,60,aux,426,行内,,$11.983$
+chap04,426,80,60,aux,426,行内,,$+2.745$
+chap04,426,80,60,aux,426,行内,,$1.598$
+chap04,426,80,60,aux,426,行内,,$0.114$
+chap04,427,80,60,aux,427,行内,,$7.658$
+chap04,427,80,60,aux,427,行内,,$-1.580$
+chap04,427,80,60,aux,427,行内,,$0.989$
+chap04,427,80,60,aux,427,行内,,$4.191$
+chap04,428,80,60,aux,428,行内,,$7.478$
+chap04,428,80,60,aux,428,行内,,$-1.760$
+chap04,428,80,60,aux,428,行内,,$0.980$
+chap04,428,80,60,aux,428,行内,,$14.578$
+chap04,429,80,60,aux,429,行内,,$6.605$
+chap04,429,80,60,aux,429,行内,,$-2.633$
+chap04,429,80,60,aux,429,行内,,$0.980$
+chap04,429,80,60,aux,429,行内,,$17.571$
+chap04,432,80,60,aux,432,行内,,$10$
+chap04,432,80,60,aux,432,行内,,$5$
+chap04,432,80,60,aux,432,行内,,$40$
+chap04,432,80,60,aux,432,行内,,$3\%$
+chap04,432,80,60,aux,432,行内,,$\mathcal{A}$
+chap04,432,80,60,aux,432,行内,,"$0.114+4.191=4.305\,\mathrm{s}$"
+chap04,432,80,60,aux,432,行内,,"$21.876\,\mathrm{s}$"
+chap04,444,80,60,文段,444,行内,,$N_v^{(0)}+1$
+chap04,444,80,60,文段,444,行内,,$11.983$
+chap04,444,80,60,文段,444,行内,,$+2.745$
+chap04,445,81,61,文段,445,行内,,$\eta_{\mathrm{MBS}}^{\max}=0.03$
+chap04,445,81,61,文段,445,行内,,$4.73\%$
+chap04,445,81,61,文段,445,行内,,$5.33\%$
+chap04,445,81,61,文段,445,行内,,$50$
+chap04,445,81,61,文段,445,行内,,$30/658=4.56\%$
+chap04,445,81,61,文段,445,行内,,$9.238$
+chap04,445,81,61,文段,445,行内,,$1.2585$
+chap04,445,81,61,文段,445,行内,,$7.658$
+chap04,445,81,61,文段,445,行内,,$7.478$
+chap04,445,81,61,文段,445,行内,,$1.580$
+chap04,445,81,61,文段,445,行内,,$1.760$
+chap04,445,81,61,文段,445,行内,,$2.633$
+chap04,445,81,61,文段,445,行内,,$66.9\%$
+chap04,446,81,61,文段,446,行内,,$\mathcal{A}$
+chap04,446,81,61,文段,446,行内,,$7.478$
+chap04,446,81,61,文段,446,行内,,$6.605$
+chap04,446,81,61,文段,446,行内,,$-0.873$
+chap04,446,81,61,文段,446,行内,,$10$
+chap04,446,81,61,文段,446,行内,,$t$
+chap04,446,81,61,文段,446,行内,,$95\%$
+chap04,446,81,61,文段,446,行内,,"$[-0.959,\allowbreak -0.786]$"
+chap04,446,81,61,文段,446,行内,,$10$
+chap04,446,81,61,文段,446,行内,,$33.1\%$
+chap04,446,81,61,文段,446,行内,,$11.7\%$
+chap04,446,81,61,文段,446,行内,,$-2.633$
+chap04,446,81,61,文段,446,行内,,$t$
+chap04,446,81,61,文段,446,行内,,$95\%$
+chap04,446,81,61,文段,446,行内,,"$[-2.925,\allowbreak -2.340]$"
+chap04,446,81,61,文段,446,行内,,$1.258$
+chap04,446,81,61,文段,446,行内,,$0.980$
+chap04,446,81,61,文段,446,行内,,$0.278$
+chap04,446,81,61,文段,446,行内,,$95\%$
+chap04,446,81,61,文段,446,行内,,"$[-0.304,\allowbreak -0.253]$"
+chap04,446,81,61,文段,446,行内,,$-0.873$
+chap04,446,81,61,文段,446,行内,,$-0.170$
+chap04,446,81,61,文段,446,行内,,$5$
+chap04,449,82,62,文段,449,行内,,"$21.876\,\mathrm{s}$"
+chap04,449,82,62,文段,449,行内,,"$17.571\,\mathrm{s}$"
+chap04,449,82,62,文段,449,行内,,"$0.0056\,\mathrm{s}$"
+chap04,454,82,62,文段,454,行内,,$410$
+chap04,454,82,62,文段,454,行内,,$6000$
+chap04,454,82,62,文段,454,行内,,$2.045$
+chap04,454,82,62,文段,454,行内,,$2.215$
+chap04,454,82,62,文段,454,行内,,$-0.170$
+chap04,454,82,62,文段,454,行内,,$95\%$
+chap04,454,82,62,文段,454,行内,,"$[-0.222,-0.122]$"
+chap04,454,82,62,文段,454,行内,,$9$
+chap04,454,82,62,文段,454,行内,,$354$
+chap04,454,82,62,文段,454,行内,,$92.9\%$
+chap04,454,82,62,文段,454,行内,,$67.1\%$
+chap04,454,82,62,文段,454,行内,,$400$
+chap04,454,82,62,文段,454,行内,,$9.238$
+chap04,454,82,62,文段,454,行内,,$6.605$
+chap04,454,82,62,文段,454,行内,,$-0.873$
+chap04,454,82,62,文段,454,行内,,"$21.876\,\mathrm{s}$"
+chap05,13,83,63,文段,13,行内,,"$100\,\mathrm{m}$"
+chap05,13,83,63,文段,13,行内,,"$200\,\mathrm{m}$"
+chap05,31,84,64,文段,31,行内,,"$200\,\mathrm{s}$"
+chap05,31,84,64,文段,31,行内,,"$\tau=1.0\,\mathrm{s}$"
+chap05,31,84,64,文段,31,行内,,"$[0,700]^2\,\mathrm{m}^2$"
+chap05,31,84,64,文段,31,行内,,$M=100$
+chap05,31,84,64,文段,31,行内,,"$\mathbf{w}_i\sim\mathcal{U}([0,700]^2)$"
+chap05,31,84,64,文段,31,行内,,"$\{(100,100),\allowbreak (600,100),\allowbreak (350,350),\allowbreak (100,600),\allowbreak (600,600)\}\,\mathrm{m}$"
+chap05,31,84,64,文段,31,行内,,"$(350,350,30)\,\mathrm{m}$"
+chap05,31,84,64,文段,31,行内,,$\mathbf{q}_{\mathrm{hot}}(t)$
+chap05,31,84,64,文段,31,行内,,"$(175,175)\to(525,175)\to(525,525)\to(175,525)\,\mathrm{m}$"
+chap05,31,84,64,文段,31,行内,,"$1400\,\mathrm{m}$"
+chap05,31,84,64,文段,31,行内,,"$2\,\mathrm{m/s}$"
+chap05,31,84,64,文段,31,行内,,$i$
+chap05,31,84,64,文段,31,行内,,$t$
+chap05,31,84,64,文段,31,行内,,$w_i(t)=0.2+0.8\exp\big(-\|\mathbf{w}_i-\mathbf{q}_{\mathrm{hot}}(t)\|_2^2/20000\big)$
+chap05,31,84,64,文段,31,行内,,"$150\,\mathrm{tasks/s}$"
+chap05,31,84,64,文段,31,行内,,$w_i(t)/\sum_{i'=1}^M w_{i'}(t)$
+chap05,32,84,64,aux,40,编号,5-1,"\begin{equation}
+ \lambda(t)=\begin{cases}
+ 15,&0\leq t<50,\\
+ 60,&50\leq t<100,\\
+ 15,&100\leq t<200,\\
+ 0,&t\geq200,
+ \end{cases}
+ \label{eq:ch5-arrival}
+\end{equation}"
+chap05,41,86,66,文段,41,行内,,$50\times 15+50\times 60+100\times 15=5250$
+chap05,41,86,66,文段,41,行内,,$n$
+chap05,41,86,66,文段,41,行内,,$L_n^{\mathrm{byte}}$
+chap05,41,86,66,文段,41,行内,,"$\{1.5\times10^6,\ldots,3.0\times10^6\}\,\mathrm{B}$"
+chap05,41,86,66,文段,41,行内,,$b_n=8L_n^{\mathrm{byte}}$
+chap05,41,86,66,文段,41,行内,,$\omega_n$
+chap05,41,86,66,文段,41,行内,,"$\{500,\ldots,1000\}\,\mathrm{cycles/bit}$"
+chap05,41,86,66,文段,41,行内,,$c_n=b_n\omega_n$
+chap05,41,86,66,文段,41,行内,,"$d_n-a_n\sim\mathcal{U}(2.0,3.0)\,\mathrm{s}$"
+chap05,50,86,66,文段,50,行内,,"$t\geq 200\,\mathrm{s}$"
+chap05,50,86,66,文段,50,行内,,"$3.0\,\mathrm{s}$"
+chap05,50,86,66,文段,50,行内,,"$t\leq 204\,\mathrm{s}$"
+chap05,50,86,66,文段,50,行内,,"$G,A,S$"
+chap05,50,86,66,文段,50,行内,,$E$
+chap05,50,86,66,文段,50,行内,,$G=S+E$
+chap05,50,86,66,文段,50,行内,,$\mathrm{DSR}=S/G=\alpha\eta$
+chap05,50,86,66,文段,50,行内,,$a_n$
+chap05,50,86,66,文段,50,行内,,"$[0,50)\,\mathrm{s}$"
+chap05,50,86,66,文段,50,行内,,"$[50,100)\,\mathrm{s}$"
+chap05,50,86,66,文段,50,行内,,"$[100,200)\,\mathrm{s}$"
+chap05,54,87,67,文段,54,行内,,$n$
+chap05,54,87,67,文段,54,行内,,$a_n$
+chap05,54,87,67,文段,54,行内,,$d_n$
+chap05,54,87,67,文段,54,行内,,$u_n$
+chap05,54,87,67,文段,54,行内,,$j_n$
+chap05,54,87,67,文段,54,行内,,$b_n^{\mathrm{up}}$
+chap05,54,87,67,文段,54,行内,,$b_n^{\mathrm{tr}}$
+chap05,54,87,67,文段,54,行内,,$c_n^{\mathrm{rem}}$
+chap05,54,87,67,文段,54,行内,,$d_n$
+chap05,54,87,67,文段,54,行内,,"$R_c=100\,\mathrm{m}$"
+chap05,54,87,67,文段,54,行内,,$u_n$
+chap05,54,87,67,文段,54,行内,,$j_n\in\mathcal{U}\cup\{\mathrm{MBS}\}$
+chap05,56,87,67,文段,56,行内,,"$\tau=1.0\,\mathrm{s}$"
+chap05,56,87,67,文段,56,行内,,"$[t,t+1]$"
+chap05,56,87,67,文段,56,行内,,"$\|\boldsymbol{\delta}_u(t)\|_2\leq 15\,\mathrm{m}$"
+chap05,56,87,67,文段,56,行内,,"$[50,650]^2\,\mathrm{m}^2$"
+chap05,56,87,67,文段,56,行内,,"$\min_{u\neq v}\|\mathbf{q}_u(t')-\mathbf{q}_v(t')\|_2\geq 200\,\mathrm{m}$"
+chap05,56,87,67,文段,56,行内,,$\mathbf{q}_u(t+1)$
+chap05,56,87,67,文段,56,行内,,"$\Delta t_0=0.1\,\mathrm{s}$"
+chap05,56,87,67,文段,56,行内,,"$R_c=100\,\mathrm{m}$"
+chap05,56,87,67,文段,56,行内,,"$R_s=460\,\mathrm{m}$"
+chap05,56,87,67,文段,56,行内,,"$[t'_e,t'_{e+1}]\subseteq[t,t+1]$"
+chap05,58,87,67,文段,58,行内,,$u$
+chap05,58,87,67,文段,58,行内,,$i$
+chap05,58,87,67,文段,58,行内,,"$n_i^{\mathrm{up}*}=\arg\min_{n\in\mathcal{Q}_i^{\mathrm{up}}(t'_e)}(d_n,\mathrm{uid}_n)$"
+chap05,58,87,67,文段,58,行内,,$u$
+chap05,58,87,67,文段,58,行内,,$\mathcal{A}_u^{\mathrm{up}}(t'_e)$
+chap05,58,87,67,文段,58,行内,,"$40\,\mathrm{MHz}$"
+chap05,58,87,67,文段,58,行内,,"$r_n^{\mathrm{up}}(t'_e)=R_{i,u}^{\mathrm{up}}(t'_e)/|\mathcal{A}_u^{\mathrm{up}}(t'_e)|$"
+chap05,58,87,67,文段,58,行内,,$j_n=u_n$
+chap05,58,87,67,文段,58,行内,,$j_n\in\mathcal{U}\setminus\{u_n\}$
+chap05,58,87,67,文段,58,行内,,$j_n=\mathrm{MBS}$
+chap05,58,87,67,文段,58,行内,,"$460\,\mathrm{m}$"
+chap05,58,87,67,文段,58,行内,,"$(u_n,j_n)$"
+chap05,58,87,67,文段,58,行内,,"$(u_n,\mathrm{MBS})$"
+chap05,58,87,67,文段,58,行内,,"$(d_n,\mathrm{uid}_n)$"
+chap05,58,87,67,文段,58,行内,,$\mathcal{G}_{\mathrm{inter}}(t'_e)$
+chap05,58,87,67,文段,58,行内,,$\mathcal{G}_{\mathrm{bh}}(t'_e)$
+chap05,58,87,67,文段,58,行内,,"$20\,\mathrm{MHz}$"
+chap05,58,87,67,文段,58,行内,,"$0.75\,\mathrm{MHz}$"
+chap05,58,87,67,文段,58,行内,,"$R_{u_n,j_n}^{\mathrm{inter}}(t'_e)/|\mathcal{G}_{\mathrm{inter}}(t'_e)|$"
+chap05,58,87,67,文段,58,行内,,"$R_{u_n,\mathrm{M}}^{\mathrm{bh}}(t'_e)/|\mathcal{G}_{\mathrm{bh}}(t'_e)|$"
+chap05,58,87,67,文段,58,行内,,$\Delta D_t$
+chap05,59,87,67,文段,59,行内,,$j\in\mathcal{U}\cup\{\mathrm{MBS}\}$
+chap05,59,87,67,文段,59,行内,,$\mathcal{C}_j(t')$
+chap05,59,87,67,文段,59,行内,,"$(75,\allowbreak 60,\allowbreak 70,\allowbreak 85,\allowbreak 50)\,\mathrm{GHz}$"
+chap05,59,87,67,文段,59,行内,,"$200\,\mathrm{GHz}$"
+chap05,59,87,67,文段,59,行内,,$j$
+chap05,59,87,67,文段,59,行内,,$t'$
+chap05,59,87,67,文段,59,行内,,"$n_j^*(t')=\arg\min_{n\in\mathcal{C}_j(t')}(d_n,\mathrm{uid}_n)$"
+chap05,59,87,67,文段,59,行内,,$F_j$
+chap05,60,87,67,aux,66,编号,5-2,"\begin{equation}
+ f_n(t')=\begin{cases}
+ F_j\mathbb{I}\{n=n_j^*(t')\}, & \mathcal C_j(t')\neq\varnothing,\\
+ 0, & \mathcal C_j(t')=\varnothing.
+ \end{cases}
+ \label{eq:ch5-edf}
+\end{equation}"
+chap05,67,87,67,文段,67,行内,,$t'=d_n$
+chap05,67,87,67,文段,67,行内,,$\Delta E_t$
+chap05,72,88,68,文段,72,行内,,"$460\,\mathrm{m}$"
+chap05,72,88,68,文段,72,行内,,"$3.2\,\mathrm{KB}$"
+chap05,72,88,68,文段,72,行内,,"$0.5\,\mathrm{KB}$"
+chap05,72,88,68,文段,72,行内,,"$32\,\mathrm{kbps}$"
+chap05,72,88,68,文段,72,行内,,$\hat{\lambda}_{\mathrm{slow}}$
+chap05,72,88,68,文段,72,行内,,$1-e^{-1/2}$
+chap05,72,88,68,文段,72,行内,,$1-e^{-1/5}$
+chap05,72,88,68,文段,72,行内,,"$\hat{\lambda}_{\mathrm{fast2}},\hat{\lambda}_{\mathrm{fast5}}$"
+chap05,72,88,68,文段,72,行内,,$\hat{\lambda}_{\mathrm{win3}}$
+chap05,72,88,68,文段,72,行内,,"$(k_{\mathrm{safe}},\mathbf{0})$"
+chap05,74,88,68,文段,74,行内,,$M=100$
+chap05,74,88,68,文段,74,行内,,$n$
+chap05,74,88,68,文段,74,行内,,$m$
+chap05,74,88,68,文段,74,行内,,$s$
+chap05,74,88,68,文段,74,行内,,$\mathcal{K}(s)$
+chap05,74,88,68,文段,74,行内,,$1\leq K(s)=|\mathcal{K}(s)|\leq 4$
+chap05,74,88,68,文段,74,行内,,"$\mathcal{D}_{\mathrm{mot}}(s)=\{1,\ldots,N_{\mathrm{mot}}(s)\}$"
+chap05,74,88,68,文段,74,行内,,$1\leq N_{\mathrm{mot}}(s)\leq 20$
+chap05,74,88,68,文段,74,行内,,"$(k,m)\in\mathcal{K}(s)\times\mathcal{D}_{\mathrm{mot}}(s)$"
+chap05,74,88,68,文段,74,行内,,"$g\in\{0,1,2\}$"
+chap05,74,88,68,文段,74,行内,,"$19{,}713$"
+chap05,74,88,68,文段,74,行内,,$\mathcal{K}_0(s)$
+chap05,74,88,68,文段,74,行内,,$1\leq K_0(s)=|\mathcal{K}_0(s)|\leq 3$
+chap05,74,88,68,文段,74,行内,,$p_a^{\mathrm{base}}(k\mid s)$
+chap05,74,88,68,文段,74,行内,,"$d_{\min}=200\,\mathrm{m}$"
+chap05,74,88,68,文段,74,行内,,"$1\leq N_{\mathrm{mot},0}(s)\leq 16$"
+chap05,74,88,68,文段,74,行内,,"$p_m^{\mathrm{base}}(m\mid s,k)$"
+chap05,74,88,68,文段,74,行内,,"$p^{\mathrm{base}}(k,m\mid s)=p_a^{\mathrm{base}}(k\mid s)p_m^{\mathrm{base}}(m\mid s,k)$"
+chap05,74,88,68,文段,74,行内,,"$27{,}584$"
+chap05,74,88,68,文段,74,行内,,$s_{km}^{\mathrm{neu}}$
+chap05,74,88,68,文段,74,行内,,$14$
+chap05,74,88,68,文段,74,行内,,$\mathbf{c}(s)$
+chap05,74,88,68,文段,74,行内,,$14$
+chap05,74,88,68,文段,74,行内,,$\mathbf{a}_k(s)$
+chap05,74,88,68,文段,74,行内,,$16$
+chap05,74,88,68,文段,74,行内,,$\mathbf{m}_{km}(s)$
+chap05,74,88,68,文段,74,行内,,$34$
+chap05,74,88,68,文段,74,行内,,$\mathbf{x}_V(s)$
+chap05,85,89,69,aux,85,行内,,$\mathbf c(s)$
+chap05,85,89,69,aux,85,行内,,$14$
+chap05,85,89,69,aux,85,行内,,$0\sim 7$
+chap05,85,89,69,aux,85,行内,,$\hat\lambda_{\mathrm{slow}}/60$
+chap05,85,89,69,aux,85,行内,,$\hat\lambda_{\mathrm{fast2}}/60$
+chap05,85,89,69,aux,85,行内,,$\hat\lambda_{\mathrm{fast5}}/60$
+chap05,85,89,69,aux,85,行内,,$\hat\lambda_{\mathrm{win3}}/60$
+chap05,85,89,69,aux,85,行内,,$A_t^{\mathrm{new}}/60$
+chap05,85,89,69,aux,85,行内,,$(\hat\lambda_{\mathrm{fast2}}-\hat\lambda_{\mathrm{slow}})/60$
+chap05,85,89,69,aux,85,行内,,$(\hat\lambda_{\mathrm{win3}}-\hat\lambda_{\mathrm{fast5}})/60$
+chap05,85,89,69,aux,85,行内,,"$\min(t+1,20)/20$"
+chap05,85,89,69,aux,85,行内,,$8\sim 13$
+chap05,85,89,69,aux,85,行内,,$\tanh(P(s)/2)$
+chap05,85,89,69,aux,85,行内,,$\hat\lambda_{\mathrm{win3}}/60$
+chap05,85,89,69,aux,85,行内,,$\mathbb{I}\{\mathrm{congested}\}$
+chap05,85,89,69,aux,85,行内,,$|\mathcal T_{\mathrm{adm}}|/40$
+chap05,85,89,69,aux,85,行内,,$|\mathcal T_{\mathrm{wait}}|/40$
+chap05,85,89,69,aux,85,行内,,$(N_{\mathrm{up}}+N_{\mathrm{tr}}+N_{\mathrm{cpu}})/40$
+chap05,86,89,69,aux,86,行内,,$\mathbf a_k(s)$
+chap05,86,89,69,aux,86,行内,,$k$
+chap05,86,89,69,aux,86,行内,,$14$
+chap05,86,89,69,aux,86,行内,,"$0,1$"
+chap05,86,89,69,aux,86,行内,,"$\Omega_k=\sum_{u=1}^5[\ell_{k,u}-1]_+^2$"
+chap05,86,89,69,aux,86,行内,,"$\operatorname{norm}(\widehat C_{k,\mathrm{hover}}-0.5\Omega_k)$"
+chap05,86,89,69,aux,86,行内,,"$\operatorname{norm}(\widehat O_{k,\mathrm{hover}}+0.5\Omega_k)$"
+chap05,86,89,69,aux,86,行内,,"$2,3$"
+chap05,86,89,69,aux,86,行内,,"$\max(1,|\mathcal T_{\mathrm{adm}}|)$"
+chap05,86,89,69,aux,86,行内,,"$4,5$"
+chap05,86,89,69,aux,86,行内,,$\mathbb{I}\{k=k_{\mathrm{safe}}\}$
+chap05,86,89,69,aux,86,行内,,$k_{\mathrm{safe}}$
+chap05,86,89,69,aux,86,行内,,$6\sim 9$
+chap05,86,89,69,aux,86,行内,,$\tanh(\cdot/2)$
+chap05,86,89,69,aux,86,行内,,"$\ell_{k,u}$"
+chap05,86,89,69,aux,86,行内,,"$\ell_{k,\mathrm{MBS}}$"
+chap05,86,89,69,aux,86,行内,,"$10,11$"
+chap05,86,89,69,aux,86,行内,,$\operatorname{norm}(\bar s_k^{\mathrm{neu}})$
+chap05,86,89,69,aux,86,行内,,$\operatorname{norm}(\log p_a^0(k\mid s))$
+chap05,86,89,69,aux,86,行内,,"$12,13$"
+chap05,86,89,69,aux,86,行内,,$\tanh(P(s)/2)$
+chap05,86,89,69,aux,86,行内,,$\mathbb{I}\{\mathrm{congested}\}$
+chap05,87,89,69,aux,87,行内,,$\mathbf m_{km}(s)$
+chap05,87,89,69,aux,87,行内,,"$(k,m)$"
+chap05,87,89,69,aux,87,行内,,$16$
+chap05,87,89,69,aux,87,行内,,$0\sim 3$
+chap05,87,89,69,aux,87,行内,,$\operatorname{norm}(\cdot)$
+chap05,87,89,69,aux,87,行内,,$\boldsymbol\phi_{km}$
+chap05,87,89,69,aux,87,行内,,"$R_{\mathrm{rescue}}(s,m)$"
+chap05,87,89,69,aux,87,行内,,$\widehat S_{km}^{\mathrm{fut}}$
+chap05,87,89,69,aux,87,行内,,$\widehat O_{km}^{\mathrm{tot}}=\widehat O_{km}+\widehat O_{km}^{\mathrm{fut}}+0.5\Omega_k$
+chap05,87,89,69,aux,87,行内,,$\widehat C_{km}+\widehat S_{km}^{\mathrm{fut}}-\widehat O_{km}^{\mathrm{tot}}$
+chap05,87,89,69,aux,87,行内,,"$4,5$"
+chap05,87,89,69,aux,87,行内,,$\operatorname{norm}(\widehat C_{km})$
+chap05,87,89,69,aux,87,行内,,$\operatorname{norm}(s_{km}^{\mathrm{neu}})$
+chap05,87,89,69,aux,87,行内,,$6\sim 12$
+chap05,87,89,69,aux,87,行内,,$\bar d_m$
+chap05,87,89,69,aux,87,行内,,$\mathbb{I}\{\mathrm{hover}\}$
+chap05,87,89,69,aux,87,行内,,$\mathbb{I}\{\mathrm{rescue}\}$
+chap05,87,89,69,aux,87,行内,,$\mathbb{I}\{\mathrm{congested}\}$
+chap05,87,89,69,aux,87,行内,,$\mathbb{I}\{\mathrm{congested}\}\mathbb{I}\{\mathrm{rescue}\}$
+chap05,87,89,69,aux,87,行内,,$(1-\mathbb{I}\{\mathrm{congested}\})\operatorname{norm}(R_{\mathrm{rescue}})_m$
+chap05,87,89,69,aux,87,行内,,$\tanh(P(s)/2)\bar d_m$
+chap05,87,89,69,aux,87,行内,,$13\sim 15$
+chap05,87,89,69,aux,87,行内,,$\mathbb{I}\{k=k_{\mathrm{safe}}\}$
+chap05,87,89,69,aux,87,行内,,$k_{\mathrm{safe}}$
+chap05,87,89,69,aux,87,行内,,"$\operatorname{norm}_m(\log p_m^0(m\mid s,k))$"
+chap05,88,89,69,aux,88,行内,,$\mathbf x_V(s)$
+chap05,88,89,69,aux,88,行内,,$34$
+chap05,88,89,69,aux,88,行内,,$14$
+chap05,88,89,69,aux,88,行内,,$\mathbf c(s)$
+chap05,88,89,69,aux,88,行内,,$6$
+chap05,88,89,69,aux,88,行内,,$4$
+chap05,88,89,69,aux,88,行内,,$6$
+chap05,88,89,69,aux,88,行内,,$4$
+chap05,94,88,68,文段,94,行内,,$k_{\mathrm{safe}}$
+chap05,94,88,68,文段,94,行内,,$\tilde{d}_n=d_n-t$
+chap05,94,88,68,文段,94,行内,,"$(\mathrm{tier},\allowbreak \Delta E_{\mathrm{cascade}},\allowbreak \tilde{\varsigma}_n^{\mathrm{done}},\allowbreak j)$"
+chap05,94,88,68,文段,94,行内,,$\mathrm{tier}=0$
+chap05,94,88,68,文段,94,行内,,$\mathrm{tier}=1$
+chap05,94,88,68,文段,94,行内,,$\mathrm{tier}=2$
+chap05,94,88,68,文段,94,行内,,$k_{\mathrm{safe}}$
+chap05,94,88,68,文段,94,行内,,$\mathcal{K}(s)$
+chap05,94,88,68,文段,94,行内,,$0.08$
+chap05,94,88,68,文段,94,行内,,$0.92$
+chap05,94,88,68,文段,94,行内,,$K\leq 4$
+chap05,95,90,70,文段,95,行内,,"$R_{\mathrm{rescue}}(s,m)$"
+chap05,95,90,70,文段,95,行内,,$\mathcal{T}_{\mathrm{wait}}(s)$
+chap05,95,90,70,文段,95,行内,,$m$
+chap05,95,90,70,文段,95,行内,,"$\mathbf{q}_{u,m}^{\mathrm{after}}=\mathbf{q}_u+\boldsymbol{\delta}_{u,m}$"
+chap05,95,90,70,文段,95,行内,,$v_{\max}\tau$
+chap05,95,90,70,文段,95,行内,,"$R_c=100\,\mathrm{m}$"
+chap05,95,90,70,文段,95,行内,,"$k_n^{\mathrm{adm}}(m)=1+\big\lceil\max\big(0,\min_{u\in\mathcal{U}}\|\mathbf{w}_{\mathrm{ue}(n)}-\mathbf{q}_{u,m}^{\mathrm{after}}\|_2-R_c\big)/(v_{\max}\tau)\big\rceil$"
+chap05,95,90,70,文段,95,行内,,$\underline{T}_n^{\mathrm{srv}}$
+chap05,96,90,70,aux,101,编号,5-3,"\begin{equation}
+ R_{\mathrm{rescue}}(s,m)=\sum_{n\in\mathcal{T}_{\mathrm{wait}}(s)}
+ \frac{\mathbb{I}\big\{k_n^{\mathrm{adm}}(m)\tau+\underline{T}_n^{\mathrm{srv}}\leq \tilde{d}_n\big\}}
+ {k_n^{\mathrm{adm}}(m)\cdot\max(\tilde{d}_n,0.1\,\mathrm{s})}.
+ \label{eq:ch5-rescue-value}
+\end{equation}"
+chap05,102,90,70,文段,102,行内,,"$\{1,0.5,0.25\}$"
+chap05,102,90,70,文段,102,行内,,"$200\,\mathrm{m}$"
+chap05,102,90,70,文段,102,行内,,"$R_{\mathrm{rescue}}(s,m)>R_{\mathrm{rescue}}(s,\mathrm{hover})+10^{-6}$"
+chap05,102,90,70,文段,102,行内,,$4$
+chap05,102,90,70,文段,102,行内,,$0.08$
+chap05,102,90,70,文段,102,行内,,$N_{\mathrm{mot}}(s)\leq 20$
+chap05,103,90,70,文段,103,行内,,$P(s)$
+chap05,103,90,70,文段,103,行内,,$k\in\mathcal{K}_0(s)$
+chap05,103,90,70,文段,103,行内,,$\mathcal{T}_j^{(k)}=\varnothing$
+chap05,103,90,70,文段,103,行内,,$0$
+chap05,104,90,70,aux,108,编号,5-4,"\begin{equation}
+ P(s)=\sum_{k\in\mathcal{K}_0(s)}p_a^{\mathrm{base}}(k\mid s)\max_{j\in\mathcal{U}\cup\{\mathrm{MBS}\}}\max_{n\in\mathcal{T}_j^{(k)}}
+ \frac{\sum_{n'\in\mathcal{T}_j^{(k)}:\,\tilde{d}_{n'}\leq \tilde{d}_n}c_{n'}^{\mathrm{rem}}/F_j}{\max(\tilde{d}_n,10^{-6}\,\mathrm{s})}.
+ \label{eq:ch5-congestion-pressure}
+\end{equation}"
+chap05,109,90,70,文段,109,行内,,$P(s)>0.85$
+chap05,109,90,70,文段,109,行内,,"$\hat{\lambda}_{\mathrm{win3}}(s)>\allowbreak 25.0\,\mathrm{tasks/s}$"
+chap05,109,90,70,文段,109,行内,,$\mathbb{I}\{\mathrm{congested}\}=1$
+chap05,109,90,70,文段,109,行内,,$m$
+chap05,109,90,70,文段,109,行内,,$u$
+chap05,109,90,70,文段,109,行内,,"$\tilde{w}_{u,m}$"
+chap05,109,90,70,文段,109,行内,,"$\hat{a}_{u,m}=2\hat{\lambda}_{\mathrm{win3}}(s)\tilde{w}_{u,m}$"
+chap05,109,90,70,文段,109,行内,,"$\ell_{k,m,u}$"
+chap05,109,90,70,文段,109,行内,,$k$
+chap05,109,90,70,文段,109,行内,,"$\widehat{S}_{km}^{\mathrm{fut}}=\allowbreak\sum_{u=1}^N\allowbreak\min\big(\hat{a}_{u,m},\allowbreak\max(0,\allowbreak(1.05-\ell_{k,m,u})/0.38)\big)$"
+chap05,109,90,70,文段,109,行内,,"$\widehat{O}_{km}^{\mathrm{fut}}=\allowbreak\sum_{u=1}^N\allowbreak\max\big(0,\allowbreak\hat{a}_{u,m}-\allowbreak\max(0,\allowbreak(1.05-\ell_{k,m,u})/0.38)\big)$"
+chap05,109,90,70,文段,109,行内,,$k$
+chap05,109,90,70,文段,109,行内,,$k_{\mathrm{safe}}$
+chap05,112,90,70,文段,112,行内,,"$\max(\mathrm{std},\allowbreak\max|\cdot|,\allowbreak 10^{-6})$"
+chap05,112,90,70,文段,112,行内,,"$[-3,3]$"
+chap05,112,90,70,文段,112,行内,,$\operatorname{norm}(\cdot)$
+chap05,112,90,70,文段,112,行内,,$\mathbf{m}_{km}(s)$
+chap05,112,90,70,文段,112,行内,,$k$
+chap05,112,90,70,文段,112,行内,,$8$
+chap05,119,91,71,文段,119,行内,,$\varsigma\geq 0$
+chap05,122,91,71,文段,122,行内,,$s$
+chap05,122,91,71,文段,122,行内,,"$(k,m)\in\mathcal{K}(s)\times\mathcal{D}_{\mathrm{mot}}(s)$"
+chap05,122,91,71,文段,122,行内,,$n$
+chap05,122,91,71,文段,122,行内,,$u_n$
+chap05,122,91,71,文段,122,行内,,$j$
+chap05,122,91,71,文段,122,行内,,$\tilde{d}_n=d_n-t$
+chap05,122,91,71,文段,122,行内,,"$(d_n,\mathrm{uid}_n)$"
+chap05,124,91,71,文段,124,行内,,"$\varsigma_{\mathrm{free}}^{\mathrm{up}}(u,\mathrm{ue})$"
+chap05,124,91,71,文段,124,行内,,$\varsigma_{\mathrm{tail}}^{\mathrm{up}}(u)$
+chap05,124,91,71,文段,124,行内,,"$\varsigma_{\mathrm{free}}^{\mathrm{inter}},\varsigma_{\mathrm{free}}^{\mathrm{bh}}$"
+chap05,124,91,71,文段,124,行内,,$0$
+chap05,124,91,71,文段,124,行内,,$\Delta\tilde{\varsigma}_n^{\mathrm{up}}$
+chap05,124,91,71,文段,124,行内,,$\tilde{\varsigma}_n^{\mathrm{up}}$
+chap05,124,91,71,文段,124,行内,,$\tilde{\varsigma}_n^{\mathrm{up}}<\tilde{d}_n$
+chap05,124,91,71,文段,124,行内,,$j$
+chap05,125,91,71,aux,133,编号,5-5,"\begin{equation}
+ \tilde\varsigma_{n,j}^{\mathrm{rel}}(s,k,m)=
+ \begin{cases}
+ \tilde\varsigma_n^{\mathrm{up}}, & j=u_n,\\
+ \max\big(\varsigma^{\mathrm{inter/bh}}_{\mathrm{free}},\,\tilde\varsigma_n^{\mathrm{up}}\big)+\Delta\tilde\varsigma_{n,u_n,j}^{\mathrm{tr}}, & j\neq u_n\text{ 且链路可达},\\
+ T_{\mathrm{lost}}, & j\neq u_n\text{ 且链路不可达},
+ \end{cases}
+ \label{eq:ch5-release-time-stage1}
+\end{equation}"
+chap05,134,91,71,文段,134,行内,,"$\Delta\tilde{\varsigma}_{n,u_n,j}^{\mathrm{tr}}$"
+chap05,134,91,71,文段,134,行内,,"$T_{\mathrm{lost}}=10.0\,\mathrm{s}$"
+chap05,134,91,71,文段,134,行内,,"$\tilde{\varsigma}_{n,j}^{\mathrm{rel}}=0$"
+chap05,134,91,71,文段,134,行内,,"$\tilde{\varsigma}_{n,j}^{\mathrm{rel}}\geq \tilde{d}_n$"
+chap05,134,91,71,文段,134,行内,,$j\neq u_n$
+chap05,134,91,71,文段,134,行内,,"$\varsigma_{\mathrm{free}}^{\mathrm{inter/bh}}\leftarrow\max\big(\varsigma_{\mathrm{free}}^{\mathrm{inter/bh}},\tilde{\varsigma}_{n,j}^{\mathrm{rel}}\big)$"
+chap05,134,91,71,文段,134,行内,,$j$
+chap05,134,91,71,文段,134,行内,,$\tilde{\varsigma}_n^{\mathrm{up}}\geq\tilde{d}_n$
+chap05,134,91,71,文段,134,行内,,"$\tilde{\varsigma}_{n,j}^{\mathrm{rel}}\geq\tilde{d}_n$"
+chap05,135,91,71,文段,135,行内,,$j$
+chap05,135,91,71,文段,135,行内,,$\varsigma\geq 0$
+chap05,135,91,71,文段,135,行内,,"$\tilde{\mathcal{C}}_j(\varsigma)=\{n:\tilde{\varsigma}_{n,j}^{\mathrm{rel}}\leq\varsigma,\ c_n^{\mathrm{rem}}(\varsigma)>0,\ \varsigma<\tilde{d}_n\}$"
+chap05,135,91,71,文段,135,行内,,$\varsigma_e<\varsigma_{e+1}$
+chap05,135,91,71,文段,135,行内,,$\tilde{\mathcal{C}}_j(\varsigma_e)=\varnothing$
+chap05,135,91,71,文段,135,行内,,$\tilde{\mathcal{C}}_j(\varsigma_e)\neq\varnothing$
+chap05,135,91,71,文段,135,行内,,"$n_j^*(\varsigma_e)=\arg\min_{n\in\tilde{\mathcal{C}}_j(\varsigma_e)}(\tilde{d}_n,\mathrm{uid}_n)$"
+chap05,135,91,71,文段,135,行内,,$F_j$
+chap05,136,92,72,aux,139,编号,5-6,"\begin{equation}
+ c_n^{\mathrm{rem}}(\varsigma_{e+1})=c_n^{\mathrm{rem}}(\varsigma_e)-F_j(\varsigma_{e+1}-\varsigma_e)\mathbb{I}\{n=n_j^*(\varsigma_e)\},
+ \label{eq:ch5-release-time-stage2}
+\end{equation}"
+chap05,140,92,72,文段,140,行内,,$c_n^{\mathrm{rem}}$
+chap05,140,92,72,文段,140,行内,,"$\tilde{\varsigma}_{n,j}^{\mathrm{done}}$"
+chap05,140,92,72,文段,140,行内,,$\varsigma\geq \tilde{d}_n$
+chap05,140,92,72,文段,140,行内,,"$\widehat{C}(s,k,m)$"
+chap05,140,92,72,文段,140,行内,,"$\widehat{O}(s,k,m)$"
+chap05,144,92,72,文段,144,行内,,"$\mathbf{q}_{u,m}^{\mathrm{mid}}=\mathbf{q}_u+0.5\boldsymbol{\delta}_{u,m}$"
+chap05,144,92,72,文段,144,行内,,"$\mathbf{q}_{u,m}^{\mathrm{after}}=\mathbf{q}_u+\boldsymbol{\delta}_{u,m}$"
+chap05,144,92,72,文段,144,行内,,"$R_c=100\,\mathrm{m}$"
+chap05,144,92,72,文段,144,行内,,"$T_{\mathrm{lost}}=10.0\,\mathrm{s}$"
+chap05,144,92,72,文段,144,行内,,"$\tilde{d}_n>1.0\,\mathrm{s}$"
+chap05,144,92,72,文段,144,行内,,"$\mathbf{q}_{u,m}^{\mathrm{after}}$"
+chap05,144,92,72,文段,144,行内,,"$\max(1.0,\varsigma_{\mathrm{tail}}^{\mathrm{up}}(u))$"
+chap05,144,92,72,文段,144,行内,,"$d_n-a_n\in[2.0,3.0]\,\mathrm{s}$"
+chap05,144,92,72,文段,144,行内,,"$\tilde{d}_n\leq 3.0\,\mathrm{s}$"
+chap05,144,92,72,文段,144,行内,,$1.0$
+chap05,146,92,72,文段,146,行内,,$\tilde{\varsigma}_{\mathrm{rel}}$
+chap05,146,92,72,文段,146,行内,,$932$
+chap05,146,92,72,文段,146,行内,,"$\widehat{C}(s,k,m)$"
+chap05,146,92,72,文段,146,行内,,$0.9996$
+chap05,146,92,72,文段,146,行内,,$0.99957$
+chap05,146,92,72,文段,146,行内,,$0.2758$
+chap05,146,92,72,文段,146,行内,,$0.6444$
+chap05,146,92,72,文段,146,行内,,"$(\widehat{C}_{km}^{\mathrm{Lin}},\widehat{O}_{km}^{\mathrm{Lin}})$"
+chap05,146,92,72,文段,146,行内,,$0.9996$
+chap05,146,92,72,文段,146,行内,,$0.99963$
+chap05,146,92,72,文段,146,行内,,$0.2704$
+chap05,146,92,72,文段,146,行内,,$0.6180$
+chap05,150,92,72,文段,150,行内,,$\mathcal{K}(s)\times\mathcal{D}_{\mathrm{mot}}(s)$
+chap05,150,92,72,文段,150,行内,,$k\in\mathcal{K}(s)$
+chap05,150,92,72,文段,150,行内,,$m\in\mathcal{D}_{\mathrm{mot}}(s)$
+chap05,150,92,72,文段,150,行内,,"$p_m^0(m\mid s,k)$"
+chap05,150,92,72,文段,150,行内,,$g(\mathbf{x})=\mathbf{x}^\top\mathbf{w}+\tanh(\mathbf{x}^\top\mathbf{W}+\mathbf{b})^\top\mathbf{v}$
+chap05,150,92,72,文段,150,行内,,$48$
+chap05,151,92,72,aux,155,编号,5-7,"\begin{equation}
+ p_{\theta_m}(m\mid s,k)=\operatorname{softmax}_{m\in\mathcal{D}_{\mathrm{mot}}(s)}
+ \left[\log p_m^0(m\mid s,k)+g_m([\mathbf m_{km},\mathbf a_k,\mathbf c])\right].
+ \label{eq:ch5-motion-policy}
+\end{equation}"
+chap05,156,92,72,文段,156,行内,,$\boldsymbol{\phi}_{km}\in\mathbb{R}^4$
+chap05,156,92,72,文段,156,行内,,$k$
+chap05,157,93,73,aux,161,编号,5-8,"\begin{equation}
+ \mathbf C_{\mathrm{upper}}(s,k)=\sum_{m\in\mathcal D_{\mathrm{mot}}(s)}
+ p_{\theta_m}(m\mid s,k)\boldsymbol\phi_{km}.
+ \label{eq:ch5-coupling}
+\end{equation}"
+chap05,163,93,73,aux,170,编号,5-9,"\begin{equation}
+ \begin{aligned}
+ p_{\theta_a}(k\mid s)&=\operatorname{softmax}_{k\in\mathcal{K}(s)}
+ \left[\log p_a^0(k\mid s)+g_a([\mathbf a_k,\mathbf C_{\mathrm{upper}}(s,k),\mathbf c])\right],\\
+ \pi_\theta(k,m\mid s)&=p_{\theta_a}(k\mid s)p_{\theta_m}(m\mid s,k).
+ \end{aligned}
+ \label{eq:ch5-joint-policy}
+\end{equation}"
+chap05,171,93,73,文段,171,行内,,"$[\mathbf{m}_{km},\mathbf{a}_k,\mathbf{c}]$"
+chap05,171,93,73,文段,171,行内,,"$[\mathbf{a}_k,\mathbf{C}_{\mathrm{upper}}(s,k),\mathbf{c}]$"
+chap05,171,93,73,文段,171,行内,,$16+14+14=44$
+chap05,171,93,73,文段,171,行内,,$14+4+14=32$
+chap05,171,93,73,文段,171,行内,,"$\mathbf{C}_{\mathrm{upper}}(s,k)$"
+chap05,171,93,73,文段,171,行内,,$\theta_m$
+chap05,181,93,73,文段,181,行内,,$\sigma_K\in\mathcal{S}_K$
+chap05,181,93,73,文段,181,行内,,$\sigma_{\mathrm{mot}}\in\mathcal{S}_{N_{\mathrm{mot}}}$
+chap05,181,93,73,文段,181,行内,,"$\mathcal{K}(s)=\{1,\ldots,K\}$"
+chap05,181,93,73,文段,181,行内,,"$\mathcal{D}_{\mathrm{mot}}(s)=\{1,\ldots,N_{\mathrm{mot}}\}$"
+chap05,181,93,73,文段,181,行内,,"$(\sigma_K,\sigma_{\mathrm{mot}})$"
+chap05,181,93,73,文段,181,行内,,$\mathbf{a}'_k=\mathbf{a}_{\sigma_K(k)}$
+chap05,181,93,73,文段,181,行内,,"$\mathbf{m}'_{km}=\mathbf{m}_{\sigma_K(k),\sigma_{\mathrm{mot}}(m)}$"
+chap05,181,93,73,文段,181,行内,,$p_a^{\prime 0}(k\mid s)=p_a^0(\sigma_K(k)\mid s)$
+chap05,181,93,73,文段,181,行内,,"$p_m^{\prime 0}(m\mid s,k)=p_m^0(\sigma_{\mathrm{mot}}(m)\mid s,\sigma_K(k))$"
+chap05,181,93,73,文段,181,行内,,"$\mathbf{C}'_{\mathrm{upper}}(s,k)=\mathbf{C}_{\mathrm{upper}}(s,\sigma_K(k))$"
+chap05,182,94,74,aux,185,编号,5-10,"\begin{equation}
+    \pi'_\theta(k,m\mid s)=\pi_\theta\big(\sigma_K(k),\sigma_{\mathrm{mot}}(m)\mid s\big),\qquad\forall (k,m)\in\mathcal{K}(s)\times\mathcal{D}_{\mathrm{mot}}(s).
+    \label{eq:ch5-permutation-equivariance}
+\end{equation}"
+chap05,189,94,74,文段,189,行内,,"$\ell_{k,m}(s)=\allowbreak\log p_m^0(m\mid s,k)+\allowbreak g_m([\mathbf{m}_{km},\allowbreak\mathbf{a}_k,\allowbreak\mathbf{c}])$"
+chap05,189,94,74,文段,189,行内,,$g_m$
+chap05,189,94,74,文段,189,行内,,"$(k,m)$"
+chap05,189,94,74,文段,189,行内,,"$\ell'_{k,m}(s)=\allowbreak\ell_{\sigma_K(k),\sigma_{\mathrm{mot}}(m)}(s)$"
+chap05,189,94,74,文段,189,行内,,$\sigma_{\mathrm{mot}}$
+chap05,189,94,74,文段,189,行内,,"$p'_{\theta_m}(m\mid s,k)=\allowbreak p_{\theta_m}\big(\sigma_{\mathrm{mot}}(m)\mid s,\allowbreak\sigma_K(k)\big)$"
+chap05,189,94,74,文段,189,行内,,$\tilde{m}=\sigma_{\mathrm{mot}}(m)$
+chap05,190,94,74,邻近估计,194,无号,,"\[
+    \mathbf{C}'_{\mathrm{upper}}(s,k)
+    =\sum_{m=1}^{N_{\mathrm{mot}}}p_{\theta_m}\big(\sigma_{\mathrm{mot}}(m)\mid s,\sigma_K(k)\big)\boldsymbol{\phi}_{\sigma_K(k),\sigma_{\mathrm{mot}}(m)}
+    =\mathbf{C}_{\mathrm{upper}}\big(s,\sigma_K(k)\big).
+\]"
+chap05,195,94,74,文段,195,行内,,$g_a$
+chap05,195,94,74,文段,195,行内,,$\sigma_K$
+chap05,195,94,74,文段,195,行内,,$p'_{\theta_a}(k\mid s)=p_{\theta_a}(\sigma_K(k)\mid s)$
+chap05,195,94,74,文段,195,行内,,"$p'_{\theta_m}(m\mid s,k)$"
+chap05,198,94,74,文段,198,行内,,$8$
+chap05,198,94,74,文段,198,行内,,"$\bar{p}_m^0(m\mid s)=\sum_k p_a^0(k\mid s)p_m^0(m\mid s,k)$"
+chap05,198,94,74,文段,198,行内,,$\mathbf{C}_{\mathrm{upper}}=\mathbf{0}$
+chap05,198,94,74,文段,198,行内,,"$\pi(k,m\mid s)=p_a(k\mid s)p_m(m\mid s)$"
+chap05,198,94,74,文段,198,行内,,$L_1$
+chap05,198,94,74,文段,198,行内,,"$\max_{s,k,k'}\|p_{\theta_m}(\cdot\mid s,k)-p_{\theta_m}(\cdot\mid s,k')\|_1=0.0$"
+chap05,198,94,74,文段,198,行内,,"$p_{\theta_m}(m\mid s,k)$"
+chap05,198,94,74,文段,198,行内,,$k$
+chap05,198,94,74,文段,198,行内,,$\mathbf{C}_{\mathrm{upper}}=\mathbf{0}$
+chap05,202,94,74,文段,202,行内,,"$(k,m)$"
+chap05,202,94,74,文段,202,行内,,$s$
+chap05,202,94,74,文段,202,行内,,"$(k,m)$"
+chap05,202,94,74,文段,202,行内,,$k_{\mathrm{safe}}$
+chap05,202,94,74,文段,202,行内,,$\Delta S_{\mathrm{det}}^{(3)}$
+chap05,202,94,74,文段,202,行内,,$A_{\mathrm{det}}^{(3)}$
+chap05,202,94,74,文段,202,行内,,"$U_{\mathrm{det}}^{(3)}=\max(A_{\mathrm{det}}^{(3)}-\Delta S_{\mathrm{det}}^{(3)},0)$"
+chap05,202,94,74,文段,202,行内,,$\tilde{s}_{km}^{\mathrm{neu}}=s_{km}^{\mathrm{neu}}-\bar{s}^{\mathrm{neu}}$
+chap05,202,94,74,文段,202,行内,,"$(w_{\mathrm{suc}}(s),w_{\mathrm{over}}(s))$"
+chap05,202,94,74,文段,202,行内,,"$(0.20,0.55)$"
+chap05,202,94,74,文段,202,行内,,"$(0.45,0.25)$"
+chap05,203,95,75,aux,212,编号,5-11,"\begin{equation}
+ Q_{\mathrm{amort}}(s,k,m)=\operatorname{round}_{0.1}\!\begin{cases}
+ \begin{aligned}[b]
+ &\Delta S_{\mathrm{det}}^{(3)}+0.45\widehat{S}_{km}^{\mathrm{fut}}+0.30R_{\mathrm{rescue}}(s,m)\\
+ &\quad-0.25\big(U_{\mathrm{det}}^{(3)}+\widehat{O}_{km}^{\mathrm{fut}}\big)+0.12\tilde{s}_{km}^{\mathrm{neu}},
+ \end{aligned} & \text{非拥塞},\\[4pt]
+ \Delta S_{\mathrm{det}}^{(3)}+0.20\widehat{S}_{km}^{\mathrm{fut}}-0.55\big(U_{\mathrm{det}}^{(3)}+\widehat{O}_{km}^{\mathrm{fut}}\big), & \text{拥塞}.
+ \end{cases}
+ \label{eq:ch5-det-rollout-score}
+\end{equation}"
+chap05,213,95,75,文段,213,行内,,"$(k_{\mathrm{safe}},m)$"
+chap05,213,95,75,文段,213,行内,,"$(\widehat{C}_{km}^{\mathrm{Lin}},\widehat{O}_{km}^{\mathrm{Lin}})$"
+chap05,213,95,75,文段,213,行内,,"$\Omega_k=\sum_{u=1}^5[\ell_{k,u}-1]_+^2$"
+chap05,213,95,75,文段,213,行内,,"$N_{\mathrm{mot},0}$"
+chap05,213,95,75,文段,213,行内,,$0.01$
+chap05,214,95,75,aux,222,编号,5-12,"\begin{equation}
+ \begin{aligned}
+ Q_T(s,k,m)=\operatorname{round}_{0.01}\Big(&Q_{\mathrm{amort}}(s,k,m)+w_{\mathrm{suc}}(s)\big(\widehat{S}_{k_{\mathrm{safe}},m}^{\mathrm{fut}}-\widehat{S}_{km}^{\mathrm{fut}}\big)\\
+ &-w_{\mathrm{over}}(s)\big(\widehat{O}_{k_{\mathrm{safe}},m}^{\mathrm{fut}}-\widehat{O}_{km}^{\mathrm{fut}}\big)+0.35\big(\widehat{C}_{km}^{\mathrm{Lin}}-0.65\widehat{O}_{km}^{\mathrm{Lin}}\big)\\
+ &-0.65w_{\mathrm{over}}(s)\Omega_k+0.15\mathbb{I}\{k=k_{\mathrm{safe}}\}\\
+ &-5.0\mathbb{I}\{\mathrm{congested}\land m>N_{\mathrm{mot},0}\}\Big).
+ \end{aligned}
+ \label{eq:ch5-teacher-score}
+\end{equation}"
+chap05,224,95,75,文段,224,行内,,"$p_T^0(k,m\mid s)$"
+chap05,224,95,75,文段,224,行内,,$\tau_T=0.015$
+chap05,225,95,75,aux,234,编号,5-13,"\begin{equation}
+ \begin{aligned}
+ u_T(s,k,m)&=\operatorname{clip}\left[
+ \frac{Q_T(s,k,m)-Q_T^{\max}(s)}{\tau_T},-60,0\right],\\
+ q_T(k,m\mid s)&=\frac{p_T^0(k,m\mid s)\exp u_T(s,k,m)}
+ {\sum_{k',m'}p_T^0(k',m'\mid s)\exp u_T(s,k',m')},
+ \qquad\tau_T=0.015.
+ \end{aligned}
+ \label{eq:ch5-teacher}
+\end{equation}"
+chap05,235,95,75,文段,235,行内,,$q_T$
+chap05,235,95,75,文段,235,行内,,$\mathcal{L}_{\mathrm{distill}}(\theta)=\mathbb{E}_{s}[D_{\mathrm{KL}}(q_T(\cdot\mid s)\|\pi_\theta(\cdot\mid s))]$
+chap05,235,95,75,文段,235,行内,,$4$
+chap05,235,95,75,文段,235,行内,,"$t\in[40,100)\,\mathrm{s}$"
+chap05,235,95,75,文段,235,行内,,$2$
+chap05,235,95,75,文段,235,行内,,$0.008$
+chap05,235,95,75,文段,235,行内,,$10^{-4}$
+chap05,235,95,75,文段,235,行内,,$5.0$
+chap05,235,95,75,文段,235,行内,,$16$
+chap05,235,95,75,文段,235,行内,,$32$
+chap05,243,96,76,文段,243,行内,,$t$
+chap05,243,96,76,文段,243,行内,,$\Delta S_t$
+chap05,243,96,76,文段,243,行内,,$\Delta E_t$
+chap05,243,96,76,文段,243,行内,,$\Delta D_t$
+chap05,244,96,76,aux,248,编号,5-14,"\begin{equation}
+ r_t=\Delta S_t-0.65\Delta E_t-0.05\Delta D_t
+ +\Phi_{\mathrm{post}}(s_t^+)-\Phi_{\mathrm{pre}}(s_t),
+ \label{eq:ch5-real-reward}
+\end{equation}"
+chap05,249,96,76,文段,249,行内,,$s_t$
+chap05,249,96,76,文段,249,行内,,$s_t^+$
+chap05,249,96,76,文段,249,行内,,$\Phi_{\mathrm{pre}}$
+chap05,249,96,76,文段,249,行内,,$\Phi_{\mathrm{post}}$
+chap05,250,96,76,aux,255,编号,5-15,"\begin{equation}
+ \Phi=0.65\widehat C-0.65\widehat O
+ -0.35\sum_{u=1}^{5}[\ell_u-1]_+^2,\qquad
+ \ell_u=\frac{1}{\tau}\sum_{n\,\mathrm{assigned\ to}\,u}\frac{c_n^{\mathrm{rem}}}{F_u}.
+ \label{eq:ch5-potential}
+\end{equation}"
+chap05,256,96,76,文段,256,行内,,$\Phi=0$
+chap05,256,96,76,文段,256,行内,,$\gamma$
+chap05,256,96,76,文段,256,行内,,$\gamma\Phi(s_{t+1})-\Phi(s_t)$
+chap05,258,96,76,文段,258,行内,,$34$
+chap05,258,96,76,文段,258,行内,,$\mathbf{x}_V(s)\in\mathbb{R}^{34}$
+chap05,258,96,76,文段,258,行内,,$48$
+chap05,258,96,76,文段,258,行内,,$V_\psi(s)=\mathbf{x}_V(s)^\top\mathbf{w}_V+\tanh\big(\mathbf{x}_V(s)^\top\mathbf{W}_V+\mathbf{b}_V\big)^\top\mathbf{v}_V+c_0$
+chap05,258,96,76,文段,258,行内,,$\gamma=0.85$
+chap05,258,96,76,文段,258,行内,,$\lambda_{\mathrm{GAE}}=0.90$
+chap05,258,96,76,文段,258,行内,,$\delta_t$
+chap05,258,96,76,文段,258,行内,,$\widehat{A}_t$
+chap05,258,96,76,文段,258,行内,,$\widehat{R}_t=\widehat{A}_t+V_\psi(s_t)$
+chap05,258,96,76,文段,258,行内,,$\widehat{R}_t$
+chap05,258,96,76,文段,258,行内,,$\delta_H=5.0$
+chap05,258,96,76,文段,258,行内,,$10^{-4}$
+chap05,258,96,76,文段,258,行内,,$5.0$
+chap05,262,96,76,文段,262,行内,,$N_t=2$
+chap05,262,96,76,文段,262,行内,,$i$
+chap05,263,96,76,aux,267,编号,5-16,"\begin{equation}
+ \widetilde A_{i,t}=\widehat A_{i,t}
+ -\frac{0.5}{N_t-1}\sum_{j\neq i}\widehat A_{j,t},\qquad N_t\geq2,
+ \label{eq:ch5-loo}
+\end{equation}"
+chap05,268,97,77,文段,268,行内,,$N_t=1$
+chap05,268,97,77,文段,268,行内,,"$\widehat{A}_{i,t}$"
+chap05,268,97,77,文段,268,行内,,"$[-4,4]$"
+chap05,268,97,77,文段,268,行内,,$0.5$
+chap05,268,97,77,文段,268,行内,,$\sigma_A^2$
+chap05,268,97,77,文段,268,行内,,$\rho_t$
+chap05,268,97,77,文段,268,行内,,$2(1-\rho_t)\sigma_A^2$
+chap05,268,97,77,文段,268,行内,,$\rho_t<0.5$
+chap05,268,97,77,文段,268,行内,,$0.5$
+chap05,268,97,77,文段,268,行内,,$(1.25-\rho_t)\sigma_A^2$
+chap05,268,97,77,文段,268,行内,,$\rho_t>0.25$
+chap05,270,97,77,文段,270,行内,,$s_t$
+chap05,270,97,77,文段,270,行内,,$4$
+chap05,270,97,77,文段,270,行内,,$4$
+chap05,270,97,77,文段,270,行内,,$\mathcal{B}_t$
+chap05,270,97,77,文段,270,行内,,"$(k,m)\in\mathcal{B}_t$"
+chap05,270,97,77,文段,270,行内,,$s_t$
+chap05,270,97,77,文段,270,行内,,"$(k,m)$"
+chap05,270,97,77,文段,270,行内,,$k_{\mathrm{safe}}$
+chap05,270,97,77,文段,270,行内,,$\hat{\lambda}_{\mathrm{win3}}(s_t)$
+chap05,272,97,77,文段,272,行内,,$\Delta S^{(3)}$
+chap05,272,97,77,文段,272,行内,,$\Delta E^{(3)}$
+chap05,272,97,77,文段,272,行内,,$\Delta D^{(3)}$
+chap05,272,97,77,文段,272,行内,,$A^{(3)}$
+chap05,272,97,77,文段,272,行内,,"$U^{(3)}=\max(A^{(3)}-\Delta S^{(3)},0)$"
+chap05,273,97,77,aux,277,编号,5-17,"\begin{equation}
+ Q_{\mathrm{cf}}(s,k,m)=\Delta S^{(3)}-0.65\Delta E^{(3)}-0.05\Delta D^{(3)}
+ -\eta_{\mathrm{pen}}(s)U^{(3)}+\zeta(s)R_{\mathrm{rescue}}(s,m).
+ \label{eq:ch5-cf-score}
+\end{equation}"
+chap05,278,97,77,文段,278,行内,,"$(\eta_{\mathrm{pen}}(s),\zeta(s))$"
+chap05,278,97,77,文段,278,行内,,$P(s)>0.85$
+chap05,278,97,77,文段,278,行内,,"$\hat{\lambda}_{\mathrm{win3}}(s)>25.0\,\mathrm{tasks/s}$"
+chap05,278,97,77,文段,278,行内,,"$(0.45,0)$"
+chap05,278,97,77,文段,278,行内,,"$(0.15,0.25)$"
+chap05,278,97,77,文段,278,行内,,$U^{(3)}$
+chap05,279,97,77,aux,284,编号,5-18,"\begin{equation}
+ \widehat A_{\mathrm{cf}}(s,b)=\operatorname{clip}\left(
+ \frac{Q_{\mathrm{cf}}(s,b)-\overline Q_{\mathcal B_t}}
+ {\max(\operatorname{std}_{b'\in\mathcal B_t}Q_{\mathrm{cf}}(s,b'),0.10)},-3,3\right),
+ \label{eq:ch5-cf-adv}
+\end{equation}"
+chap05,285,97,77,文段,285,行内,,$10^{-6}$
+chap05,288,97,77,文段,288,行内,,$s_t$
+chap05,288,97,77,文段,288,行内,,$\xi_t$
+chap05,288,97,77,文段,288,行内,,$\mathcal{B}_t$
+chap05,288,97,77,文段,288,行内,,$|\mathcal{B}_t|\geq 2$
+chap05,288,97,77,文段,288,行内,,$b\in\mathcal{B}_t$
+chap05,288,97,77,文段,288,行内,,"$Q_{\mathrm{cf}}(s_t,b;\xi_t)=\mu(s_t,b)+\zeta_{\mathrm{com}}(s_t,\xi_t)+\varepsilon(s_t,b,\xi_t)$"
+chap05,288,97,77,文段,288,行内,,"$\zeta_{\mathrm{com}}(s_t,\xi_t)$"
+chap05,288,97,77,文段,288,行内,,$\xi_t$
+chap05,288,97,77,文段,288,行内,,$b$
+chap05,288,97,77,文段,288,行内,,"$(s_t,\mathcal{B}_t)$"
+chap05,288,97,77,文段,288,行内,,"$\sigma_{\mathrm{com}}^2(s_t)=\operatorname{Var}_{\xi_t}[\zeta_{\mathrm{com}}(s_t,\xi_t)\mid s_t,\mathcal{B}_t]>0$"
+chap05,288,97,77,文段,288,行内,,"$\varepsilon(s_t,b,\xi_t)$"
+chap05,288,97,77,文段,288,行内,,"$(s_t,\mathcal{B}_t)$"
+chap05,288,97,77,文段,288,行内,,$b\in\mathcal{B}_t$
+chap05,288,97,77,文段,288,行内,,$\xi_t$
+chap05,290,98,78,文段,290,行内,,"$\overline{Q}_{\mathcal{B}_t}(\xi_t)=|\mathcal{B}_t|^{-1}\sum_{b'\in\mathcal{B}_t}Q_{\mathrm{cf}}(s_t,b';\xi_t)$"
+chap05,290,98,78,文段,290,行内,,"$Q_{\mathrm{cf}}(s_t,b;\xi_t)-\overline{Q}_{\mathcal{B}_t}(\xi_t)=\allowbreak\big(\mu(s_t,b)-\bar{\mu}_{\mathcal{B}_t}\big)+\allowbreak\tilde{\varepsilon}_{\mathcal{B}_t}(s_t,b,\xi_t)$"
+chap05,290,98,78,文段,290,行内,,"$\tilde{\varepsilon}_{\mathcal{B}_t}(s_t,b,\xi_t)=\allowbreak\varepsilon(s_t,b,\xi_t)-\bar{\varepsilon}_{\mathcal{B}_t}(\xi_t)$"
+chap05,290,98,78,文段,290,行内,,"$\zeta_{\mathrm{com}}(s_t,\xi_t)$"
+chap05,290,98,78,文段,290,行内,,"$(s_t,\mathcal{B}_t)$"
+chap05,290,98,78,文段,290,行内,,$\zeta_{\mathrm{com}}$
+chap05,290,98,78,文段,290,行内,,$\sigma_\varepsilon^2(s_t)$
+chap05,290,98,78,文段,290,行内,,$\xi_t$
+chap05,291,98,78,邻近估计,297,无号,,"\[
+\begin{aligned}
+    &\operatorname{Var}_{\xi_t}\!\big(Q_{\mathrm{cf}}(s_t,b;\xi_t)\mid s_t,\mathcal{B}_t\big) \\
+    &\quad-\operatorname{Var}_{\xi_t}\!\big(Q_{\mathrm{cf}}(s_t,b;\xi_t)-\overline{Q}_{\mathcal{B}_t}(\xi_t)\mid s_t,\mathcal{B}_t\big)
+    =\sigma_{\mathrm{com}}^2(s_t)+\frac{\sigma_\varepsilon^2(s_t)}{|\mathcal{B}_t|}\geq\sigma_{\mathrm{com}}^2(s_t);
+\end{aligned}
+\]"
+chap05,298,98,78,文段,298,行内,,"$(s_t,\xi_t)$"
+chap05,298,98,78,文段,298,行内,,$b$
+chap05,298,98,78,文段,298,行内,,"$b_{\mathrm{base}}(s_t,\xi_t)$"
+chap05,299,98,78,邻近估计,301,无号,,"\[
+    \mathbb{E}_{b\sim\pi_\theta(\cdot\mid s_t)}\!\Big[b_{\mathrm{base}}(s_t,\xi_t)\nabla_\theta\log\pi_\theta(b\mid s_t)\,\Big|\,s_t,\xi_t\Big]=\mathbf{0}.
+\]"
+chap05,306,98,78,文段,306,行内,,"$\zeta_{\mathrm{com}}(s_t,\xi_t)$"
+chap05,306,98,78,文段,306,行内,,$b'\in\mathcal{B}_t$
+chap05,306,98,78,文段,306,行内,,"$\overline{Q}_{\mathcal{B}_t}(\xi_t)=\bar{\mu}_{\mathcal{B}_t}+\zeta_{\mathrm{com}}(s_t,\xi_t)+\bar{\varepsilon}_{\mathcal{B}_t}(\xi_t)$"
+chap05,306,98,78,文段,306,行内,,"$Q_{\mathrm{cf}}(s_t,b;\xi_t)$"
+chap05,306,98,78,文段,306,行内,,"$\zeta_{\mathrm{com}}(s_t,\xi_t)$"
+chap05,306,98,78,文段,306,行内,,"$(s_t,\mathcal{B}_t)$"
+chap05,306,98,78,文段,306,行内,,$\sigma_\varepsilon^2(s_t)$
+chap05,306,98,78,文段,306,行内,,$\sigma_{\mathrm{com}}^2(s_t)+\sigma_\varepsilon^2(s_t)$
+chap05,306,98,78,文段,306,行内,,$|\mathcal{B}_t|-1$
+chap05,307,98,78,邻近估计,311,无号,,"\[
+    \operatorname{Var}_{\xi_t}\!\big(\tilde{\varepsilon}_{\mathcal{B}_t}(s_t,b,\xi_t)\mid s_t,\mathcal{B}_t\big)
+    =\left[\left(1-\frac{1}{|\mathcal{B}_t|}\right)^2+\frac{|\mathcal{B}_t|-1}{|\mathcal{B}_t|^2}\right]\sigma_\varepsilon^2(s_t)
+    =\frac{|\mathcal{B}_t|-1}{|\mathcal{B}_t|}\sigma_\varepsilon^2(s_t),
+\]"
+chap05,312,98,78,文段,312,行内,,$\sigma_{\mathrm{com}}^2(s_t)+|\mathcal{B}_t|^{-1}\sigma_\varepsilon^2(s_t)$
+chap05,312,98,78,文段,312,行内,,$\pi_\theta(b\mid s_t)>0$
+chap05,312,98,78,文段,312,行内,,"$b_{\mathrm{base}}(s_t,\xi_t)$"
+chap05,312,98,78,文段,312,行内,,$b$
+chap05,312,98,78,文段,312,行内,,"$b_{\mathrm{base}}(s_t,\xi_t)\sum_b\pi_\theta(b\mid s_t)\nabla_\theta\log\pi_\theta(b\mid s_t)=b_{\mathrm{base}}(s_t,\xi_t)\nabla_\theta\sum_b\pi_\theta(b\mid s_t)=\mathbf{0}$"
+chap05,326,99,79,文段,326,行内,,"$b=(k,m)$"
+chap05,326,99,79,文段,326,行内,,"$\rho_\theta(s,b)=\pi_\theta(b\mid s)/\pi_{\mathrm{old}}(b\mid s)$"
+chap05,326,99,79,文段,326,行内,,$\varepsilon=0.20$
+chap05,326,99,79,文段,326,行内,,"$\ell_{\mathrm{clip}}(s,b,A)=-\min\big\{\rho_\theta(s,b)A,\,\operatorname{clip}(\rho_\theta(s,b),1-\varepsilon,1+\varepsilon)A\big\}$"
+chap05,326,99,79,文段,326,行内,,$A=\widetilde{A}$
+chap05,326,99,79,文段,326,行内,,$A=w_{\mathrm{cf}}\widehat{A}_{\mathrm{cf}}$
+chap05,326,99,79,文段,326,行内,,$w_{\mathrm{cf}}=1.25$
+chap05,327,99,79,aux,330,编号,5-19,"\begin{equation}
+ \mathcal{L}_{\mathrm{actor}}(\theta;s,b,A)=\ell_{\mathrm{clip}}(s,b,A)-\beta_H H\big(\pi_\theta(\cdot\mid s)\big)+\beta_{\mathrm{KL}}D_{\mathrm{KL}}\big(\pi_{\mathrm{ref}}(\cdot\mid s)\,\|\,\pi_\theta(\cdot\mid s)\big),
+ \label{eq:ch5-ppo}
+\end{equation}"
+chap05,331,99,79,文段,331,行内,,$10^{-5}$
+chap05,331,99,79,文段,331,行内,,$5.0$
+chap05,331,99,79,文段,331,行内,,$\pi_{\mathrm{ref}}$
+chap05,331,99,79,文段,331,行内,,$\pi_{\mathrm{ref}}$
+chap05,331,99,79,文段,331,行内,,$\mathcal{B}_t$
+chap05,331,99,79,文段,331,行内,,$\pi_{\mathrm{old}}(\cdot\mid s_t)$
+chap05,331,99,79,文段,331,行内,,"$\rho_\theta(s,b)$"
+chap05,341,100,80,aux,341,行内,,$0.0035$
+chap05,341,100,80,aux,341,行内,,$0.0025$
+chap05,342,100,80,aux,342,行内,,$0.008$
+chap05,342,100,80,aux,342,行内,,$0.008$
+chap05,343,100,80,aux,343,行内,,$6$
+chap05,343,100,80,aux,343,行内,,$10$
+chap05,343,100,80,aux,343,行内,,$4$
+chap05,343,100,80,aux,343,行内,,$8$
+chap05,344,100,80,aux,344,行内,,$32$
+chap05,344,100,80,aux,344,行内,,$64$
+chap05,345,100,80,aux,345,行内,,$\beta_H$
+chap05,345,100,80,aux,345,行内,,$0.002$
+chap05,345,100,80,aux,345,行内,,$0.0005$
+chap05,346,100,80,aux,346,行内,,$\beta_{\mathrm{KL}}$
+chap05,346,100,80,aux,346,行内,,$0.015$
+chap05,346,100,80,aux,346,行内,,$0.015$
+chap05,347,100,80,aux,347,行内,,$w_{\mathrm{cf}}$
+chap05,347,100,80,aux,347,行内,,$0$
+chap05,347,100,80,aux,347,行内,,$4$
+chap05,347,100,80,aux,347,行内,,$1.25$
+chap05,348,100,80,aux,348,行内,,$\gamma$
+chap05,348,100,80,aux,348,行内,,$\lambda$
+chap05,348,100,80,aux,348,行内,,$0.85$
+chap05,348,100,80,aux,348,行内,,$0.90$
+chap05,348,100,80,aux,348,行内,,$0.85$
+chap05,348,100,80,aux,348,行内,,$0.90$
+chap05,349,100,80,aux,349,行内,,$4$
+chap05,349,100,80,aux,349,行内,,$12$
+chap05,349,100,80,aux,349,行内,,$4$
+chap05,349,100,80,aux,349,行内,,$12$
+chap05,354,100,80,文段,354,行内,,$4$
+chap05,354,100,80,文段,354,行内,,$6$
+chap05,354,100,80,文段,354,行内,,$2$
+chap05,354,100,80,文段,354,行内,,$12$
+chap05,354,100,80,文段,354,行内,,$48$
+chap05,363,101,81,aux,363,行内,,$V_\psi$
+chap05,363,101,81,aux,363,行内,,$\pi_{\mathrm{ref}}$
+chap05,377,100,80,文段,377,行内,,$s$
+chap05,377,100,80,文段,377,行内,,$1.0$
+chap05,379,100,80,文段,379,行内,,"$p(k,m)$"
+chap05,379,100,80,文段,379,行内,,$\alpha_{\mathrm{cal}}(s)$
+chap05,379,100,80,文段,379,行内,,"$\widetilde{p}(k,m)$"
+chap05,380,101,81,aux,387,编号,5-20,"\begin{equation}
+ \begin{aligned}
+ H(p)&=-\sum_{k,m}p(k,m)\log\max(p(k,m),10^{-12}),\\
+ \alpha_{\mathrm{cal}}(s)&=\min\big\{1.0,\max[0.25,H(p)/1.85]\big\},\\
+ \widetilde p(k,m)&=\frac{p(k,m)^{\alpha_{\mathrm{cal}}(s)}}{\sum_{k',m'}p(k',m')^{\alpha_{\mathrm{cal}}(s)}}.
+ \end{aligned}
+ \label{eq:ch5-entropy-calibration}
+\end{equation}"
+chap05,388,101,81,文段,388,行内,,"$\alpha_{\mathrm{cal}}(s)\in[0.25,1.0]>0$"
+chap05,388,101,81,文段,388,行内,,"$Z_{\alpha_{\mathrm{cal}}}=\sum_{k',m'}p(k',m')^{\alpha_{\mathrm{cal}}(s)}$"
+chap05,388,101,81,文段,388,行内,,$p(b_1)>p(b_2)\iff\widetilde{p}(b_1)>\widetilde{p}(b_2)$
+chap05,388,101,81,文段,388,行内,,"$\widetilde{p}(k,m)$"
+chap05,388,101,81,文段,388,行内,,$K_{\mathrm{mpc}}=6$
+chap05,388,101,81,文段,388,行内,,"$(k,m)$"
+chap05,388,101,81,文段,388,行内,,$k_{\mathrm{safe}}$
+chap05,388,101,81,文段,388,行内,,$S^{(3)}=\Delta S^{(3)}$
+chap05,388,101,81,文段,388,行内,,"$U^{(3)}=\max(A^{(3)}-S^{(3)},0)$"
+chap05,389,101,81,aux,393,编号,5-21,"\begin{equation}
+ J(s,k,m)=S^{(3)}-\eta_{\mathrm{pen}}(s)U^{(3)}+\zeta(s)R_{\mathrm{rescue}}(s,m)
+ +0.65\log\widetilde p(k,m).
+ \label{eq:ch5-mpc-score}
+\end{equation}"
+chap05,394,101,81,文段,394,行内,,$0.01$
+chap05,394,101,81,文段,394,行内,,$-0.65\log Z_{\alpha_{\mathrm{cal}}}$
+chap05,394,101,81,文段,394,行内,,"$0.65\alpha_{\mathrm{cal}}(s)\log p(k,m)$"
+chap05,394,101,81,文段,394,行内,,"$[0.1625,0.65]$"
+chap05,394,101,81,文段,394,行内,,$H(p)<1.85$
+chap05,394,101,81,文段,394,行内,,$0.01$
+chap05,394,101,81,文段,394,行内,,$\widetilde{p}$
+chap05,399,102,82,aux,399,行内,,$s$
+chap05,399,102,82,aux,399,行内,,$\pi_\theta$
+chap05,401,102,82,aux,401,行内,,"$p(k,m)=\pi_\theta(k,m\mid s)$"
+chap05,403,102,82,aux,403,行内,,$1.0$
+chap05,403,102,82,aux,403,行内,,"$p(k,m)$"
+chap05,413,102,82,文段,413,行内,,"$Q_{\mathrm{amort}}(s,k,m)$"
+chap05,428,103,83,aux,428,行内,,$700\times700$
+chap05,428,103,83,aux,428,行内,,$\mathrm{m}^2$
+chap05,428,103,83,aux,428,行内,,$1.0$
+chap05,428,103,83,aux,428,行内,,$0.1$
+chap05,428,103,83,aux,428,行内,,$\mathrm{s}$
+chap05,429,103,83,aux,429,行内,,$N$
+chap05,429,103,83,aux,429,行内,,$M$
+chap05,429,103,83,aux,429,行内,,$5$
+chap05,429,103,83,aux,429,行内,,$100$
+chap05,429,103,83,aux,429,行内,,$200$
+chap05,429,103,83,aux,429,行内,,$204$
+chap05,429,103,83,aux,429,行内,,$\mathrm{s}$
+chap05,430,103,83,aux,430,行内,,$15$
+chap05,430,103,83,aux,430,行内,,$60$
+chap05,430,103,83,aux,430,行内,,$\mathrm{tasks/s}$
+chap05,430,103,83,aux,430,行内,,"$[50,100)$"
+chap05,430,103,83,aux,430,行内,,$\mathrm{s}$
+chap05,431,103,83,aux,431,行内,,$1.5\sim3.0$
+chap05,431,103,83,aux,431,行内,,$\mathrm{MB}$
+chap05,431,103,83,aux,431,行内,,$\omega_n$
+chap05,431,103,83,aux,431,行内,,$500\sim1000$
+chap05,431,103,83,aux,431,行内,,$\mathrm{cycles/bit}$
+chap05,432,103,83,aux,432,行内,,$2.0\sim3.0$
+chap05,432,103,83,aux,432,行内,,$\mathrm{s}$
+chap05,432,103,83,aux,432,行内,,$100$
+chap05,432,103,83,aux,432,行内,,$460$
+chap05,432,103,83,aux,432,行内,,$\mathrm{m}$
+chap05,433,103,83,aux,433,行内,,$F_u$
+chap05,433,103,83,aux,433,行内,,"$[75{,}60{,}70{,}85{,}50]$"
+chap05,433,103,83,aux,433,行内,,$\mathrm{GHz}$
+chap05,433,103,83,aux,433,行内,,$F_{\mathrm M}$
+chap05,433,103,83,aux,433,行内,,$200$
+chap05,433,103,83,aux,433,行内,,$\mathrm{GHz}$
+chap05,434,103,83,aux,434,行内,,$40$
+chap05,434,103,83,aux,434,行内,,$20$
+chap05,434,103,83,aux,434,行内,,$0.75$
+chap05,434,103,83,aux,434,行内,,$\mathrm{MHz}$
+chap05,434,103,83,aux,434,行内,,$K$
+chap05,434,103,83,aux,434,行内,,$N_{\mathrm{mot}}$
+chap05,434,103,83,aux,434,行内,,$\leq 4$
+chap05,434,103,83,aux,434,行内,,$\leq 20$
+chap05,435,103,83,aux,435,行内,,$3$
+chap05,435,103,83,aux,435,行内,,$8$
+chap05,436,103,83,aux,436,行内,,$48$
+chap05,436,103,83,aux,436,行内,,$G$
+chap05,436,103,83,aux,436,行内,,"$252{,}024$"
+chap05,441,102,82,文段,441,行内,,$8000\sim8443$
+chap05,441,102,82,文段,441,行内,,$911000\sim952007$
+chap05,441,102,82,文段,441,行内,,$940000\sim940011$
+chap05,441,102,82,文段,441,行内,,$12$
+chap05,441,102,82,文段,441,行内,,$941000\sim941002$
+chap05,441,102,82,文段,441,行内,,$3$
+chap05,441,102,82,文段,441,行内,,$951000\sim951003$
+chap05,441,102,82,文段,441,行内,,$8$
+chap05,441,102,82,文段,441,行内,,$955000\sim955007$
+chap05,441,102,82,文段,441,行内,,$17$
+chap05,441,102,82,文段,441,行内,,$3$
+chap05,441,102,82,文段,441,行内,,$8$
+chap05,441,102,82,文段,441,行内,,$2$
+chap05,441,102,82,文段,441,行内,,$48$
+chap05,441,102,82,文段,441,行内,,$816$
+chap05,441,102,82,文段,441,行内,,"$G=252{,}024$"
+chap05,441,102,82,文段,441,行内,,"$G_{\mathrm{peak}}=144{,}186$"
+chap05,441,102,82,文段,441,行内,,"$G_{\mathrm{nonpeak}}=107{,}838$"
+chap05,443,103,83,文段,443,行内,,"$w\in\{1,\ldots,8\}$"
+chap05,443,103,83,文段,443,行内,,"$B=10{,}000$"
+chap05,443,103,83,文段,443,行内,,$c$
+chap05,443,103,83,文段,443,行内,,$w$
+chap05,443,103,83,文段,443,行内,,$6$
+chap05,443,103,83,文段,443,行内,,"$S_{c,w}$"
+chap05,443,103,83,文段,443,行内,,$G_w$
+chap05,443,103,83,文段,443,行内,,$b$
+chap05,443,103,83,文段,443,行内,,$8$
+chap05,443,103,83,文段,443,行内,,"$(w_1^*,\ldots,w_8^*)$"
+chap05,443,103,83,文段,443,行内,,"$\Delta\mathrm{DSR}^{*(b)}=\big[\sum_{\ell=1}^8(S_{c,w_\ell^*}-S_{c',w_\ell^*})\big]/\big(\sum_{\ell=1}^8 G_{w_\ell^*}\big)$"
+chap05,443,103,83,文段,443,行内,,$95\%$
+chap05,443,103,83,文段,443,行内,,$0.05/8$
+chap05,443,103,83,文段,443,行内,,$N_{\mathrm{comp}}=8$
+chap05,443,103,83,文段,443,行内,,$0.05/31$
+chap05,443,103,83,文段,443,行内,,$N_{\mathrm{comp}}=31$
+chap05,447,103,83,文段,447,行内,,$17$
+chap05,447,103,83,文段,447,行内,,$4$
+chap05,447,103,83,文段,447,行内,,$3$
+chap05,447,103,83,文段,447,行内,,$3$
+chap05,447,103,83,文段,447,行内,,$3$
+chap05,447,103,83,文段,447,行内,,$4$
+chap05,449,104,84,文段,449,行内,,$n=3$
+chap05,449,104,84,文段,449,行内,,$R_{\mathrm{env}}=\sum_t(\Delta S_t-0.65\Delta E_t-0.05\Delta D_t)=S-0.65E-0.05D$
+chap05,449,104,84,文段,449,行内,,$R_1$
+chap05,449,104,84,文段,449,行内,,$940000\sim940005$
+chap05,449,104,84,文段,449,行内,,$R_2$
+chap05,449,104,84,文段,449,行内,,$940006\sim940011$
+chap05,449,104,84,文段,449,行内,,$\hat{R}_{\mathrm{shape}}=\sum_t r_t$
+chap05,458,104,84,文段,458,行内,,$1.524\pm 0.081$
+chap05,458,104,84,文段,458,行内,,$1.458\pm 0.078$
+chap05,458,104,84,文段,458,行内,,$941000\sim941002$
+chap05,458,104,84,文段,458,行内,,$18$
+chap05,458,104,84,文段,458,行内,,$410.87\pm 23.73$
+chap05,458,104,84,文段,458,行内,,$+288.07$
+chap05,458,104,84,文段,458,行内,,$698.94\pm 10.37$
+chap05,458,104,84,文段,458,行内,,$+62.65$
+chap05,458,104,84,文段,458,行内,,$761.59\pm 18.55$
+chap05,458,104,84,文段,458,行内,,$+350.72$
+chap05,458,104,84,文段,458,行内,,$389.22\sim 431.42$
+chap05,458,104,84,文段,458,行内,,$R_1$
+chap05,458,104,84,文段,458,行内,,$+193.42$
+chap05,458,104,84,文段,458,行内,,$+214.54$
+chap05,458,104,84,文段,458,行内,,$R_2$
+chap05,458,104,84,文段,458,行内,,$+172.30$
+chap05,458,104,84,文段,458,行内,,$-61.18$
+chap05,460,105,85,文段,460,行内,,$17$
+chap05,460,105,85,文段,460,行内,,$48$
+chap05,460,105,85,文段,460,行内,,$\alpha$
+chap05,460,105,85,文段,460,行内,,$\eta$
+chap05,460,105,85,文段,460,行内,,$\Delta\mathrm{DSR}$
+chap05,460,105,85,文段,460,行内,,$95\%$
+chap05,460,105,85,文段,460,行内,,$N_{\mathrm{comp}}=31$
+chap05,471,105,85,文段,471,行内,,$\mathrm{DSR}$
+chap05,471,105,85,文段,471,行内,,$44.30\%$
+chap05,471,105,85,文段,471,行内,,$44.25\%$
+chap05,471,105,85,文段,471,行内,,$\mathrm{DSR}$
+chap05,471,105,85,文段,471,行内,,$48.04\%$
+chap05,471,105,85,文段,471,行内,,$+3.74$
+chap05,471,105,85,文段,471,行内,,"$121{,}079$"
+chap05,471,105,85,文段,471,行内,,$48.74\%$
+chap05,471,105,85,文段,471,行内,,"$122{,}842$"
+chap05,471,105,85,文段,471,行内,,$49.31\%$
+chap05,471,105,85,文段,471,行内,,"$124{,}280$"
+chap05,475,107,87,文段,475,行内,,$\mathrm{DSR}$
+chap05,475,107,87,文段,475,行内,,"$1{,}763$"
+chap05,475,107,87,文段,475,行内,,$\mathrm{DSR}$
+chap05,475,107,87,文段,475,行内,,$+0.70$
+chap05,475,107,87,文段,475,行内,,$95\%$
+chap05,475,107,87,文段,475,行内,,"$[+0.51,+0.88]$"
+chap05,475,107,87,文段,475,行内,,$N_{\mathrm{comp}}=8$
+chap05,475,107,87,文段,475,行内,,"$[+0.43,+0.96]$"
+chap05,475,107,87,文段,475,行内,,$N_{\mathrm{comp}}=31$
+chap05,475,107,87,文段,475,行内,,"$[+0.39,+0.98]$"
+chap05,475,107,87,文段,475,行内,,"$84{,}008$"
+chap05,475,107,87,文段,475,行内,,"$41{,}050$"
+chap05,475,107,87,文段,475,行内,,"$40{,}892$"
+chap05,475,107,87,文段,475,行内,,"$40{,}900$"
+chap05,475,107,87,文段,475,行内,,$\mathrm{DSR}$
+chap05,475,107,87,文段,475,行内,,$48.86\%$
+chap05,475,107,87,文段,475,行内,,$48.68\%$
+chap05,475,107,87,文段,475,行内,,$48.69\%$
+chap05,475,107,87,文段,475,行内,,"$40{,}468$"
+chap05,475,107,87,文段,475,行内,,"$40{,}250$"
+chap05,475,107,87,文段,475,行内,,"$40{,}361$"
+chap05,475,107,87,文段,475,行内,,$\mathrm{DSR}$
+chap05,475,107,87,文段,475,行内,,$48.17\%$
+chap05,475,107,87,文段,475,行内,,$47.91\%$
+chap05,475,107,87,文段,475,行内,,$48.05\%$
+chap05,475,107,87,文段,475,行内,,$+0.70$
+chap05,475,107,87,文段,475,行内,,$+0.76$
+chap05,475,107,87,文段,475,行内,,$+0.64$
+chap05,475,107,87,文段,475,行内,,$n=3$
+chap05,475,107,87,文段,475,行内,,$t_{\mathrm{df}=2}$
+chap05,475,107,87,文段,475,行内,,$95\%$
+chap05,475,107,87,文段,475,行内,,"$[+0.55,+0.85]$"
+chap05,486,108,88,文段,486,行内,,$48$
+chap05,486,108,88,文段,486,行内,,"$K_{\mathrm{cf}}=0,\ w_{\mathrm{cf}}=0.0$"
+chap05,486,108,88,文段,486,行内,,"$K_{\mathrm{cf}}=4,\ w_{\mathrm{cf}}=1.25$"
+chap05,494,108,88,aux,494,行内,,$w_{\mathrm{cf}}=0$
+chap05,494,108,88,aux,494,行内,,$w_{\mathrm{cf}}=1.25$
+chap05,494,108,88,aux,494,行内,,$^{\mathrm{b}}$
+chap05,496,108,88,aux,496,行内,,$47.96\%$
+chap05,496,108,88,aux,496,行内,,$47.92\%$
+chap05,496,108,88,aux,496,行内,,$-0.04$
+chap05,496,108,88,aux,496,行内,,$48.41\%$
+chap05,496,108,88,aux,496,行内,,$+0.45$
+chap05,496,108,88,aux,496,行内,,$+0.49$
+chap05,497,108,88,aux,497,行内,,"$(120{,}865)$"
+chap05,497,108,88,aux,497,行内,,"$(120{,}759)$"
+chap05,497,108,88,aux,497,行内,,"$[{-0.50},{+0.42}]$"
+chap05,497,108,88,aux,497,行内,,"$(122{,}002)$"
+chap05,497,108,88,aux,497,行内,,"$[{-0.02},{+0.93}]$"
+chap05,497,108,88,aux,497,行内,,"$({+0.76},{+0.44},{+0.28})$"
+chap05,498,108,88,aux,498,行内,,$48.04\%^{\mathrm{a}}$
+chap05,498,108,88,aux,498,行内,,$47.89\%$
+chap05,498,108,88,aux,498,行内,,$-0.15$
+chap05,498,108,88,aux,498,行内,,$48.63\%$
+chap05,498,108,88,aux,498,行内,,$+0.59$
+chap05,498,108,88,aux,498,行内,,$+0.74$
+chap05,499,108,88,aux,499,行内,,"$(121{,}079)$"
+chap05,499,108,88,aux,499,行内,,"$(120{,}701)$"
+chap05,499,108,88,aux,499,行内,,"$[{-0.42},{+0.16}]$"
+chap05,499,108,88,aux,499,行内,,"$(122{,}571)$"
+chap05,499,108,88,aux,499,行内,,"$[{+0.35},{+0.80}]$"
+chap05,499,108,88,aux,499,行内,,"$({+0.76},{+0.41},{+1.05})$"
+chap05,500,108,88,aux,500,行内,,$48.04\%$
+chap05,500,108,88,aux,500,行内,,$48.05\%$
+chap05,500,108,88,aux,500,行内,,$+0.01$
+chap05,500,108,88,aux,500,行内,,$48.74\%$
+chap05,500,108,88,aux,500,行内,,$+0.70$
+chap05,500,108,88,aux,500,行内,,$+0.69$
+chap05,501,108,88,aux,501,行内,,"$(121{,}079)$"
+chap05,501,108,88,aux,501,行内,,"$(121{,}100)$"
+chap05,501,108,88,aux,501,行内,,"$[{-0.33},{+0.34}]$"
+chap05,501,108,88,aux,501,行内,,"$(122{,}842)$"
+chap05,501,108,88,aux,501,行内,,"$[{+0.51},{+0.88}]$"
+chap05,501,108,88,aux,501,行内,,"$({+0.66},{+0.71},{+0.71})$"
+chap05,504,108,88,aux,504,行内,,$95\%$
+chap05,504,108,88,aux,504,行内,,$^{\mathrm{a}}$
+chap05,504,108,88,aux,504,行内,,$\mathbf C_{\mathrm{upper}}=\mathbf 0$
+chap05,504,108,88,aux,504,行内,,$^{\mathrm{b}}$
+chap05,504,108,88,aux,504,行内,,$8$
+chap05,504,108,88,aux,504,行内,,$31$
+chap05,504,108,88,aux,504,行内,,$n=3$
+chap05,504,108,88,aux,504,行内,,$t_{\mathrm{df}=2}$
+chap05,504,108,88,aux,504,行内,,$95\%$
+chap05,504,108,88,aux,504,行内,,"$[+0.62,+0.77]$"
+chap05,509,108,88,文段,509,行内,,$w_{\mathrm{cf}}=0$
+chap05,509,108,88,文段,509,行内,,$48.05\%$
+chap05,509,108,88,文段,509,行内,,$44.25\%$
+chap05,509,108,88,文段,509,行内,,$+3.80$
+chap05,509,108,88,文段,509,行内,,$95\%$
+chap05,509,108,88,文段,509,行内,,"$[+3.23,\allowbreak +4.29]$"
+chap05,509,108,88,文段,509,行内,,$+4.34$
+chap05,509,108,88,文段,509,行内,,$+3.24$
+chap05,509,108,88,文段,509,行内,,$+3.84$
+chap05,510,108,88,文段,510,行内,,$w_{\mathrm{cf}}=0$
+chap05,510,108,88,文段,510,行内,,$\mathrm{DSR}$
+chap05,510,108,88,文段,510,行内,,$47.92\%$
+chap05,510,108,88,文段,510,行内,,$47.89\%$
+chap05,510,108,88,文段,510,行内,,$48.05\%$
+chap05,510,108,88,文段,510,行内,,$-0.04$
+chap05,510,108,88,文段,510,行内,,$-0.15$
+chap05,510,108,88,文段,510,行内,,$+0.01$
+chap05,510,108,88,文段,510,行内,,$+0.04$
+chap05,510,108,88,文段,510,行内,,$+0.05$
+chap05,510,108,88,文段,510,行内,,$-0.07$
+chap05,510,108,88,文段,510,行内,,$4$
+chap05,510,108,88,文段,510,行内,,$w_{\mathrm{cf}}=1.25$
+chap05,510,108,88,文段,510,行内,,"$1{,}243$"
+chap05,510,108,88,文段,510,行内,,"$1{,}870$"
+chap05,510,108,88,文段,510,行内,,"$1{,}742$"
+chap05,510,108,88,文段,510,行内,,$+0.49$
+chap05,510,108,88,文段,510,行内,,$+0.74$
+chap05,510,108,88,文段,510,行内,,$+0.69$
+chap05,510,108,88,文段,510,行内,,$+0.66$
+chap05,510,108,88,文段,510,行内,,$+0.71$
+chap05,510,108,88,文段,510,行内,,$+0.71$
+chap05,510,108,88,文段,510,行内,,$+0.70$
+chap05,511,109,89,文段,511,行内,,$48.74\%$
+chap05,511,109,89,文段,511,行内,,$48.41\%$
+chap05,511,109,89,文段,511,行内,,$+0.33$
+chap05,511,109,89,文段,511,行内,,$95\%$
+chap05,511,109,89,文段,511,行内,,"$[-0.08,\allowbreak +0.84]$"
+chap05,511,109,89,文段,511,行内,,$+0.49$
+chap05,511,109,89,文段,511,行内,,$-0.14$
+chap05,511,109,89,文段,511,行内,,$+0.65$
+chap05,511,109,89,文段,511,行内,,$48.63\%$
+chap05,511,109,89,文段,511,行内,,$+0.11$
+chap05,511,109,89,文段,511,行内,,$95\%$
+chap05,511,109,89,文段,511,行内,,"$[-0.15,\allowbreak +0.41]$"
+chap05,511,109,89,文段,511,行内,,$-0.31$
+chap05,511,109,89,文段,511,行内,,$+0.42$
+chap05,511,109,89,文段,511,行内,,$+0.21$
+chap05,511,109,89,文段,511,行内,,$L_1$
+chap05,511,109,89,文段,511,行内,,$0.00$
+chap05,511,109,89,文段,511,行内,,$0.53$
+chap05,511,109,89,文段,511,行内,,$0.95$
+chap05,511,109,89,文段,511,行内,,$\mathrm{DSR}$
+chap05,511,109,89,文段,511,行内,,$\eta$
+chap05,511,109,89,文段,511,行内,,$92.69\%$
+chap05,511,109,89,文段,511,行内,,$48$
+chap05,511,109,89,文段,511,行内,,$92.73\%$
+chap05,511,109,89,文段,511,行内,,$91.79\%$
+chap05,511,109,89,文段,511,行内,,$91.85\%$
+chap05,511,109,89,文段,511,行内,,$92.10\%$
+chap05,511,109,89,文段,511,行内,,$92.17\%$
+chap05,511,109,89,文段,511,行内,,$+0.90$
+chap05,511,109,89,文段,511,行内,,$+0.59$
+chap05,514,109,89,文段,514,行内,,$\mathrm{DSR}$
+chap05,514,109,89,文段,514,行内,,$49.31\%$
+chap05,514,109,89,文段,514,行内,,$48.56\%$
+chap05,514,109,89,文段,514,行内,,"$1{,}898$"
+chap05,514,109,89,文段,514,行内,,$+0.75$
+chap05,514,109,89,文段,514,行内,,$95\%$
+chap05,514,109,89,文段,514,行内,,"$[+0.41,\allowbreak +1.16]$"
+chap05,514,109,89,文段,514,行内,,$N_{\mathrm{comp}}=8$
+chap05,514,109,89,文段,514,行内,,"$[+0.29,\allowbreak +1.35]$"
+chap05,514,109,89,文段,514,行内,,$N_{\mathrm{comp}}=31$
+chap05,514,109,89,文段,514,行内,,"$[+0.25,\allowbreak +1.42]$"
+chap05,514,109,89,文段,514,行内,,$\mathrm{DSR}$
+chap05,514,109,89,文段,514,行内,,$49.50\%$
+chap05,514,109,89,文段,514,行内,,$49.37\%$
+chap05,514,109,89,文段,514,行内,,$49.07\%$
+chap05,514,109,89,文段,514,行内,,$48.64\%$
+chap05,514,109,89,文段,514,行内,,$48.51\%$
+chap05,514,109,89,文段,514,行内,,$48.53\%$
+chap05,514,109,89,文段,514,行内,,$+0.86$
+chap05,514,109,89,文段,514,行内,,$+0.86$
+chap05,514,109,89,文段,514,行内,,$+0.54$
+chap05,514,109,89,文段,514,行内,,$t_{\mathrm{df}=2}$
+chap05,514,109,89,文段,514,行内,,$95\%$
+chap05,514,109,89,文段,514,行内,,"$[+0.30,\allowbreak +1.21]$"
+chap05,514,109,89,文段,514,行内,,$45.46\%$
+chap05,514,109,89,文段,514,行内,,$+3.85$
+chap05,514,109,89,文段,514,行内,,$49.10\%$
+chap05,514,109,89,文段,514,行内,,$+0.21$
+chap05,514,109,89,文段,514,行内,,$95\%$
+chap05,514,109,89,文段,514,行内,,"$[-0.06,\allowbreak +0.48]$"
+chap05,514,109,89,文段,514,行内,,$48.74\%$
+chap05,514,109,89,文段,514,行内,,$+0.18$
+chap05,514,109,89,文段,514,行内,,$95\%$
+chap05,514,109,89,文段,514,行内,,"$[-0.168,\allowbreak +0.605]$"
+chap05,514,109,89,文段,514,行内,,$90\%$
+chap05,514,109,89,文段,514,行内,,"$[-0.128,\allowbreak +0.523]$"
+chap05,514,109,89,文段,514,行内,,$\pm 0.50$
+chap05,514,109,89,文段,514,行内,,$\pm 0.75$
+chap05,514,109,89,文段,514,行内,,$\mathrm{DSR}$
+chap05,514,109,89,文段,514,行内,,$955000$
+chap05,523,110,90,文段,523,行内,,$\alpha$
+chap05,523,110,90,文段,523,行内,,$52.58\%$
+chap05,523,110,90,文段,523,行内,,"$132{,}524/\allowbreak 252{,}024$"
+chap05,523,110,90,文段,523,行内,,$\eta$
+chap05,523,110,90,文段,523,行内,,$92.69\%$
+chap05,523,110,90,文段,523,行内,,"$122{,}842/\allowbreak 132{,}524$"
+chap05,523,110,90,文段,523,行内,,$48$
+chap05,523,110,90,文段,523,行内,,$92.73\%$
+chap05,523,110,90,文段,523,行内,,$51.76\%$
+chap05,523,110,90,文段,523,行内,,"$130{,}436/\allowbreak 252{,}024$"
+chap05,523,110,90,文段,523,行内,,$93.83\%$
+chap05,523,110,90,文段,523,行内,,"$122{,}382/\allowbreak 130{,}436$"
+chap05,523,110,90,文段,523,行内,,$51.38\%$
+chap05,523,110,90,文段,523,行内,,$95.98\%$
+chap05,523,110,90,文段,523,行内,,$\mathrm{DSR}$
+chap05,523,110,90,文段,523,行内,,$39.08\%$
+chap05,523,110,90,文段,523,行内,,$51.28\%$
+chap05,523,110,90,文段,523,行内,,$41.44\%$
+chap05,523,110,90,文段,523,行内,,$56.87\%$
+chap05,523,110,90,文段,523,行内,,$41.85\%$
+chap05,523,110,90,文段,523,行内,,$57.96\%$
+chap05,523,110,90,文段,523,行内,,$57.84\%$
+chap05,523,110,90,文段,523,行内,,$57.86\%$
+chap05,523,110,90,文段,523,行内,,"$t\in[50,100)\,\mathrm{s}$"
+chap05,523,110,90,文段,523,行内,,$\mathrm{DSR}$
+chap05,523,110,90,文段,523,行内,,$42.92\%$
+chap05,523,110,90,文段,523,行内,,$41.62\%$
+chap05,523,110,90,文段,523,行内,,$+1.30$
+chap05,523,110,90,文段,523,行内,,$955000$
+chap05,523,110,90,文段,523,行内,,$443$
+chap05,527,110,90,文段,527,行内,,$95$
+chap05,527,110,90,文段,527,行内,,$\mathrm{P95}$
+chap05,527,110,90,文段,527,行内,,"$1\,\mathrm{s}$"
+chap05,527,110,90,文段,527,行内,,$\mathrm{DSR}$
+chap05,527,110,90,文段,527,行内,,"$0.439\,\mathrm{s}$"
+chap05,527,110,90,文段,527,行内,,$48.04\%$
+chap05,527,110,90,文段,527,行内,,"$0.520\,\mathrm{s}$"
+chap05,527,110,90,文段,527,行内,,$48.74\%$
+chap05,527,110,90,文段,527,行内,,"$0.711\,\mathrm{s}$"
+chap05,527,110,90,文段,527,行内,,$49.10\%$
+chap05,527,110,90,文段,527,行内,,"$0.722\,\mathrm{s}$"
+chap05,527,110,90,文段,527,行内,,$49.31\%$
+chap05,527,110,90,文段,527,行内,,$\mathrm{DSR}$
+chap05,527,110,90,文段,527,行内,,"$1.602\,\mathrm{s}$"
+chap05,527,110,90,文段,527,行内,,$\mathrm{DSR}$
+chap05,527,110,90,文段,527,行内,,$48.56\%$
+chap05,527,110,90,文段,527,行内,,$67.5\%$
+chap05,527,110,90,文段,527,行内,,$3.08$
+chap05,527,110,90,文段,527,行内,,$54.9\%$
+chap05,527,110,90,文段,527,行内,,"$1{,}898$"
+chap05,527,110,90,文段,527,行内,,$48$
+chap05,527,110,90,文段,527,行内,,"$1{,}664{,}565$"
+chap05,527,110,90,文段,527,行内,,"$58{,}173$"
+chap05,538,112,92,文段,538,行内,,$48$
+chap05,538,112,92,文段,538,行内,,"$9{,}696$"
+chap05,538,112,92,文段,538,行内,,"$0.273\,\mathrm{s}$"
+chap05,538,112,92,文段,538,行内,,"$0.372\,\mathrm{s}$"
+chap05,538,112,92,文段,538,行内,,$\mathrm{P95}$
+chap05,538,112,92,文段,538,行内,,"$1.297\,\mathrm{s}$"
+chap05,538,112,92,文段,538,行内,,"$2.203\,\mathrm{s}$"
+chap05,538,112,92,文段,538,行内,,"$1.0\,\mathrm{s}$"
+chap05,538,112,92,文段,538,行内,,$16.9\%$
+chap05,538,112,92,文段,538,行内,,$24.5\%$
+chap05,538,112,92,文段,538,行内,,"$\mathrm{P95}=5.998\,\mathrm{s}$"
+chap05,538,112,92,文段,538,行内,,$29.7\%$
+chap05,538,112,92,文段,538,行内,,"$t<40\,\mathrm{s}$"
+chap05,538,112,92,文段,538,行内,,"$t\geq 105\,\mathrm{s}$"
+chap05,538,112,92,文段,538,行内,,"$0.224\,\mathrm{s}$"
+chap05,538,112,92,文段,538,行内,,"$0.241\,\mathrm{s}$"
+chap05,538,112,92,文段,538,行内,,"$0.294\,\mathrm{s}$"
+chap05,538,112,92,文段,538,行内,,"$0.260\,\mathrm{s}$"
+chap05,538,112,92,文段,538,行内,,"$0.344\,\mathrm{s}$"
+chap05,538,112,92,文段,538,行内,,"$0.326\,\mathrm{s}$"
+chap05,538,112,92,文段,538,行内,,"$1.0\,\mathrm{s}$"
+chap05,538,112,92,文段,538,行内,,"$40\leq t<105\,\mathrm{s}$"
+chap05,538,112,92,文段,538,行内,,"$3.817\,\mathrm{s}$"
+chap05,538,112,92,文段,538,行内,,"$0.868\,\mathrm{s}$"
+chap05,538,112,92,文段,538,行内,,"$1.048\,\mathrm{s}$"
+chap05,538,112,92,文段,538,行内,,"$1.546\,\mathrm{s}$"
+chap05,538,112,92,文段,538,行内,,"$0.202\,\mathrm{s}$"
+chap05,538,112,92,文段,538,行内,,"$33.6\,\mathrm{ms}$"
+chap05,538,112,92,文段,538,行内,,$606$
+chap05,538,112,92,文段,538,行内,,$73.7\%$
+chap05,538,112,92,文段,538,行内,,$3.2\%$
+chap05,538,112,92,文段,538,行内,,$K\times N_{\mathrm{mot}}$
+chap05,538,112,92,文段,538,行内,,$22.9\%$
+chap05,538,112,92,文段,538,行内,,$0.21\%$
+chap05,538,112,92,文段,538,行内,,"$1.1\,\mathrm{ms}$"
+chap05,538,112,92,文段,538,行内,,$99.7\%$
+chap05,538,112,92,文段,538,行内,,"$(k_{\mathrm{safe}},\mathbf{0})$"
+chap05,546,112,92,文段,546,行内,,$816$
+chap05,546,112,92,文段,546,行内,,$44.30\%$
+chap05,546,112,92,文段,546,行内,,$48.04\%$
+chap05,546,112,92,文段,546,行内,,$+3.74$
+chap05,546,112,92,文段,546,行内,,$+0.69$
+chap05,546,112,92,文段,546,行内,,$48.74\%$
+chap05,546,112,92,文段,546,行内,,$+0.70$
+chap05,546,112,92,文段,546,行内,,$67.5\%$
+chap05,546,112,92,文段,546,行内,,"$0.520\,\mathrm{s}$"
+chap05,546,112,92,文段,546,行内,,"$1.602\,\mathrm{s}$"
+chap05,546,112,92,文段,546,行内,,$49.31\%$
+chap05,546,112,92,文段,546,行内,,$+0.75$
+chap05,546,112,92,文段,546,行内,,$+1.30$
+chap05,546,112,92,文段,546,行内,,$54.9\%$
+chap05,546,112,92,文段,546,行内,,"$0.722\,\mathrm{s}$"
+chap06,8,114,94,文段,8,行内,,"$d_{\min}=200\,\mathrm{m}=2R_c$"
+chap06,8,114,94,文段,8,行内,,$G$
+chap06,8,114,94,文段,8,行内,,$\mathrm{DSR}=\alpha\eta$
+chap06,10,114,94,文段,10,行内,,$52.13\%$
+chap06,10,114,94,文段,10,行内,,$68.55\%$
+chap06,10,114,94,文段,10,行内,,"$100\,\mathrm{m}$"
+chap06,10,114,94,文段,10,行内,,$295$
+chap06,10,114,94,文段,10,行内,,"$460\,\mathrm{m}$"
+chap06,10,114,94,文段,10,行内,,$10$
+chap06,10,114,94,文段,10,行内,,$\times\ 5$
+chap06,10,114,94,文段,10,行内,,"$G=9{,}805{,}180$"
+chap06,10,114,94,文段,10,行内,,$47.69\%$
+chap06,10,114,94,文段,10,行内,,$57.51\%$
+chap06,10,114,94,文段,10,行内,,$+9.82$
+chap06,10,114,94,文段,10,行内,,$24.50\%$
+chap06,10,114,94,文段,10,行内,,$27.35\%$
+chap06,10,114,94,文段,10,行内,,$+2.85$
+chap06,10,114,94,文段,10,行内,,$t$
+chap06,10,114,94,文段,10,行内,,$95\%$
+chap06,10,114,94,文段,10,行内,,"$[+1.65,+4.06]$"
+chap06,10,114,94,文段,10,行内,,$+4.87$
+chap06,10,114,94,文段,10,行内,,$-2.02$
+chap06,10,114,94,文段,10,行内,,"$5.58\,\mathrm{s}$"
+chap06,10,114,94,文段,10,行内,,$+0.0544$
+chap06,12,114,94,文段,12,行内,,$-C_k/F_i$
+chap06,12,114,94,文段,12,行内,,$+C_\ell/F_j$
+chap06,12,114,94,文段,12,行内,,$2.888$
+chap06,12,114,94,文段,12,行内,,$2.227$
+chap06,12,114,94,文段,12,行内,,$2.215$
+chap06,12,114,94,文段,12,行内,,$2.045$
+chap06,12,114,94,文段,12,行内,,$-0.170$
+chap06,12,114,94,文段,12,行内,,$95\%$
+chap06,12,114,94,文段,12,行内,,"$[-0.222,-0.122]$"
+chap06,12,114,94,文段,12,行内,,$354$
+chap06,12,114,94,文段,12,行内,,"$K\in[2,10]$"
+chap06,12,114,94,文段,12,行内,,$81.4\%$
+chap06,12,114,94,文段,12,行内,,$92.9\%$
+chap06,12,114,94,文段,12,行内,,$67.1\%$
+chap06,12,114,94,文段,12,行内,,$400$
+chap06,12,114,94,文段,12,行内,,$9.238$
+chap06,12,114,94,文段,12,行内,,$6.605$
+chap06,12,114,94,文段,12,行内,,$-2.633$
+chap06,12,114,94,文段,12,行内,,$95\%$
+chap06,12,114,94,文段,12,行内,,"$[-2.925,-2.340]$"
+chap06,12,114,94,文段,12,行内,,$-1.760$
+chap06,12,114,94,文段,12,行内,,$-0.873$
+chap06,14,115,95,文段,14,行内,,$816$
+chap06,14,115,95,文段,14,行内,,"$G=252{,}024$"
+chap06,14,115,95,文段,14,行内,,$44.25\%$
+chap06,14,115,95,文段,14,行内,,$44.30\%$
+chap06,14,115,95,文段,14,行内,,$48.04\%$
+chap06,14,115,95,文段,14,行内,,$+3.74$
+chap06,14,115,95,文段,14,行内,,$w_{\mathrm{cf}}=0$
+chap06,14,115,95,文段,14,行内,,$48.05\%$
+chap06,14,115,95,文段,14,行内,,$+0.69$
+chap06,14,115,95,文段,14,行内,,$48.74\%$
+chap06,14,115,95,文段,14,行内,,$+0.70$
+chap06,14,115,95,文段,14,行内,,$31$
+chap06,14,115,95,文段,14,行内,,"$[+0.39,+0.98]$"
+chap06,14,115,95,文段,14,行内,,"$1.602\,\mathrm{s}$"
+chap06,14,115,95,文段,14,行内,,$48.56\%$
+chap06,14,115,95,文段,14,行内,,$67.5\%$
+chap06,14,115,95,文段,14,行内,,"$0.520\,\mathrm{s}$"
+chap06,14,115,95,文段,14,行内,,$49.31\%$
+chap06,14,115,95,文段,14,行内,,$+0.75$
+chap06,14,115,95,文段,14,行内,,$+1.30$
+chap06,14,115,95,文段,14,行内,,$54.9\%$
+chap06,14,115,95,文段,14,行内,,"$0.722\,\mathrm{s}$"
+chap06,27,116,96,文段,27,行内,,"$(k_{\mathrm{safe}},\mathbf{0})$"
+ch5_dynamic_main,7,105,85,aux,7,行内,,$S$
+ch5_dynamic_main,7,105,85,aux,7,行内,,$\alpha$
+ch5_dynamic_main,7,105,85,aux,7,行内,,$\eta$
+ch5_dynamic_main,9,105,85,aux,9,行内,,"$111,646$"
+ch5_dynamic_main,9,105,85,aux,9,行内,,$44.30$
+ch5_dynamic_main,9,105,85,aux,9,行内,,$51.22$
+ch5_dynamic_main,9,105,85,aux,9,行内,,$86.48$
+ch5_dynamic_main,10,105,85,aux,10,行内,,"$110,397$"
+ch5_dynamic_main,10,105,85,aux,10,行内,,$43.80$
+ch5_dynamic_main,10,105,85,aux,10,行内,,$50.81$
+ch5_dynamic_main,10,105,85,aux,10,行内,,$86.21$
+ch5_dynamic_main,11,105,85,aux,11,行内,,"$111,825$"
+ch5_dynamic_main,11,105,85,aux,11,行内,,$44.37$
+ch5_dynamic_main,11,105,85,aux,11,行内,,$52.18$
+ch5_dynamic_main,11,105,85,aux,11,行内,,$85.04$
+ch5_dynamic_main,12,105,85,aux,12,行内,,"$112,040$"
+ch5_dynamic_main,12,105,85,aux,12,行内,,$44.46$
+ch5_dynamic_main,12,105,85,aux,12,行内,,$51.82$
+ch5_dynamic_main,12,105,85,aux,12,行内,,$85.78$
+ch5_dynamic_main,13,105,85,aux,13,行内,,"$111,328$"
+ch5_dynamic_main,13,105,85,aux,13,行内,,$44.17$
+ch5_dynamic_main,13,105,85,aux,13,行内,,$52.02$
+ch5_dynamic_main,13,105,85,aux,13,行内,,$84.92$
+ch5_dynamic_main,14,105,85,aux,14,行内,,"$111,916$"
+ch5_dynamic_main,14,105,85,aux,14,行内,,$44.41$
+ch5_dynamic_main,14,105,85,aux,14,行内,,$52.72$
+ch5_dynamic_main,14,105,85,aux,14,行内,,$84.23$
+ch5_dynamic_main,15,105,85,aux,15,行内,,"$111,514$"
+ch5_dynamic_main,15,105,85,aux,15,行内,,$44.25$
+ch5_dynamic_main,15,105,85,aux,15,行内,,$52.14$
+ch5_dynamic_main,15,105,85,aux,15,行内,,$84.87$
+ch5_dynamic_main,16,105,85,aux,16,行内,,"$120,865$"
+ch5_dynamic_main,16,105,85,aux,16,行内,,$47.96$
+ch5_dynamic_main,16,105,85,aux,16,行内,,$52.84$
+ch5_dynamic_main,16,105,85,aux,16,行内,,$90.76$
+ch5_dynamic_main,17,105,85,aux,17,行内,,"$120,473$"
+ch5_dynamic_main,17,105,85,aux,17,行内,,$47.80$
+ch5_dynamic_main,17,105,85,aux,17,行内,,$52.54$
+ch5_dynamic_main,17,105,85,aux,17,行内,,$90.98$
+ch5_dynamic_main,18,105,85,aux,18,行内,,"$121,079$"
+ch5_dynamic_main,18,105,85,aux,18,行内,,$48.04$
+ch5_dynamic_main,18,105,85,aux,18,行内,,$52.42$
+ch5_dynamic_main,18,105,85,aux,18,行内,,$91.65$
+ch5_dynamic_main,19,105,85,aux,19,行内,,"$122,002$"
+ch5_dynamic_main,19,105,85,aux,19,行内,,$48.41$
+ch5_dynamic_main,19,105,85,aux,19,行内,,$52.74$
+ch5_dynamic_main,19,105,85,aux,19,行内,,$91.79$
+ch5_dynamic_main,20,105,85,aux,20,行内,,"$122,571$"
+ch5_dynamic_main,20,105,85,aux,20,行内,,$48.63$
+ch5_dynamic_main,20,105,85,aux,20,行内,,$52.81$
+ch5_dynamic_main,20,105,85,aux,20,行内,,$92.10$
+ch5_dynamic_main,21,105,85,aux,21,行内,,"$122,842$"
+ch5_dynamic_main,21,105,85,aux,21,行内,,$48.74$
+ch5_dynamic_main,21,105,85,aux,21,行内,,$52.58$
+ch5_dynamic_main,21,105,85,aux,21,行内,,$92.69$
+ch5_dynamic_main,22,105,85,aux,22,行内,,"$122,382$"
+ch5_dynamic_main,22,105,85,aux,22,行内,,$48.56$
+ch5_dynamic_main,22,105,85,aux,22,行内,,$51.76$
+ch5_dynamic_main,22,105,85,aux,22,行内,,$93.83$
+ch5_dynamic_main,23,105,85,aux,23,行内,,"$114,573$"
+ch5_dynamic_main,23,105,85,aux,23,行内,,$45.46$
+ch5_dynamic_main,23,105,85,aux,23,行内,,$48.90$
+ch5_dynamic_main,23,105,85,aux,23,行内,,$92.97$
+ch5_dynamic_main,24,105,85,aux,24,行内,,"$123,753$"
+ch5_dynamic_main,24,105,85,aux,24,行内,,$49.10$
+ch5_dynamic_main,24,105,85,aux,24,行内,,$51.60$
+ch5_dynamic_main,24,105,85,aux,24,行内,,$95.17$
+ch5_dynamic_main,25,105,85,aux,25,行内,,"$124,280$"
+ch5_dynamic_main,25,105,85,aux,25,行内,,$49.31$
+ch5_dynamic_main,25,105,85,aux,25,行内,,$51.38$
+ch5_dynamic_main,25,105,85,aux,25,行内,,$95.98$
+ch5_dynamic_main,28,105,85,aux,28,行内,,$48$
+ch5_dynamic_main,28,105,85,aux,28,行内,,"$G=252{,}024$"
+ch5_dynamic_main,28,105,85,aux,28,行内,,$\mathrm{DSR}=(A/G)\cdot(S/A)=\alpha\eta$
+ch5_dynamic_effects,7,107,87,aux,7,行内,,$95\%$
+ch5_dynamic_effects,7,107,87,aux,7,行内,,$N_{\mathrm{comp}}=31$
+ch5_dynamic_effects,9,107,87,aux,9,行内,,$+0.70$
+ch5_dynamic_effects,9,107,87,aux,9,行内,,"$[+0.51, +0.88]$"
+ch5_dynamic_effects,9,107,87,aux,9,行内,,"$[+0.39, +0.98]$"
+ch5_dynamic_effects,10,107,87,aux,10,行内,,$+0.33$
+ch5_dynamic_effects,10,107,87,aux,10,行内,,"$[-0.08, +0.84]$"
+ch5_dynamic_effects,10,107,87,aux,10,行内,,"$[-0.29, +1.20]$"
+ch5_dynamic_effects,11,107,87,aux,11,行内,,$+0.11$
+ch5_dynamic_effects,11,107,87,aux,11,行内,,"$[-0.15, +0.41]$"
+ch5_dynamic_effects,11,107,87,aux,11,行内,,"$[-0.28, +0.66]$"
+ch5_dynamic_effects,12,107,87,aux,12,行内,,$+0.75$
+ch5_dynamic_effects,12,107,87,aux,12,行内,,"$[+0.41, +1.16]$"
+ch5_dynamic_effects,12,107,87,aux,12,行内,,"$[+0.25, +1.42]$"
+ch5_dynamic_effects,13,107,87,aux,13,行内,,$+0.18$
+ch5_dynamic_effects,13,107,87,aux,13,行内,,"$[-0.17, +0.61]$"
+ch5_dynamic_effects,13,107,87,aux,13,行内,,"$[-0.31, +0.91]$"
+ch5_dynamic_effects,14,107,87,aux,14,行内,,$+0.21$
+ch5_dynamic_effects,14,107,87,aux,14,行内,,"$[-0.06, +0.48]$"
+ch5_dynamic_effects,14,107,87,aux,14,行内,,"$[-0.23, +0.60]$"
+ch5_dynamic_effects,17,107,87,aux,17,行内,,$N_{\mathrm{comp}}=31$
+ch5_dynamic_effects,17,107,87,aux,17,行内,,"$10{,}000$"
+ch5_dynamic_cost,7,111,91,aux,7,行内,,$\mathrm{s}$
+ch5_dynamic_cost,7,111,91,aux,7,行内,,$\mathrm{P95}/\mathrm{s}$
+ch5_dynamic_cost,7,111,91,aux,7,行内,,"$>1\,\mathrm{s}$"
+ch5_dynamic_cost,9,111,91,aux,9,行内,,$0.463$
+ch5_dynamic_cost,9,111,91,aux,9,行内,,$1.275$
+ch5_dynamic_cost,9,111,91,aux,9,行内,,$16.6$
+ch5_dynamic_cost,9,111,91,aux,9,行内,,$0$
+ch5_dynamic_cost,9,111,91,aux,9,行内,,$0$
+ch5_dynamic_cost,10,111,91,aux,10,行内,,$0.439$
+ch5_dynamic_cost,10,111,91,aux,10,行内,,$1.220$
+ch5_dynamic_cost,10,111,91,aux,10,行内,,$15.0$
+ch5_dynamic_cost,10,111,91,aux,10,行内,,$0$
+ch5_dynamic_cost,10,111,91,aux,10,行内,,$0$
+ch5_dynamic_cost,11,111,91,aux,11,行内,,$0.520$
+ch5_dynamic_cost,11,111,91,aux,11,行内,,$1.297$
+ch5_dynamic_cost,11,111,91,aux,11,行内,,$16.9$
+ch5_dynamic_cost,11,111,91,aux,11,行内,,$0$
+ch5_dynamic_cost,11,111,91,aux,11,行内,,$0$
+ch5_dynamic_cost,12,111,91,aux,12,行内,,$0.692$
+ch5_dynamic_cost,12,111,91,aux,12,行内,,$2.166$
+ch5_dynamic_cost,12,111,91,aux,12,行内,,$24.3$
+ch5_dynamic_cost,12,111,91,aux,12,行内,,$0$
+ch5_dynamic_cost,12,111,91,aux,12,行内,,"$58,147$"
+ch5_dynamic_cost,13,111,91,aux,13,行内,,$0.711$
+ch5_dynamic_cost,13,111,91,aux,13,行内,,$2.196$
+ch5_dynamic_cost,13,111,91,aux,13,行内,,$24.4$
+ch5_dynamic_cost,13,111,91,aux,13,行内,,$0$
+ch5_dynamic_cost,13,111,91,aux,13,行内,,"$58,161$"
+ch5_dynamic_cost,14,111,91,aux,14,行内,,$0.722$
+ch5_dynamic_cost,14,111,91,aux,14,行内,,$2.203$
+ch5_dynamic_cost,14,111,91,aux,14,行内,,$24.5$
+ch5_dynamic_cost,14,111,91,aux,14,行内,,$0$
+ch5_dynamic_cost,14,111,91,aux,14,行内,,"$58,173$"
+ch5_dynamic_cost,15,111,91,aux,15,行内,,$1.602$
+ch5_dynamic_cost,15,111,91,aux,15,行内,,$5.998$
+ch5_dynamic_cost,15,111,91,aux,15,行内,,$29.7$
+ch5_dynamic_cost,15,111,91,aux,15,行内,,"$1,664,565$"
+ch5_dynamic_cost,15,111,91,aux,15,行内,,$0$

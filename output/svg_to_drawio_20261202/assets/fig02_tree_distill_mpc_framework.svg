@@ -1,0 +1,307 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <filter id="sh" x="-5%" y="-5%" width="110%" height="114%">
+      <feDropShadow dx="0" dy="1.4" stdDeviation="1.2" flood-color="#1E293B" flood-opacity=".12"/>
+    </filter>
+
+    <!-- X型四旋翼无人机组件 -->
+    <g id="uav-x">
+      <g fill="#7A90A7" fill-rule="evenodd" stroke="#263547" stroke-width=".9">
+        <path d="M-22.5,-8a9,4.7 0 1,0 18,0a9,4.7 0 1,0 -18,0M-19.6,-8a6.1,2.9 0 1,1 12.2,0a6.1,2.9 0 1,1 -12.2,0"/>
+        <path d="M4.5,-8a9,4.7 0 1,0 18,0a9,4.7 0 1,0 -18,0M7.4,-8a6.1,2.9 0 1,1 12.2,0a6.1,2.9 0 1,1 -12.2,0"/>
+        <path d="M-22.5,8a9,4.7 0 1,0 18,0a9,4.7 0 1,0 -18,0M-19.6,8a6.1,2.9 0 1,1 12.2,0a6.1,2.9 0 1,1 -12.2,0"/>
+        <path d="M4.5,8a9,4.7 0 1,0 18,0a9,4.7 0 1,0 -18,0M7.4,8a6.1,2.9 0 1,1 12.2,0a6.1,2.9 0 1,1 -12.2,0"/>
+      </g>
+      <path d="M-14.5,-7.2C-5,-2.5 -5,2.5 -14.5,7.2L-12.5,8.8C-3.5,3.5 3.5,3.5 12.5,8.8L14.5,7.2C5,2.5 5,-2.5 14.5,-7.2L12.5,-8.8C3.5,-3.5 -3.5,-3.5 -12.5,-8.8Z" fill="#52677D" stroke="#263547" stroke-width=".9" stroke-linejoin="round"/>
+      <ellipse rx="5.2" ry="3.3" fill="#6F869E" stroke="#263547" stroke-width=".8"/>
+      <g fill="#3A4C60" stroke="#263547" stroke-width=".75">
+        <ellipse cx="-13.5" cy="-8" rx="2" ry="1.3"/><ellipse cx="13.5" cy="-8" rx="2" ry="1.3"/>
+        <ellipse cx="-13.5" cy="8" rx="2" ry="1.3"/><ellipse cx="13.5" cy="8" rx="2" ry="1.3"/>
+      </g>
+    </g>
+
+    <!-- 三维卷积特征薄板组件（输入向与正交汇聚向） -->
+    <g id="sl-g" stroke="#2A3E4C" stroke-width=".75" stroke-linejoin="round">
+      <polygon points="0,0 11,-6.5 13.2,-5.2 2.2,1.3" fill="#95D8C1"/>
+      <polygon points="0,0 2.2,1.3 2.2,21.5 0,20.2" fill="#4BA389"/>
+      <polygon points="2.2,1.3 13.2,-5.2 13.2,15 2.2,21.5" fill="#6EC1A6"/>
+    </g>
+    <g id="sl-w" stroke="#364656" stroke-width=".75" stroke-linejoin="round">
+      <polygon points="0,0 11,-6.5 13.2,-5.2 2.2,1.3" fill="#F1F5F9"/>
+      <polygon points="0,0 2.2,1.3 2.2,21.5 0,20.2" fill="#94A3B8"/>
+      <polygon points="2.2,1.3 13.2,-5.2 13.2,15 2.2,21.5" fill="#CBD5E1"/>
+    </g>
+    <g id="sr-g" stroke="#2A3E4C" stroke-width=".75" stroke-linejoin="round">
+      <polygon points="0,0 2.2,-1.3 13.2,5.2 11,6.5" fill="#95D8C1"/>
+      <polygon points="0,0 11,6.5 11,25.5 0,19" fill="#6EC1A6"/>
+      <polygon points="11,6.5 13.2,5.2 13.2,24.2 11,25.5" fill="#4BA389"/>
+    </g>
+    <g id="sr-w" stroke="#364656" stroke-width=".75" stroke-linejoin="round">
+      <polygon points="0,0 2.2,-1.3 13.2,5.2 11,6.5" fill="#F1F5F9"/>
+      <polygon points="0,0 11,6.5 11,25.5 0,19" fill="#CBD5E1"/>
+      <polygon points="11,6.5 13.2,5.2 13.2,24.2 11,25.5" fill="#94A3B8"/>
+    </g>
+
+    <!-- 树节点方块 -->
+    <rect id="nd-t" width="11" height="11" rx="1" fill="#29AA99" stroke="#15665B" stroke-width="1"/>
+    <rect id="nd-b" width="9.5" height="9.5" rx="1.8" fill="#4392D1" stroke="#18578C" stroke-width="1"/>
+    <rect id="nd-o" width="9.5" height="9.5" rx="1.8" fill="#FDB261" stroke="#B46215" stroke-width="1"/>
+    <rect id="nd-g" width="10" height="10" rx="1.8" fill="#2CB678" stroke="#136843" stroke-width="1"/>
+
+    <!-- 小三角箭头标记 -->
+    <marker id="mt" viewBox="0 0 6 6" refX="5.2" refY="3" markerWidth="4.5" markerHeight="4.5" orient="auto">
+      <path d="M0,.6L5.5,3L0,5.4Z" fill="#176B60"/>
+    </marker>
+    <marker id="mb" viewBox="0 0 6 6" refX="5.2" refY="3" markerWidth="4.5" markerHeight="4.5" orient="auto">
+      <path d="M0,.6L5.5,3L0,5.4Z" fill="#185B93"/>
+    </marker>
+    <marker id="mo" viewBox="0 0 6 6" refX="5.2" refY="3" markerWidth="4.5" markerHeight="4.5" orient="auto">
+      <path d="M0,.6L5.5,3L0,5.4Z" fill="#B85C12"/>
+    </marker>
+    <marker id="mg" viewBox="0 0 6 6" refX="5.2" refY="3" markerWidth="4.5" markerHeight="4.5" orient="auto">
+      <path d="M0,.6L5.5,3L0,5.4Z" fill="#138553"/>
+    </marker>
+    <marker id="mx" viewBox="0 0 6 6" refX="5.2" refY="3" markerWidth="4.5" markerHeight="4.5" orient="auto">
+      <path d="M0,.6L5.5,3L0,5.4Z" fill="#B6C2CE"/>
+    </marker>
+  </defs>
+
+  <rect width="512" height="512" fill="#FFFFFF"/>
+
+  <!-- 1. 左栏：树状前瞻探索与三维特征提取 -->
+  <g id="left-exploration-panel">
+    <rect x="10" y="125" width="155.5" height="264" rx="6" fill="#EAF9F4" stroke="#189675" stroke-width="1.8" filter="url(#sh)"/>
+
+    <use href="#uav-x" transform="translate(39.5,188)"/>
+
+    <!-- 树状前瞻展开网络 -->
+    <g id="search-tree">
+      <g fill="none" stroke="#176B60" stroke-width="1.15" marker-end="url(#mt)">
+        <path d="M64,186L84.5,162M64,188H84.5M64,190L84.5,214M97,161H110.5M123,161L140.5,158M123,188L140.5,190M123,215L140.5,235" stroke-dasharray="1.4 2.2"/>
+        <path d="M97,188H110.5M97,215H110.5M123,159L140.5,143M123,163L140.5,173M123,186L140.5,175M123,190L140.5,205M123,213L140.5,207M123,216L140.5,221"/>
+      </g>
+      <use href="#nd-t" x="86" y="155.5"/><use href="#nd-t" x="86" y="182.5"/><use href="#nd-t" x="86" y="209.5"/>
+      <use href="#nd-t" x="112" y="155.5"/><use href="#nd-t" x="112" y="182.5"/><use href="#nd-t" x="112" y="209.5"/>
+      <use href="#nd-t" x="142" y="136.5"/><use href="#nd-t" x="142" y="152.5"/><use href="#nd-t" x="142" y="168.5"/>
+      <use href="#nd-t" x="142" y="184.5"/><use href="#nd-t" x="142" y="200.5"/><use href="#nd-t" x="142" y="216.5"/><use href="#nd-t" x="142" y="232.5"/>
+    </g>
+
+    <!-- 向下宽绿箭头 -->
+    <path d="M105.5,244h4v18h3.5l-5.5,9.5l-5.5,-9.5h3.5Z" fill="#25B378" stroke="#136B47" stroke-width="1.1" stroke-linejoin="round"/>
+
+    <!-- 左下3D状态数据库与回环箭头 -->
+    <g id="state-3d-store">
+      <path d="M38,303V213" fill="none" stroke="#139A68" stroke-width="3"/>
+      <polygon points="38,205 33.2,214.5 42.8,214.5" fill="#139A68"/>
+      <path d="M25,326H21a2.5,2.5 0 0,1 -2.5,-2.5V260.5a2.5,2.5 0 0,1 2.5,-2.5H30.5" fill="none" stroke="#139A68" stroke-width="2.4"/>
+      <polygon points="36.5,258 29,254 29,262" fill="#139A68"/>
+
+      <!-- 圆柱库与3D叠片 -->
+      <path d="M28.5,313v16.5a8.5,3.5 0 0,0 17,0V313Z" fill="#63C79A" stroke="#166544" stroke-width="1"/>
+      <path d="M28.5,318.5a8.5,3.5 0 0,0 17,0M28.5,324a8.5,3.5 0 0,0 17,0" fill="none" stroke="#166544" stroke-width=".9"/>
+      <ellipse cx="37" cy="313" rx="8.5" ry="3.5" fill="#E6F9F0" stroke="#166544" stroke-width="1"/>
+      <g stroke="#166544" stroke-width=".85" stroke-linejoin="round">
+        <polygon points="45.5,329.5 53,333.8 45.5,338.1 38,333.8" fill="#8FE0BC"/>
+        <polygon points="45.5,326.8 53,331.1 45.5,335.4 38,331.1" fill="#5CC496"/>
+        <polygon points="45.5,324 53,328.3 45.5,332.6 38,328.3" fill="#299E6D"/>
+      </g>
+      <text x="45.5" y="329.6" font-family="Arial,sans-serif" font-size="5" font-weight="bold" fill="#FFFFFF" text-anchor="middle" transform="rotate(-26 45.5 328.5)">3D</text>
+    </g>
+
+    <!-- 等轴测多分支三维卷积特征板网络 -->
+    <g id="cnn-3d-blocks">
+      <!-- 组1：右后输入组 -->
+      <use href="#sl-g" x="98" y="281"/><use href="#sl-w" x="102.2" y="283.5"/><use href="#sl-w" x="106.4" y="286"/>
+      <use href="#sl-w" x="110.6" y="288.5"/><use href="#sl-w" x="114.8" y="291"/>
+      <g stroke="#293E52" stroke-width=".7">
+        <line x1="126" y1="292" x2="144" y2="306"/><line x1="126" y1="302" x2="144" y2="314"/>
+        <line x1="120" y1="296" x2="139" y2="313"/><line x1="121" y1="304" x2="148" y2="311"/>
+        <line x1="124" y1="322" x2="140" y2="306"/><line x1="126" y1="332" x2="147" y2="315"/>
+        <line x1="122" y1="328" x2="144" y2="310"/><line x1="128" y1="326" x2="142" y2="317"/>
+      </g>
+      <use href="#sr-w" x="137" y="299"/>
+
+      <!-- 组2：左前上输入组 -->
+      <use href="#sl-g" x="68" y="298"/><use href="#sl-w" x="72.2" y="300.5"/><use href="#sl-w" x="76.4" y="303"/>
+      <use href="#sl-w" x="80.6" y="305.5"/><use href="#sl-w" x="84.8" y="308"/>
+
+      <!-- 组3：左前下输入组 -->
+      <use href="#sl-g" x="68" y="343"/><use href="#sl-w" x="72.2" y="345.5"/><use href="#sl-w" x="76.4" y="348"/>
+      <use href="#sl-w" x="80.6" y="350.5"/><use href="#sl-w" x="84.8" y="353"/>
+
+      <!-- 组2/3 -> 中前正交汇聚板组 -->
+      <g stroke="#293E52" stroke-width=".7">
+        <line x1="95" y1="308" x2="117" y2="325"/><line x1="96" y1="319" x2="118" y2="336"/>
+        <line x1="90" y1="312" x2="122" y2="332"/><line x1="92" y1="321" x2="114" y2="329"/>
+        <line x1="95" y1="350" x2="116" y2="328"/><line x1="96" y1="360" x2="121" y2="339"/>
+        <line x1="91" y1="354" x2="119" y2="334"/><line x1="93" y1="363" x2="115" y2="338"/>
+      </g>
+      <use href="#sr-g" x="119.5" y="315.5"/><use href="#sr-w" x="116.3" y="317.4"/><use href="#sr-w" x="113.1" y="319.3"/>
+    </g>
+  </g>
+
+  <!-- 2. 中栏：序列蒸馏、主策略网络与多分支价值评估 -->
+  <g id="mid-learning-panel">
+    <rect x="188" y="125" width="149" height="264" rx="7" fill="#FAFCFF" stroke="#687B92" stroke-width="1.7" filter="url(#sh)"/>
+
+    <!-- 上模块：轨迹序列编码与筛选漏斗 -->
+    <g id="seq-distill-module">
+      <rect x="197" y="136" width="131" height="63" rx="5" fill="#E5EFFC" stroke="#8BA6C4" stroke-width="1.4"/>
+
+      <!-- 蓝色与橙色四步序列链 -->
+      <g stroke="#185B93" stroke-width="1.3" marker-end="url(#mb)">
+        <line x1="213.5" y1="159.8" x2="221.5" y2="159.8"/><line x1="232.5" y1="159.8" x2="240.5" y2="159.8"/>
+        <line x1="251.5" y1="159.8" x2="259.5" y2="159.8"/><line x1="270.5" y1="159.8" x2="281.5" y2="159.8"/>
+      </g>
+      <use href="#nd-b" x="204" y="155"/><use href="#nd-b" x="223" y="155"/><use href="#nd-b" x="242" y="155"/><use href="#nd-b" x="261" y="155"/>
+
+      <g stroke="#C66614" stroke-width="1.3" marker-end="url(#mo)">
+        <line x1="213.5" y1="179.8" x2="221.5" y2="179.8"/><line x1="232.5" y1="179.8" x2="240.5" y2="179.8"/>
+        <line x1="251.5" y1="179.8" x2="259.5" y2="179.8"/><line x1="270.5" y1="179.8" x2="281.5" y2="179.8"/>
+      </g>
+      <use href="#nd-o" x="204" y="175"/><use href="#nd-o" x="223" y="175"/><use href="#nd-o" x="242" y="175"/><use href="#nd-o" x="261" y="175"/>
+
+      <!-- 紫色小型MLP（3-4-2） -->
+      <g id="purple-mlp">
+        <path d="M292,152L304.5,146M292,152L304.5,159M292,152L304.5,172M292,152L304.5,185
+                 M292,165.5L304.5,146M292,165.5L304.5,159M292,165.5L304.5,172M292,165.5L304.5,185
+                 M292,179L304.5,146M292,179L304.5,159M292,179L304.5,172M292,179L304.5,185
+                 M304.5,146L317,159M304.5,146L317,172M304.5,159L317,159M304.5,159L317,172
+                 M304.5,172L317,159M304.5,172L317,172M304.5,185L317,159M304.5,185L317,172"
+              stroke="#6A448E" stroke-width=".85"/>
+        <g fill="#BC97DF" stroke="#623B86" stroke-width=".95">
+          <circle cx="292" cy="152" r="2.8"/><circle cx="292" cy="165.5" r="2.8"/><circle cx="292" cy="179" r="2.8"/>
+          <circle cx="304.5" cy="146" r="2.8"/><circle cx="304.5" cy="159" r="2.8"/><circle cx="304.5" cy="172" r="2.8"/><circle cx="304.5" cy="185" r="2.8"/>
+          <circle cx="317" cy="159" r="2.8"/><circle cx="317" cy="172" r="2.8"/>
+        </g>
+      </g>
+
+      <!-- 筛选漏斗组件与上下箭头 -->
+      <path d="M303.2,189.2h2.6v3.2h2.2l-3.5,4.2l-3.5,-4.2h2.2ZM303,214.2h3v5h2.8l-4.3,6.2l-4.3,-6.2h2.8Z" fill="#0B578E"/>
+      <rect x="291.5" y="197.2" width="26" height="17" rx="2.5" fill="#DCE8F8" stroke="#4D627A" stroke-width="1.2"/>
+      <path d="M298,201.5L303.2,207.2v5l2.6,-1.3v-3.7L311,201.5Z" fill="#8DA4BE" stroke="#374B61" stroke-width=".9" stroke-linejoin="round"/>
+      <ellipse cx="304.5" cy="201.5" rx="6.5" ry="1.6" fill="#6F88A4" stroke="#374B61" stroke-width=".85"/>
+    </g>
+
+    <!-- 中模块：核心策略神经网络（3-4-3） -->
+    <g id="core-policy-mlp">
+      <rect x="197" y="227" width="131" height="58" rx="5" fill="#CFE2F7" stroke="#085186" stroke-width="2.4" filter="url(#sh)"/>
+      <path d="M238,242L262.5,235M238,242L262.5,249M238,242L262.5,263M238,242L262.5,277
+               M238,256L262.5,235M238,256L262.5,249M238,256L262.5,263M238,256L262.5,277
+               M238,270L262.5,235M238,270L262.5,249M238,270L262.5,263M238,270L262.5,277
+               M262.5,235L287,242M262.5,235L287,256M262.5,235L287,270
+               M262.5,249L287,242M262.5,249L287,256M262.5,249L287,270
+               M262.5,263L287,242M262.5,263L287,256M262.5,263L287,270
+               M262.5,277L287,242M262.5,277L287,256M262.5,277L287,270"
+            stroke="#134D7A" stroke-width="1.15"/>
+      <g fill="#2876B6" stroke="#0B416B" stroke-width="1.2">
+        <circle cx="238" cy="242" r="4.5"/><circle cx="238" cy="256" r="4.5"/><circle cx="238" cy="270" r="4.5"/>
+        <circle cx="262.5" cy="235" r="4.5"/><circle cx="262.5" cy="249" r="4.5"/><circle cx="262.5" cy="263" r="4.5"/><circle cx="262.5" cy="277" r="4.5"/>
+        <circle cx="287" cy="242" r="4.5"/><circle cx="287" cy="256" r="4.5"/><circle cx="287" cy="270" r="4.5"/>
+      </g>
+    </g>
+
+    <!-- 下模块：反事实多步分支推演 -->
+    <g id="counterfactual-rollout">
+      <path d="M260.8,306v-10h-3.4l5.1,-8.5l5.1,8.5h-3.4v10Z" fill="#CD5B04"/>
+      <rect x="197" y="306" width="131" height="75" rx="5" fill="#FEF1E2" stroke="#AE6424" stroke-width="1.6"/>
+      <!-- 背景淡网格 -->
+      <path d="M229,311v65M257,311v65M285,311v65M313,311v65M222,326.5h98M222,343.5h98M222,360.5h98" stroke="#F5D5B5" stroke-width=".8"/>
+
+      <!-- 最优蓝链分支与三条橙色反事实分支 -->
+      <g fill="none" stroke="#185B93" stroke-width="1.5" marker-end="url(#mb)">
+        <line x1="215.5" y1="341" x2="237.5" y2="319"/><line x1="248.5" y1="317.8" x2="265" y2="317.8"/>
+        <line x1="276" y1="317.8" x2="292.5" y2="317.8"/><line x1="303.5" y1="317.8" x2="319.5" y2="317.8"/>
+      </g>
+      <g fill="none" stroke="#BE5E10" stroke-width="1.5" marker-end="url(#mo)">
+        <line x1="215.5" y1="343.5" x2="237.5" y2="335.5"/><line x1="248.5" y1="334.8" x2="265" y2="334.8"/><line x1="276" y1="334.8" x2="292.5" y2="334.8"/><line x1="303.5" y1="334.8" x2="319.5" y2="334.8"/>
+        <line x1="215.5" y1="346.5" x2="237.5" y2="351.5"/><line x1="248.5" y1="351.8" x2="265" y2="351.8"/><line x1="276" y1="351.8" x2="292.5" y2="351.8"/><line x1="303.5" y1="351.8" x2="319.5" y2="351.8"/>
+        <line x1="215.5" y1="349" x2="237.5" y2="368"/><line x1="248.5" y1="368.8" x2="265" y2="368.8"/><line x1="276" y1="368.8" x2="292.5" y2="368.8"/><line x1="303.5" y1="368.8" x2="319.5" y2="368.8"/>
+      </g>
+
+      <rect x="205" y="339.5" width="10.5" height="10.5" rx="2" fill="#FA8108" stroke="#9E4700" stroke-width="1.1"/>
+      <use href="#nd-b" x="239" y="313"/><use href="#nd-b" x="266.5" y="313"/><use href="#nd-b" x="294" y="313"/>
+      <use href="#nd-o" x="239" y="330"/><use href="#nd-o" x="266.5" y="330"/><use href="#nd-o" x="294" y="330"/>
+      <use href="#nd-o" x="239" y="347"/><use href="#nd-o" x="266.5" y="347"/><use href="#nd-o" x="294" y="347"/>
+      <use href="#nd-o" x="239" y="364"/><use href="#nd-o" x="266.5" y="364"/><use href="#nd-o" x="294" y="364"/>
+    </g>
+  </g>
+
+  <!-- 3. 右栏：动作分布直接推理与神经引导Top-K剪枝执行 -->
+  <g id="right-execution-panel">
+    <!-- 右上：零前瞻快速策略推理 -->
+    <g id="fast-policy-branch">
+      <rect x="369" y="159" width="133" height="80" rx="6" fill="#E3ECFA" stroke="#0A5286" stroke-width="2" filter="url(#sh)"/>
+      <g fill="#2C7EC0">
+        <rect x="384.5" y="196.5" width="3.8" height="11"/><rect x="390.5" y="187.5" width="3.8" height="20"/>
+        <rect x="396.5" y="195.5" width="3.8" height="12"/><rect x="402.5" y="179.5" width="3.8" height="28"/>
+        <rect x="408.5" y="194.5" width="3.8" height="13"/><rect x="414.5" y="201.5" width="3.8" height="6"/>
+      </g>
+      <path d="M382,179v28.8h38.5" fill="none" stroke="#185B93" stroke-width="1.3"/>
+      <path d="M421.5,195.4h10.5v-3.4l7.5,5l-7.5,5v-3.4h-10.5Z" fill="#0B558A"/>
+      <use href="#uav-x" transform="translate(466,197) scale(1.02)"/>
+    </g>
+
+    <!-- 右下：Top-K树剪枝与MPC服务执行 -->
+    <g id="mpc-pruning-branch">
+      <rect x="369" y="264" width="133" height="98" rx="6" fill="#D0F1EA" stroke="#07866E" stroke-width="2" filter="url(#sh)"/>
+
+      <!-- 保留的绿色优选分支 -->
+      <g fill="none" stroke="#138553" stroke-width="1.6" marker-end="url(#mg)">
+        <line x1="385" y1="319" x2="406.5" y2="292.5"/><line x1="418" y1="291" x2="434" y2="291"/><line x1="445.5" y1="291" x2="459" y2="291"/>
+        <line x1="385" y1="321.5" x2="406.5" y2="309.5"/><line x1="418" y1="308.5" x2="434" y2="308.5"/>
+      </g>
+      <!-- 被剪枝的灰色虚线分支与红叉 -->
+      <g fill="none" stroke="#B6C2CE" stroke-width="1.3" stroke-dasharray="2.5 2" marker-end="url(#mx)">
+        <line x1="385" y1="324.5" x2="406.5" y2="328.5"/><line x1="418" y1="329" x2="434" y2="329"/>
+        <line x1="385" y1="326.5" x2="406.5" y2="345.5"/><line x1="418" y1="346.5" x2="434" y2="346.5"/>
+      </g>
+
+      <use href="#nd-g" x="375.5" y="317"/>
+      <use href="#nd-g" x="408" y="286"/><use href="#nd-g" x="435.5" y="286"/>
+      <use href="#nd-g" x="408" y="303.5"/><use href="#nd-g" x="435.5" y="303.5"/>
+
+      <g fill="none" stroke="#B6C2CE" stroke-width="1.1" stroke-dasharray="2 1.6">
+        <rect x="408" y="324" width="9.5" height="9.5" rx="1.6"/><rect x="435.5" y="324" width="9.5" height="9.5" rx="1.6"/>
+        <rect x="408" y="341.5" width="9.5" height="9.5" rx="1.6"/><rect x="435.5" y="341.5" width="9.5" height="9.5" rx="1.6"/>
+      </g>
+      <path d="M438.2,326.7l4.1,4.1M442.3,326.7l-4.1,4.1M438.2,344.2l4.1,4.1M442.3,344.2l-4.1,4.1" stroke="#C52828" stroke-width="1.4" stroke-linecap="round"/>
+
+      <!-- 右侧无人机、点状通信波与三层服务器叠块 -->
+      <use href="#uav-x" transform="translate(479.5,290.5) scale(.78)"/>
+      <g fill="none" stroke="#186D84" stroke-width="1.1" stroke-dasharray="1 1.8" stroke-linecap="round">
+        <path d="M475,303.5a6.5,4 0 0,0 9,0M473,306a9.5,5.5 0 0,0 13,0M471,308.5a12.5,7 0 0,0 17,0"/>
+        <path d="M469,302a8,8 0 0,0 0,11M490,302a8,8 0 0,1 0,11M466.5,300.5a10.5,10.5 0 0,0 0,14M492.5,300.5a10.5,10.5 0 0,1 0,14"/>
+      </g>
+      <!-- 三层边缘计算节点叠块 -->
+      <g stroke="#26384C" stroke-width=".9" stroke-linejoin="round">
+        <polygon points="479.5,333.5 491.5,340 479.5,346.5 467.5,340" fill="#7D94AC"/>
+        <polygon points="467.5,340 479.5,346.5 479.5,351.2 467.5,344.7" fill="#516A84"/>
+        <polygon points="479.5,346.5 491.5,340 491.5,344.7 479.5,351.2" fill="#3B536C"/>
+
+        <polygon points="479.5,326.5 491.5,333 479.5,339.5 467.5,333" fill="#7D94AC"/>
+        <polygon points="467.5,333 479.5,339.5 479.5,344.2 467.5,337.7" fill="#516A84"/>
+        <polygon points="479.5,339.5 491.5,333 491.5,337.7 479.5,344.2" fill="#3B536C"/>
+
+        <polygon points="479.5,319.5 491.5,326 479.5,332.5 467.5,326" fill="#8BA2BA"/>
+        <polygon points="467.5,326 479.5,332.5 479.5,337.2 467.5,330.7" fill="#5B7590"/>
+        <polygon points="479.5,332.5 491.5,326 491.5,330.7 479.5,337.2" fill="#3F5873"/>
+      </g>
+      <g fill="#7BE3C8">
+        <circle cx="487.5" cy="331" r=".7"/><circle cx="489.5" cy="329.9" r=".7"/>
+        <circle cx="487.5" cy="338" r=".7"/><circle cx="489.5" cy="336.9" r=".7"/>
+        <circle cx="487.5" cy="345" r=".7"/><circle cx="489.5" cy="343.9" r=".7"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- 4. 跨栏主干连接箭头 -->
+  <g id="inter-panel-arrows" fill="none" stroke="#0B558A" stroke-width="3.2" stroke-linejoin="round">
+    <line x1="165.5" y1="257" x2="189" y2="257"/>
+    <polygon points="196.5,257 187.5,252 187.5,262" fill="#0B558A" stroke="none"/>
+
+    <path d="M337,257H352M352,257V200a4,4 0 0,1 4,-4h5.5M352,257V318a4,4 0 0,0 4,4h5.5"/>
+    <polygon points="368.5,196 360,191.5 360,200.5" fill="#0B558A" stroke="none"/>
+    <polygon points="368.5,322 360,317.5 360,326.5" fill="#0B558A" stroke="none"/>
+  </g>
+</svg>

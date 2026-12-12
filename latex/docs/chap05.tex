@@ -56,10 +56,12 @@
 在时长为 $\tau=1.0\,\mathrm{s}$ 的宏时隙 $[t,t+1]$ 内，五架无人机沿满足步长上限 $\|\boldsymbol{\delta}_u(t)\|_2\leq 15\,\mathrm{m}$、水平边界 $[50,650]^2\,\mathrm{m}^2$ 及全路径线性插值最小间距 $\min_{u\neq v}\|\mathbf{q}_u(t')-\mathbf{q}_v(t')\|_2\geq 200\,\mathrm{m}$ 的安全位移匀速运动至 $\mathbf{q}_u(t+1)$，连续防碰校验见图~\ref{fig:ch5-system-workflow}(c)。离散事件队列仿真器以基准微步长 $\Delta t_0=0.1\,\mathrm{s}$ 切分宏时隙，并解析求取线性运动轨迹同 $R_c=100\,\mathrm{m}$ 接入边界、$R_s=460\,\mathrm{m}$ 协作边界的二次方程接触时刻及任务截止时刻，形成精确事件子区间 $[t'_e,t'_{e+1}]\subseteq[t,t+1]$，在每个子区间内依次推进两阶段串联队列：
 \begin{enumerate}
 \item 第一阶段通信传输队列推进：在空地接入上行侧，每个位于来源无人机 $u$ 覆盖圆内且存在待上传任务的终端 $i$ 激活其最早截止任务 $n_i^{\mathrm{up}*}=\arg\min_{n\in\mathcal{Q}_i^{\mathrm{up}}(t'_e)}(d_n,\mathrm{uid}_n)$；设此时无人机 $u$ 下激活上传的终端集为 $\mathcal{A}_u^{\mathrm{up}}(t'_e)$，各活跃终端等份共享 $40\,\mathrm{MHz}$ 接入带宽，单任务上传推进速率为 $r_n^{\mathrm{up}}(t'_e)=R_{i,u}^{\mathrm{up}}(t'_e)/|\mathcal{A}_u^{\mathrm{up}}(t'_e)|$。上传完毕后，若 $j_n=u_n$ 则任务直接释放至本机 CPU 就绪集；若 $j_n\in\mathcal{U}\setminus\{u_n\}$ 或 $j_n=\mathrm{MBS}$，则进入机间距不超过 $460\,\mathrm{m}$ 的有向机间链路 $(u_n,j_n)$ 或对地回传链路 $(u_n,\mathrm{MBS})$ 转发队列。各连通有向链路同样按 $(d_n,\mathrm{uid}_n)$ 升序激活队首任务，并在当前全体活跃有向机间链路集 $\mathcal{G}_{\mathrm{inter}}(t'_e)$ 或活跃回传链路集 $\mathcal{G}_{\mathrm{bh}}(t'_e)$ 之间分别等份共享 $20\,\mathrm{MHz}$ 机间带宽与 $0.75\,\mathrm{MHz}$ 回传带宽，对应推进速率分别为 $R_{u_n,j_n}^{\mathrm{inter}}(t'_e)/|\mathcal{G}_{\mathrm{inter}}(t'_e)|$ 与 $R_{u_n,\mathrm{M}}^{\mathrm{bh}}(t'_e)/|\mathcal{G}_{\mathrm{bh}}(t'_e)|$。若在传任务完成前因相对机动脱离通信半径，已完成比特进度予以保留，同时记一次断链事件累加至当步断链计数 $\Delta D_t$。
-\item 第二阶段目标节点先占式最早截止期优先计算推进：通信阶段完成后，任务释放至目标节点 $j\in\mathcal{U}\cup\{\mathrm{MBS}\}$ 的就绪计算集 $\mathcal{C}_j(t')$。五架无人机的机载计算频率依次为 $(75,\allowbreak 60,\allowbreak 70,\allowbreak 85,\allowbreak 50)\,\mathrm{GHz}$，宏基站固定为 $200\,\mathrm{GHz}$；节点 $j$ 在任意连续时刻 $t'$ 按最早截止期优先规则\cite{liu1973scheduling}将全部算力 $F_j$ 独占分配给最紧迫就绪任务：
+\item 第二阶段目标节点先占式最早截止期优先计算推进：通信阶段完成后，任务释放至目标节点 $j\in\mathcal{U}\cup\{\mathrm{MBS}\}$ 的就绪计算集 $\mathcal{C}_j(t')$。五架无人机的机载计算频率依次为 $(75,\allowbreak 60,\allowbreak 70,\allowbreak 85,\allowbreak 50)\,\mathrm{GHz}$，宏基站固定为 $200\,\mathrm{GHz}$；节点 $j$ 在任意连续时刻 $t'$ 按最早截止期优先规则\cite{liu1973scheduling}在非空就绪集上令最紧迫任务 $n_j^*(t')=\arg\min_{n\in\mathcal{C}_j(t')}(d_n,\mathrm{uid}_n)$ 独占全部算力 $F_j$，就绪集为空时节点保持空闲：
 \begin{equation}
- n_j^*(t')=\mathop{\arg\min}_{n\in\mathcal C_j(t')}(d_n,\mathrm{uid}_n),\qquad
- f_n(t')=F_j\mathbb{I}\{n=n_j^*(t')\}.
+ f_n(t')=\begin{cases}
+ F_j\mathbb{I}\{n=n_j^*(t')\}, & \mathcal C_j(t')\neq\varnothing,\\
+ 0, & \mathcal C_j(t')=\varnothing.
+ \end{cases}
  \label{eq:ch5-edf}
 \end{equation}
 子区间内一旦出现任务传输完结或计算完结，仿真器立即在精确完成时刻切分事件并将剩余时长资源工作守恒地转授下一紧迫任务；凡到达 $t'=d_n$ 仍未完成计算的任务立即作为过期任务移除并计入当步过期计数 $\Delta E_t$。
@@ -69,7 +71,7 @@
 
 控制器部署于地面宏基站边缘控制服务器，以集中式控制面运行：在每个宏时隙起点，控制器汇聚五架无人机坐标、在途任务三阶段剩余工作量及 $460\,\mathrm{m}$ 感知域内待接纳任务摘要，单步上行状态摘要约 $3.2\,\mathrm{KB}$、下行分配与位移指令不足 $0.5\,\mathrm{KB}$，折合控制信令开销低于 $32\,\mathrm{kbps}$；同时通过因果历史到达统计器递推维护慢速历史均值 $\hat{\lambda}_{\mathrm{slow}}$、衰减因子分别为 $1-e^{-1/2}$ 与 $1-e^{-1/5}$ 的双指数平滑估计 $\hat{\lambda}_{\mathrm{fast2}},\hat{\lambda}_{\mathrm{fast5}}$ 以及三步滑窗均值 $\hat{\lambda}_{\mathrm{win3}}$，严格不读取未来真实到达流；一旦遭遇极端信令抖动或求解超时，机载侧可直接回退执行无需跨机协商的本地安全默认动作 $(k_{\mathrm{safe}},\mathbf{0})$。
 
-为与地面终端总数 $M=100$ 严格区分，本章统一以 $n$ 索引单个跨时隙计算任务，以 $m$ 索引五机联合运动候选槽位：设公开状态 $s$ 下的候选分配方案集为 $\mathcal{K}(s)$，基数满足 $K=|\mathcal{K}(s)|\leq 4$；候选五机联合位移集为 $\mathcal{D}_{\mathrm{mot}}(s)=\{1,\ldots,N_{\mathrm{mot}}\}$，基数满足 $N_{\mathrm{mot}}\in[4,8]$，联合候选动作为 $(k,m)\in\mathcal{K}(s)\times\mathcal{D}_{\mathrm{mot}}(s)$。实验设置三组由独立随机种子预先训练并全程冻结的上游候选提议与基础评分模型组 $g\in\{0,1,2\}$：每组包含一个 $19{,}713$ 参数的虚拟队列顺序前缀分配提议器，结合确定性队列启发式、贪心解码与两条温度采样去重生成至多 $K_0=3$ 个基础分配方案及先验 $p_a^{\mathrm{base}}(k\mid s)$；一个基于历史指数平滑需求权重与最近邻 Voronoi 分区的安全运动构造器，经全路径 $d_{\min}=200\,\mathrm{m}$ 连续线段防碰筛选生成 $N_{\mathrm{mot},0}\geq 4$ 个基础联合位移及条件先验 $p_m^{\mathrm{base}}(m\mid s,k)$，合成基础联合先验 $p^{\mathrm{base}}(k,m\mid s)=p_a^{\mathrm{base}}(k\mid s)p_m^{\mathrm{base}}(m\mid s,k)$；以及一个在公开队列状态三步回滚均值上离线拟合的 $27{,}584$ 参数双分支残差回归器，输出基础神经评分 $s_{km}^{\mathrm{neu}}$。在此冻结上游接口之上，控制器在每步提取表~\ref{tab:ch5-feature-spec} 所示的四组结构化特征张量，即 $14$ 维公共状态上下文 $\mathbf{c}(s)$、$14$ 维候选分配特征 $\mathbf{a}_k(s)$、$16$ 维候选运动特征 $\mathbf{m}_{km}(s)$ 以及 $34$ 维集中式价值网络输入 $\mathbf{x}_V(s)$，同时在候选空间内确定性注入以下三项领域安全与救援解析算子：
+为与地面终端总数 $M=100$ 严格区分，本章统一以 $n$ 索引单个跨时隙计算任务，以 $m$ 索引五机联合运动候选槽位：设公开状态 $s$ 下的候选分配方案集为 $\mathcal{K}(s)$，基数满足 $1\leq K(s)=|\mathcal{K}(s)|\leq 4$；候选五机联合位移集为 $\mathcal{D}_{\mathrm{mot}}(s)=\{1,\ldots,N_{\mathrm{mot}}(s)\}$，基数满足 $1\leq N_{\mathrm{mot}}(s)\leq 20$，联合候选动作为 $(k,m)\in\mathcal{K}(s)\times\mathcal{D}_{\mathrm{mot}}(s)$。实验设置三组由独立随机种子预先训练并全程冻结的上游候选提议与基础评分模型组 $g\in\{0,1,2\}$：每组包含一个 $19{,}713$ 参数的虚拟队列顺序前缀分配提议器，结合确定性队列启发式、贪心解码与两条温度采样去重生成基础分配集合 $\mathcal{K}_0(s)$（基数满足 $1\leq K_0(s)=|\mathcal{K}_0(s)|\leq 3$）及先验 $p_a^{\mathrm{base}}(k\mid s)$；一个基于历史指数平滑需求权重与最近邻 Voronoi 分区的安全运动构造器，经全路径 $d_{\min}=200\,\mathrm{m}$ 连续线段防碰筛选生成包含安全悬停在内的 $1\leq N_{\mathrm{mot},0}(s)\leq 16$ 个基础联合位移及条件先验 $p_m^{\mathrm{base}}(m\mid s,k)$，合成基础联合先验 $p^{\mathrm{base}}(k,m\mid s)=p_a^{\mathrm{base}}(k\mid s)p_m^{\mathrm{base}}(m\mid s,k)$；以及一个在公开队列状态三步回滚均值上离线拟合的 $27{,}584$ 参数双分支残差回归器，输出基础神经评分 $s_{km}^{\mathrm{neu}}$。在此冻结上游接口之上，控制器在每步提取表~\ref{tab:ch5-feature-spec} 所示的四组结构化特征张量，即 $14$ 维公共状态上下文 $\mathbf{c}(s)$、$14$ 维候选分配特征 $\mathbf{a}_k(s)$、$16$ 维候选运动特征 $\mathbf{m}_{km}(s)$ 以及 $34$ 维集中式价值网络输入 $\mathbf{x}_V(s)$，同时在候选空间内确定性注入以下三项领域安全与救援解析算子：
 
 \begin{table}[!htbp]
 \centering
@@ -90,18 +92,18 @@ $\mathbf x_V(s)$ & 价值网络输入 & $34$ & $14$ 维公共上下文 $\mathbf 
 
 \begin{enumerate}
 \item 级联安全分配候选 $k_{\mathrm{safe}}$：按剩余时限余量 $\tilde{d}_n=d_n-t$ 升序遍历待指派任务，在各可行节点上模拟插入最早截止期优先队列，按四元字典序键 $(\mathrm{tier},\allowbreak \Delta E_{\mathrm{cascade}},\allowbreak \tilde{\varsigma}_n^{\mathrm{done}},\allowbreak j)$ 择优——其中 $\mathrm{tier}=0$ 对应自身按时完成且零新增级联超时，$\mathrm{tier}=1$ 对应自身按时完成且新增级联超时最少，$\mathrm{tier}=2$ 则将不可行任务隔离至新增级联超时最少的轻载节点或宏基站。若 $k_{\mathrm{safe}}$ 未包含于基础列表中，则追加至 $\mathcal{K}(s)$ 并赋予 $0.08$ 先验概率质量，其余方案先验乘以 $0.92$ 归一化，使候选分配数满足 $K\leq 4$。
-\item 紧迫度加权空间救援扩展与救援算子 $R_{\mathrm{rescue}}(s,m)$：对感知域内待接纳任务集 $\mathcal{T}_{\mathrm{wait}}(s)$，记首步执行联合位移 $m$ 到达 $\mathbf{q}_{u,m}^{\mathrm{after}}=\mathbf{q}_u+\boldsymbol{\delta}_{u,m}$ 后、后续步按最大速率 $v_{\max}$ 直线趋近首次将该任务纳入 $R_c=100\,\mathrm{m}$ 覆盖所需的最少整数步数为 $k_n^{\mathrm{adm}}(m)=1+\big\lceil\max\big(0,\min_{u\in\mathcal{U}}\|\mathbf{w}_{\mathrm{ue}(n)}-\mathbf{q}_{u,m}^{\mathrm{after}}\|_2-R_c\big)/v_{\max}\big\rceil$，并记任务乐观通信加计算耗时下界为 $\underline{T}_n^{\mathrm{srv}}$，定义空间救援价值算子为：
+\item 紧迫度加权空间救援扩展与救援算子 $R_{\mathrm{rescue}}(s,m)$：对感知域内待接纳任务集 $\mathcal{T}_{\mathrm{wait}}(s)$，记首步执行联合位移 $m$ 到达 $\mathbf{q}_{u,m}^{\mathrm{after}}=\mathbf{q}_u+\boldsymbol{\delta}_{u,m}$ 后、后续步按单步最大位移 $v_{\max}\tau$ 直线趋近首次将该任务纳入 $R_c=100\,\mathrm{m}$ 覆盖所需的最少整数步数为 $k_n^{\mathrm{adm}}(m)=1+\big\lceil\max\big(0,\min_{u\in\mathcal{U}}\|\mathbf{w}_{\mathrm{ue}(n)}-\mathbf{q}_{u,m}^{\mathrm{after}}\|_2-R_c\big)/(v_{\max}\tau)\big\rceil$，并记任务乐观通信加计算耗时下界为 $\underline{T}_n^{\mathrm{srv}}$，定义空间救援价值算子为：
 \begin{equation}
  R_{\mathrm{rescue}}(s,m)=\sum_{n\in\mathcal{T}_{\mathrm{wait}}(s)}
- \frac{\mathbb{I}\big\{k_n^{\mathrm{adm}}(m)+\underline{T}_n^{\mathrm{srv}}\leq \tilde{d}_n\big\}}
- {k_n^{\mathrm{adm}}(m)\cdot\max(\tilde{d}_n,0.1)}.
+ \frac{\mathbb{I}\big\{k_n^{\mathrm{adm}}(m)\tau+\underline{T}_n^{\mathrm{srv}}\leq \tilde{d}_n\big\}}
+ {k_n^{\mathrm{adm}}(m)\cdot\max(\tilde{d}_n,0.1\,\mathrm{s})}.
  \label{eq:ch5-rescue-value}
 \end{equation}
-控制器沿指向紧迫未覆盖需求的方向按 $\{1,0.5,0.25\}$ 步长缩并搜索满足全路径 $200\,\mathrm{m}$ 安全间距且 $R_{\mathrm{rescue}}(s,m)>R_{\mathrm{rescue}}(s,\mathrm{hover})+10^{-6}$ 的单机与五机合成位移，追加至多 $4$ 个去重救援动作并合计赋予 $0.08$ 条件运动先验质量，使候选运动数满足 $N_{\mathrm{mot}}\in[4,8]$。
-\item 规范化活跃队列拥塞压力 $P(s)$ 与解析未来到达评估：计算各节点在基础分配方案 $k$ 下的最紧迫任务饱和度并按基础分配先验加权，定义活跃队列拥塞压力为（当 $\mathcal{T}_j^{(k)}=\varnothing$ 时对应节点项取 $0$）：
+控制器沿指向紧迫未覆盖需求的方向按 $\{1,0.5,0.25\}$ 步长缩并搜索满足全路径 $200\,\mathrm{m}$ 安全间距且 $R_{\mathrm{rescue}}(s,m)>R_{\mathrm{rescue}}(s,\mathrm{hover})+10^{-6}$ 的单机与五机合成位移，追加至多 $4$ 个去重救援动作并合计赋予 $0.08$ 条件运动先验质量，使总候选运动数满足 $N_{\mathrm{mot}}(s)\leq 20$。
+\item 规范化活跃队列拥塞压力 $P(s)$ 与解析未来到达评估：计算各节点在基础分配方案 $k\in\mathcal{K}_0(s)$ 下的最紧迫任务饱和度并按基础分配先验加权，定义活跃队列拥塞压力为（当 $\mathcal{T}_j^{(k)}=\varnothing$ 时对应节点项取 $0$）：
 \begin{equation}
- P(s)=\sum_{k=1}^{K_0}p_a^{\mathrm{base}}(k\mid s)\max_{j\in\mathcal{U}\cup\{\mathrm{MBS}\}}\max_{n\in\mathcal{T}_j^{(k)}}
- \frac{\sum_{n'\in\mathcal{T}_j^{(k)}:\,\tilde{d}_{n'}\leq \tilde{d}_n}c_{n'}^{\mathrm{rem}}/F_j}{\max(\tilde{d}_n,10^{-6})}.
+ P(s)=\sum_{k\in\mathcal{K}_0(s)}p_a^{\mathrm{base}}(k\mid s)\max_{j\in\mathcal{U}\cup\{\mathrm{MBS}\}}\max_{n\in\mathcal{T}_j^{(k)}}
+ \frac{\sum_{n'\in\mathcal{T}_j^{(k)}:\,\tilde{d}_{n'}\leq \tilde{d}_n}c_{n'}^{\mathrm{rem}}/F_j}{\max(\tilde{d}_n,10^{-6}\,\mathrm{s})}.
  \label{eq:ch5-congestion-pressure}
 \end{equation}
 当 $P(s)>0.85$ 或 $\hat{\lambda}_{\mathrm{win3}}(s)>\allowbreak 25.0\,\mathrm{tasks/s}$ 时触发拥塞门控指示 $\mathbb{I}\{\mathrm{congested}\}=1$。进一步记位移 $m$ 终点处无人机 $u$ 覆盖内终端的空间权重占比为 $\tilde{w}_{u,m}$、两步预测到达数为 $\hat{a}_{u,m}=2\hat{\lambda}_{\mathrm{win3}}(s)\tilde{w}_{u,m}$，结合计入终点新覆盖等待任务后的节点归一化计算负载 $\ell_{k,m,u}$，解析估算方案 $k$ 下未来两步可服务量 $\widehat{S}_{km}^{\mathrm{fut}}=\allowbreak\sum_{u=1}^N\allowbreak\min\big(\hat{a}_{u,m},\allowbreak\max(0,\allowbreak(1.05-\ell_{k,m,u})/0.38)\big)$ 与未来溢出量 $\widehat{O}_{km}^{\mathrm{fut}}=\allowbreak\sum_{u=1}^N\allowbreak\max\big(0,\allowbreak\hat{a}_{u,m}-\allowbreak\max(0,\allowbreak(1.05-\ell_{k,m,u})/0.38)\big)$；表~\ref{tab:ch5-feature-spec} 中的运动特征通道取方案 $k$ 与安全方案 $k_{\mathrm{safe}}$ 上述估算值的等权平均。
@@ -129,8 +131,8 @@ $\mathbf x_V(s)$ & 价值网络输入 & $34$ & $14$ 维公共上下文 $\mathbf 
  \end{cases}
  \label{eq:ch5-release-time-stage1}
 \end{equation}
-式中，$\Delta\tilde{\varsigma}_{n,u_n,j}^{\mathrm{tr}}$ 为跨节点转发耗时增量，失联大时延常数取 $T_{\mathrm{lost}}=10.0\,\mathrm{s}$，已在目标 CPU 队列中的任务取 $\tilde{\varsigma}_{n,j}^{\mathrm{rel}}=0$。若 $\tilde{\varsigma}_{n,j}^{\mathrm{rel}}\geq \tilde{d}_n$ 则直接计入通信阶段溢出；否则在 $j\neq u_n$ 且存在跨节点传输时更新 $\varsigma_{\mathrm{free}}^{\mathrm{inter/bh}}\leftarrow\max\big(\varsigma_{\mathrm{free}}^{\mathrm{inter/bh}},\tilde{\varsigma}_{n,j}^{\mathrm{rel}}\big)$，并将任务送入节点 $j$ 的待计算集。
-\item 第二阶段目标节点就绪集先占式最早截止期优先计算推进：在每个执行节点 $j$ 上维护相对时刻 $\varsigma\geq 0$ 下已释放且未过期的就绪集 $\tilde{\mathcal{C}}_j(\varsigma)=\{n:\tilde{\varsigma}_{n,j}^{\mathrm{rel}}\leq\varsigma,\ c_n^{\mathrm{rem}}(\varsigma)>0,\ \varsigma<\tilde{d}_n\}$。在由任务完成、过期或新任务释放抢占触发的相邻事件时刻 $\varsigma_e<\varsigma_{e+1}$ 之间，令最紧迫就绪任务 $n_j^*(\varsigma_e)=\arg\min_{n\in\tilde{\mathcal{C}}_j(\varsigma_e)}(\tilde{d}_n,\mathrm{uid}_n)$ 以全额算力 $F_j$ 独占推进剩余计算周期：
+式中，$\Delta\tilde{\varsigma}_{n,u_n,j}^{\mathrm{tr}}$ 为跨节点转发耗时增量，失联大时延常数取 $T_{\mathrm{lost}}=10.0\,\mathrm{s}$，已在目标 CPU 队列中的任务取 $\tilde{\varsigma}_{n,j}^{\mathrm{rel}}=0$。若 $\tilde{\varsigma}_{n,j}^{\mathrm{rel}}\geq \tilde{d}_n$ 则直接计入通信阶段溢出；否则在 $j\neq u_n$ 且存在跨节点传输时更新 $\varsigma_{\mathrm{free}}^{\mathrm{inter/bh}}\leftarrow\max\big(\varsigma_{\mathrm{free}}^{\mathrm{inter/bh}},\tilde{\varsigma}_{n,j}^{\mathrm{rel}}\big)$，并将任务送入节点 $j$ 的待计算集。为保持单遍递推的低开销，第一阶段对预计在通信完成前即超期（$\tilde{\varsigma}_n^{\mathrm{up}}\geq\tilde{d}_n$ 或 $\tilde{\varsigma}_{n,j}^{\mathrm{rel}}\geq\tilde{d}_n$）的任务作乐观信道简化，不计入其超期前的残余信道占用，而将精确工作守恒推进交由第二阶段与真实离散事件仿真器完成。
+\item 第二阶段目标节点就绪集先占式最早截止期优先计算推进：在每个执行节点 $j$ 上维护相对时刻 $\varsigma\geq 0$ 下已释放且未过期的就绪集 $\tilde{\mathcal{C}}_j(\varsigma)=\{n:\tilde{\varsigma}_{n,j}^{\mathrm{rel}}\leq\varsigma,\ c_n^{\mathrm{rem}}(\varsigma)>0,\ \varsigma<\tilde{d}_n\}$。在由任务完成、过期或新任务释放抢占触发的相邻事件时刻 $\varsigma_e<\varsigma_{e+1}$ 之间，若 $\tilde{\mathcal{C}}_j(\varsigma_e)=\varnothing$ 则节点空闲并直接推进至下一释放或截止事件时刻；若 $\tilde{\mathcal{C}}_j(\varsigma_e)\neq\varnothing$，则令最紧迫就绪任务 $n_j^*(\varsigma_e)=\arg\min_{n\in\tilde{\mathcal{C}}_j(\varsigma_e)}(\tilde{d}_n,\mathrm{uid}_n)$ 以全额算力 $F_j$ 独占推进剩余计算周期：
 \begin{equation}
  c_n^{\mathrm{rem}}(\varsigma_{e+1})=c_n^{\mathrm{rem}}(\varsigma_e)-F_j(\varsigma_{e+1}-\varsigma_e)\mathbb{I}\{n=n_j^*(\varsigma_e)\},
  \label{eq:ch5-release-time-stage2}
@@ -197,7 +199,7 @@ $\mathbf x_V(s)$ & 价值网络输入 & $34$ & $14$ 维公共上下文 $\mathbf 
 
 \subsection{多步规划教师与两轮数据聚合蒸馏}
 
-借鉴引导策略搜索生成示范轨迹\cite{levine2013guided}与策略蒸馏拟合教师分布\cite{rusu2015distillation}的思想，本节构造基于三步队列推演的离线规划教师以克服冷启动长视距探索瓶颈。首先，对候选集中的每个联合候选 $(k,m)$，从当前状态 $s$ 克隆离散事件队列仿真器并在不注入未来新到达的条件下执行三步确定性推演：首步执行 $(k,m)$，后两步执行级联安全分配 $k_{\mathrm{safe}}$ 与悬停动作，记录三步累计完成数 $\Delta S_{\mathrm{det}}^{(3)}$ 及窗口末未完成已接纳任务数 $U_{\mathrm{det}}^{(3)}=\max(A_{\mathrm{det}}^{(3)}-S_{\mathrm{det}}^{(3)},0)$。记零均值中心化后的上游基础神经评分为 $\tilde{s}_{km}^{\mathrm{neu}}=s_{km}^{\mathrm{neu}}-\bar{s}^{\mathrm{neu}}$，设未来到达收益与溢出惩罚权重 $(w_{\mathrm{suc}}(s),w_{\mathrm{over}}(s))$ 在拥塞门控触发时取 $(0.20,0.55)$、非拥塞时取 $(0.45,0.25)$，结合解析未来两步到达评估定义同时用于驱动后文在线规划基线的摊销规划评分为：
+借鉴引导策略搜索生成示范轨迹\cite{levine2013guided}与策略蒸馏拟合教师分布\cite{rusu2015distillation}的思想，本节构造基于三步队列推演的离线规划教师以克服冷启动长视距探索瓶颈。首先，对候选集中的每个联合候选 $(k,m)$，从当前状态 $s$ 克隆离散事件队列仿真器并在不注入未来新到达的条件下执行三步确定性推演：首步执行 $(k,m)$，后两步执行级联安全分配 $k_{\mathrm{safe}}$ 与悬停动作，记录三步累计按时完成数 $\Delta S_{\mathrm{det}}^{(3)}$，并记克隆窗口总已接纳任务数（含克隆起点在途已接纳任务与三步内新接纳任务）为 $A_{\mathrm{det}}^{(3)}$，定义三步窗口累计已接纳未达标任务数为 $U_{\mathrm{det}}^{(3)}=\max(A_{\mathrm{det}}^{(3)}-\Delta S_{\mathrm{det}}^{(3)},0)$（等价于窗口内已接纳超期任务数与窗口末在途残留任务数之和，使中途超期任务与期末积压任务均受约束）。记零均值中心化后的上游基础神经评分为 $\tilde{s}_{km}^{\mathrm{neu}}=s_{km}^{\mathrm{neu}}-\bar{s}^{\mathrm{neu}}$，设未来到达收益与溢出惩罚权重 $(w_{\mathrm{suc}}(s),w_{\mathrm{over}}(s))$ 在拥塞门控触发时取 $(0.20,0.55)$、非拥塞时取 $(0.45,0.25)$，结合解析未来两步到达评估定义同时用于驱动后文在线规划基线的摊销规划评分为：
 \begin{equation}
  Q_{\mathrm{amort}}(s,k,m)=\operatorname{round}_{0.1}\!\begin{cases}
  \begin{aligned}[b]
@@ -248,7 +250,7 @@ $\mathbf x_V(s)$ & 价值网络输入 & $34$ & $14$ 维公共上下文 $\mathbf 
 \begin{equation}
  \Phi=0.65\widehat C-0.65\widehat O
  -0.35\sum_{u=1}^{5}[\ell_u-1]_+^2,\qquad
- \ell_u=\sum_{n\,\mathrm{assigned\ to}\,u}\frac{c_n^{\mathrm{rem}}}{F_u}.
+ \ell_u=\frac{1}{\tau}\sum_{n\,\mathrm{assigned\ to}\,u}\frac{c_n^{\mathrm{rem}}}{F_u}.
  \label{eq:ch5-potential}
 \end{equation}
 尚未指派目标的已接纳任务与虚拟接纳任务均按来源无人机本地执行估算，队列为空时取 $\Phi=0$。由于式~\eqref{eq:ch5-real-reward} 的步内队列疏导差分不乘折扣因子 $\gamma$ 且步前步后任务集合随空间接纳变化，不同于经典折扣势函数塑形 $\gamma\Phi(s_{t+1})-\Phi(s_t)$\cite{ng1999policy}，其对端到端截止期满足率的实际增益由独立确认集盲测检验。
@@ -267,13 +269,13 @@ $\mathbf x_V(s)$ & 价值网络输入 & $34$ & $14$ 维公共上下文 $\mathbf 
 
 单步交互轨迹在同一排队状态 $s_t$ 下仅执行单一动作，难以直接横向对比多个候选联合动作的多步排队后果。不同于仅依托集中式价值网络对单步动作求边缘基线的反事实多智能体方法\cite{foerster2018counterfactual}，本章在蒸馏暖启动微调期间每隔 $4$ 个活跃宏步从旧策略构建至多 $4$ 个去重候选动作组成的反事实候选集 $\mathcal{B}_t$，由当步真实执行动作、旧策略概率最高的三个候选动作及不足四项时补抽的一个随机候选并集构成。对每个候选动作 $(k,m)\in\mathcal{B}_t$，从同一状态 $s_t$ 克隆离散事件队列仿真器，首步执行 $(k,m)$、后两步执行级联安全分配 $k_{\mathrm{safe}}$ 与悬停动作，并向同一状态下的全部候选分支注入由因果滑窗估计 $\hat{\lambda}_{\mathrm{win3}}(s_t)$ 生成的同一预测到达流，形成共同随机数配对推演\cite{kleijnen1988analyzing}。
 
-记克隆分支三步内累计新增按时完成、过期与断链计数分别为 $\Delta S^{(3)}$、$\Delta E^{(3)}$ 与 $\Delta D^{(3)}$，窗口末累计已接纳未完结任务数为 $U^{(3)}=\max(A^{(3)}-S^{(3)},0)$，定义短视界反事实评分为：
+记克隆分支三步内累计新增按时完成、过期与断链计数分别为 $\Delta S^{(3)}$、$\Delta E^{(3)}$ 与 $\Delta D^{(3)}$，克隆窗口总已接纳任务数（含起点在途与三步新增接纳）为 $A^{(3)}$，三步窗口累计已接纳未达标任务数为 $U^{(3)}=\max(A^{(3)}-\Delta S^{(3)},0)$，定义短视界反事实评分为：
 \begin{equation}
  Q_{\mathrm{cf}}(s,k,m)=\Delta S^{(3)}-0.65\Delta E^{(3)}-0.05\Delta D^{(3)}
  -\eta_{\mathrm{pen}}(s)U^{(3)}+\zeta(s)R_{\mathrm{rescue}}(s,m).
  \label{eq:ch5-cf-score}
 \end{equation}
-式中，门控系数 $(\eta_{\mathrm{pen}}(s),\zeta(s))$ 在 $P(s)>0.85$ 或 $\hat{\lambda}_{\mathrm{win3}}(s)>25.0\,\mathrm{tasks/s}$ 的拥塞状态下取 $(0.45,0)$ 以抑制积压溢出，非拥塞状态下取 $(0.15,0.25)$ 以兼顾待接纳需求救援；窗口末端未完结计数 $U^{(3)}$ 对饱和期盲目扩招施加适度保守约束。在此基础上，借鉴组相对策略优化的组内归一化思想\cite{shao2024deepseekmath}，构造反事实组相对优势：
+式中，门控系数 $(\eta_{\mathrm{pen}}(s),\zeta(s))$ 在 $P(s)>0.85$ 或 $\hat{\lambda}_{\mathrm{win3}}(s)>25.0\,\mathrm{tasks/s}$ 的拥塞状态下取 $(0.45,0)$ 以抑制积压溢出，非拥塞状态下取 $(0.15,0.25)$ 以兼顾待接纳需求救援；累计已接纳未达标计数 $U^{(3)}$（涵盖窗口内已接纳超期与窗口末在途残留任务）对饱和期盲目扩招施加适度保守约束。在此基础上，借鉴组相对策略优化的组内归一化思想\cite{shao2024deepseekmath}，构造反事实组相对优势：
 \begin{equation}
  \widehat A_{\mathrm{cf}}(s,b)=\operatorname{clip}\left(
  \frac{Q_{\mathrm{cf}}(s,b)-\overline Q_{\mathcal B_t}}
@@ -283,16 +285,17 @@ $\mathbf x_V(s)$ & 价值网络输入 & $34$ & $14$ 维公共上下文 $\mathbf 
 当组内标准差低于 $10^{-6}$ 时跳过该辅助组。关于共同随机数下组中心化差分消除外生到达波动的性质，可归纳为如下定理：
 
 \begin{theorem}
-设给定公开排队状态 $s_t$ 及与预测到达随机流 $\xi_t$ 条件独立的非退化候选集 $\mathcal{B}_t$（$|\mathcal{B}_t|\geq 2$），任意候选联合动作 $b\in\mathcal{B}_t$ 的三步反事实评分可分解为 $Q_{\mathrm{cf}}(s_t,b;\xi_t)=\mu(s_t,b)+\zeta_{\mathrm{com}}(s_t,\xi_t)+\varepsilon(s_t,b,\xi_t)$。式中，$\zeta_{\mathrm{com}}(s_t,\xi_t)$ 为仅依赖同源到达流 $\xi_t$ 而与候选动作 $b$ 无关的公共到达波动项，条件方差满足 $\sigma_{\mathrm{com}}^2(s_t)=\operatorname{Var}_{\xi_t}[\zeta_{\mathrm{com}}(s_t,\xi_t)\mid s_t]>0$；$\varepsilon(s_t,b,\xi_t)$ 为条件零均值动作交互残差项。在全体 $b\in\mathcal{B}_t$ 共享同一 $\xi_t$ 的共同随机数机制下：
+设给定公开排队状态 $s_t$ 及与预测到达随机流 $\xi_t$ 条件独立的非退化候选集实现 $\mathcal{B}_t$（$|\mathcal{B}_t|\geq 2$），任意候选联合动作 $b\in\mathcal{B}_t$ 的三步反事实评分可分解为 $Q_{\mathrm{cf}}(s_t,b;\xi_t)=\mu(s_t,b)+\zeta_{\mathrm{com}}(s_t,\xi_t)+\varepsilon(s_t,b,\xi_t)$。式中，$\zeta_{\mathrm{com}}(s_t,\xi_t)$ 为仅依赖同源到达流 $\xi_t$ 而与候选动作 $b$ 无关的公共到达波动项，给定 $(s_t,\mathcal{B}_t)$ 的条件方差满足 $\sigma_{\mathrm{com}}^2(s_t)=\operatorname{Var}_{\xi_t}[\zeta_{\mathrm{com}}(s_t,\xi_t)\mid s_t,\mathcal{B}_t]>0$；$\varepsilon(s_t,b,\xi_t)$ 为给定 $(s_t,\mathcal{B}_t)$ 下的条件零均值动作交互残差项。在全体 $b\in\mathcal{B}_t$ 共享同一 $\xi_t$ 的共同随机数机制下：
 \begin{enumerate}
-\item 组均值 $\overline{Q}_{\mathcal{B}_t}(\xi_t)=|\mathcal{B}_t|^{-1}\sum_{b'\in\mathcal{B}_t}Q_{\mathrm{cf}}(s_t,b';\xi_t)$ 严格消去公共到达波动项 $\zeta_{\mathrm{com}}(s_t,\xi_t)$，使组中心化差分满足 $Q_{\mathrm{cf}}(s_t,b;\xi_t)-\overline{Q}_{\mathcal{B}_t}(\xi_t)=\allowbreak\big(\mu(s_t,b)-\bar{\mu}_{\mathcal{B}_t}\big)+\allowbreak\tilde{\varepsilon}_{\mathcal{B}_t}(s_t,b,\xi_t)$，其中 $\tilde{\varepsilon}_{\mathcal{B}_t}(s_t,b,\xi_t)=\allowbreak\varepsilon(s_t,b,\xi_t)-\bar{\varepsilon}_{\mathcal{B}_t}(\xi_t)$；若 $\zeta_{\mathrm{com}}$ 与各候选残差条件不相关且组内残差互不相关、同方差为 $\sigma_\varepsilon^2(s_t)$，则条件方差净削减量恒满足：
+\item 减去组均值 $\overline{Q}_{\mathcal{B}_t}(\xi_t)=|\mathcal{B}_t|^{-1}\sum_{b'\in\mathcal{B}_t}Q_{\mathrm{cf}}(s_t,b';\xi_t)$ 所得的组中心化差分满足 $Q_{\mathrm{cf}}(s_t,b;\xi_t)-\overline{Q}_{\mathcal{B}_t}(\xi_t)=\allowbreak\big(\mu(s_t,b)-\bar{\mu}_{\mathcal{B}_t}\big)+\allowbreak\tilde{\varepsilon}_{\mathcal{B}_t}(s_t,b,\xi_t)$，其中 $\tilde{\varepsilon}_{\mathcal{B}_t}(s_t,b,\xi_t)=\allowbreak\varepsilon(s_t,b,\xi_t)-\bar{\varepsilon}_{\mathcal{B}_t}(\xi_t)$，公共到达波动项 $\zeta_{\mathrm{com}}(s_t,\xi_t)$ 在组中心化差分与组内经验标准差中均严格对消；若给定 $(s_t,\mathcal{B}_t)$ 时 $\zeta_{\mathrm{com}}$ 与各候选残差条件不相关且组内残差互不相关、同方差为 $\sigma_\varepsilon^2(s_t)$，则未缩放中心化评分关于 $\xi_t$ 的条件方差净削减量恒满足：
 \[
 \begin{aligned}
-    \operatorname{Var}_{\xi_t}\!\big(Q_{\mathrm{cf}}(s_t,b;\xi_t)\mid s_t\big)&-\operatorname{Var}_{\xi_t}\!\big(Q_{\mathrm{cf}}(s_t,b;\xi_t)-\overline{Q}_{\mathcal{B}_t}(\xi_t)\mid s_t\big) \\
-    &=\sigma_{\mathrm{com}}^2(s_t)+\frac{\sigma_\varepsilon^2(s_t)}{|\mathcal{B}_t|}\geq\sigma_{\mathrm{com}}^2(s_t);
+    &\operatorname{Var}_{\xi_t}\!\big(Q_{\mathrm{cf}}(s_t,b;\xi_t)\mid s_t,\mathcal{B}_t\big) \\
+    &\quad-\operatorname{Var}_{\xi_t}\!\big(Q_{\mathrm{cf}}(s_t,b;\xi_t)-\overline{Q}_{\mathcal{B}_t}(\xi_t)\mid s_t,\mathcal{B}_t\big)
+    =\sigma_{\mathrm{com}}^2(s_t)+\frac{\sigma_\varepsilon^2(s_t)}{|\mathcal{B}_t|}\geq\sigma_{\mathrm{com}}^2(s_t);
 \end{aligned}
 \]
-\item 对任意仅依赖 $(s_t,\xi_t)$ 而与当前采样动作 $b$ 无关的状态基线 $b_{\mathrm{base}}(s_t,\xi_t)$，策略对数似然梯度乘以该基线的条件期望恒为零：
+\item 对任意仅依赖 $(s_t,\xi_t)$ 而与当前采样动作 $b$ 无关的状态基线 $b_{\mathrm{base}}(s_t,\xi_t)$，在策略分布下对数似然梯度乘以该基线的条件期望恒为零：
 \[
     \mathbb{E}_{b\sim\pi_\theta(\cdot\mid s_t)}\!\Big[b_{\mathrm{base}}(s_t,\xi_t)\nabla_\theta\log\pi_\theta(b\mid s_t)\,\Big|\,s_t,\xi_t\Big]=\mathbf{0}.
 \]
@@ -300,13 +303,13 @@ $\mathbf x_V(s)$ & 价值网络输入 & $34$ & $14$ 维公共上下文 $\mathbf 
 \end{theorem}
 
 \begin{proof}
-（1）在共同随机数下，$\zeta_{\mathrm{com}}(s_t,\xi_t)$ 对全部 $b'\in\mathcal{B}_t$ 取同一实现值，故组算术平均满足 $\overline{Q}_{\mathcal{B}_t}(\xi_t)=\bar{\mu}_{\mathcal{B}_t}+\zeta_{\mathrm{com}}(s_t,\xi_t)+\bar{\varepsilon}_{\mathcal{B}_t}(\xi_t)$，与 $Q_{\mathrm{cf}}(s_t,b;\xi_t)$ 相减立得公共项 $\zeta_{\mathrm{com}}(s_t,\xi_t)$ 严格对消。在条件不相关且同方差 $\sigma_\varepsilon^2(s_t)$ 下，未中心化评分的条件方差为 $\sigma_{\mathrm{com}}^2(s_t)+\sigma_\varepsilon^2(s_t)$；同时将中心化残差拆分为自身项与其余 $|\mathcal{B}_t|-1$ 项求方差可得：
+（1）在共同随机数下，$\zeta_{\mathrm{com}}(s_t,\xi_t)$ 对全部 $b'\in\mathcal{B}_t$ 取同一实现值，故组算术平均满足 $\overline{Q}_{\mathcal{B}_t}(\xi_t)=\bar{\mu}_{\mathcal{B}_t}+\zeta_{\mathrm{com}}(s_t,\xi_t)+\bar{\varepsilon}_{\mathcal{B}_t}(\xi_t)$；用 $Q_{\mathrm{cf}}(s_t,b;\xi_t)$ 减去该组均值后，公共项 $\zeta_{\mathrm{com}}(s_t,\xi_t)$ 在分子中心化差分与式~\eqref{eq:ch5-cf-adv} 分母组内标准差中均精确抵消。给定 $(s_t,\mathcal{B}_t)$ 且残差条件不相关、同方差为 $\sigma_\varepsilon^2(s_t)$ 时，未中心化评分的条件方差为 $\sigma_{\mathrm{com}}^2(s_t)+\sigma_\varepsilon^2(s_t)$；将中心化残差拆分为自身项与其余 $|\mathcal{B}_t|-1$ 项求条件方差可得：
 \[
-    \operatorname{Var}_{\xi_t}\!\big(\tilde{\varepsilon}_{\mathcal{B}_t}(s_t,b,\xi_t)\mid s_t\big)
+    \operatorname{Var}_{\xi_t}\!\big(\tilde{\varepsilon}_{\mathcal{B}_t}(s_t,b,\xi_t)\mid s_t,\mathcal{B}_t\big)
     =\left[\left(1-\frac{1}{|\mathcal{B}_t|}\right)^2+\frac{|\mathcal{B}_t|-1}{|\mathcal{B}_t|^2}\right]\sigma_\varepsilon^2(s_t)
     =\frac{|\mathcal{B}_t|-1}{|\mathcal{B}_t|}\sigma_\varepsilon^2(s_t),
 \]
-用未中心化方差减去上式即得净削减量 $\sigma_{\mathrm{com}}^2(s_t)+|\mathcal{B}_t|^{-1}\sigma_\varepsilon^2(s_t)$。（2）因有限候选集上 $\pi_\theta(b\mid s_t)>0$ 且 $b_{\mathrm{base}}(s_t,\xi_t)$ 与求和下标 $b$ 无关，提取公因式并交换有限求和与梯度算子即有 $b_{\mathrm{base}}(s_t,\xi_t)\sum_b\pi_\theta(b\mid s_t)\nabla_\theta\log\pi_\theta(b\mid s_t)=b_{\mathrm{base}}(s_t,\xi_t)\nabla_\theta\sum_b\pi_\theta(b\mid s_t)=\mathbf{0}$。至此，定理 5.4.1 证毕。
+用未中心化条件方差减去上式即得标准差缩放与裁剪前的净削减量 $\sigma_{\mathrm{com}}^2(s_t)+|\mathcal{B}_t|^{-1}\sigma_\varepsilon^2(s_t)$。（2）因有限候选集上 $\pi_\theta(b\mid s_t)>0$ 且 $b_{\mathrm{base}}(s_t,\xi_t)$ 与求和下标 $b$ 无关，提取公因式并交换有限求和与梯度算子即有 $b_{\mathrm{base}}(s_t,\xi_t)\sum_b\pi_\theta(b\mid s_t)\nabla_\theta\log\pi_\theta(b\mid s_t)=b_{\mathrm{base}}(s_t,\xi_t)\nabla_\theta\sum_b\pi_\theta(b\mid s_t)=\mathbf{0}$。至此，定理 5.4.1 证毕。
 \end{proof}
 
 由定理 5.4.1 可知，共享预测到达流配合组内中心化能够有效剥离突发流量强度波动带来的公共加性噪声，突出同一排队状态下不同候选动作之间的净质量差异。图~\ref{fig:ch5-crn-tree} 完整展示了由两轮离线规划蒸馏、真实双流交互与共同随机数反事实组辅助协同微调以及双模式在线执行构成的三阶段控制架构。
@@ -325,7 +328,7 @@ $\mathbf x_V(s)$ & 价值网络输入 & $34$ & $14$ 维公共上下文 $\mathbf 
  \mathcal{L}_{\mathrm{actor}}(\theta;s,b,A)=\ell_{\mathrm{clip}}(s,b,A)-\beta_H H\big(\pi_\theta(\cdot\mid s)\big)+\beta_{\mathrm{KL}}D_{\mathrm{KL}}\big(\pi_{\mathrm{ref}}(\cdot\mid s)\,\|\,\pi_\theta(\cdot\mid s)\big),
  \label{eq:ch5-ppo}
 \end{equation}
-并叠加 $10^{-5}$ 的策略参数 L2 正则与阈值 $5.0$ 的梯度范数裁剪。在暖启动微调中，参考策略 $\pi_{\mathrm{ref}}$ 全程冻结为初始蒸馏学生作为静态先验锚点，防止闭环微调遗忘离线规划知识；在冷启动训练中，$\pi_{\mathrm{ref}}$ 则取上一轮更新完毕的策略快照作为滑动锚点。由于候选集 $\mathcal{B}_t$ 包含确定性高概率候选，反事实分支在此充当低方差短视界模型辅助优化信号，其独立净收益将在 5.5.2 节通过固定其余全部超参数的受控开关消融定量核验。冷启动与暖启动微调的超参数对照见表~\ref{tab:ch5-dynamic-hyper}，整体两阶段训练流程见算法~\ref{alg:ch5-dynamic-training}。
+并叠加 $10^{-5}$ 的策略参数 L2 正则与阈值 $5.0$ 的梯度范数裁剪。在暖启动微调中，参考策略 $\pi_{\mathrm{ref}}$ 全程冻结为初始蒸馏学生作为静态先验锚点，防止闭环微调遗忘离线规划知识；在冷启动训练中，$\pi_{\mathrm{ref}}$ 则取上一轮更新完毕的策略快照作为滑动锚点。由于候选集 $\mathcal{B}_t$ 由当步真实动作、确定性高概率候选与补抽候选并集构成而非按 $\pi_{\mathrm{old}}(\cdot\mid s_t)$ 独立同分布采样，反事实样本上的概率比 $\rho_\theta(s,b)$ 仅充当限制单步策略更新幅度的近端信任域比率而非无偏重要性采样权重，使反事实分支构成有偏但低方差的短视界模型辅助代理目标；其独立净收益将在 5.5.2 节通过固定其余全部超参数的受控开关消融定量核验。冷启动与暖启动微调的超参数对照见表~\ref{tab:ch5-dynamic-hyper}，整体两阶段训练流程见算法~\ref{alg:ch5-dynamic-training}。
 
 \begin{table}[!htbp]
 \centering
@@ -382,13 +385,13 @@ KL 系数 $\beta_{\mathrm{KL}}$ & $0.015$ & $0.015$ \\
  \end{aligned}
  \label{eq:ch5-entropy-calibration}
 \end{equation}
-因校准指数满足 $\alpha_{\mathrm{cal}}(s)\in[0.25,1.0]>0$，正实数域严格递增幂映射与正常数归一化分母 $Z_{\alpha_{\mathrm{cal}}}=\sum_{k',m'}p(k',m')^{\alpha_{\mathrm{cal}}(s)}$ 严格保持非并列候选的概率排序不变，即 $p(b_1)>p(b_2)\iff\widetilde{p}(b_1)>\widetilde{p}(b_2)$。筛选 $\widetilde{p}(k,m)$ 最高的至多 $K_{\mathrm{mpc}}=6$ 个联合候选，从当前状态克隆离散事件队列仿真器并注入两步同源预测到达流，首步执行候选 $(k,m)$、后两步执行级联安全分配 $k_{\mathrm{safe}}$ 与悬停动作；记克隆分支三步累计按时完成数为 $S^{(3)}=\Delta S^{(3)}$，定义在线滚动综合评分为：
+因校准指数满足 $\alpha_{\mathrm{cal}}(s)\in[0.25,1.0]>0$，正实数域严格递增幂映射与正常数归一化分母 $Z_{\alpha_{\mathrm{cal}}}=\sum_{k',m'}p(k',m')^{\alpha_{\mathrm{cal}}(s)}$ 严格保持非并列候选的概率排序不变，即 $p(b_1)>p(b_2)\iff\widetilde{p}(b_1)>\widetilde{p}(b_2)$。筛选 $\widetilde{p}(k,m)$ 最高的至多 $K_{\mathrm{mpc}}=6$ 个联合候选，从当前状态克隆离散事件队列仿真器并注入两步同源预测到达流，首步执行候选 $(k,m)$、后两步执行级联安全分配 $k_{\mathrm{safe}}$ 与悬停动作；记克隆分支三步累计按时完成数为 $S^{(3)}=\Delta S^{(3)}$、累计已接纳未达标任务数为 $U^{(3)}=\max(A^{(3)}-S^{(3)},0)$，定义在线滚动综合评分为：
 \begin{equation}
  J(s,k,m)=S^{(3)}-\eta_{\mathrm{pen}}(s)U^{(3)}+\zeta(s)R_{\mathrm{rescue}}(s,m)
  +0.65\log\widetilde p(k,m).
  \label{eq:ch5-mpc-score}
 \end{equation}
-将式~\eqref{eq:ch5-entropy-calibration} 取对数代入式~\eqref{eq:ch5-mpc-score} 可知，除去不影响同状态排序的常数项 $-\log Z_{\alpha_{\mathrm{cal}}}$ 后，对数先验项等效为 $0.65\alpha_{\mathrm{cal}}(s)\log p(k,m)$，等效权重随策略熵在 $[0.1625,0.65]$ 内自适应调节：当策略分布低熵尖锐即 $H(p)<1.85$ 时自动下调先验权重，防止过信离线先验而掩盖在线队列推演揭示的即时拥塞差异。综合评分按 $0.01$ 步长量化后选取最大值，并列时按 $\widetilde{p}$ 加权抽样，仅执行首步动作并在下一宏步滚动重规划。
+将式~\eqref{eq:ch5-entropy-calibration} 取对数代入式~\eqref{eq:ch5-mpc-score} 可知，在 $0.01$ 步长量化前的连续评分下，除去不影响同状态排序的常数项 $-0.65\log Z_{\alpha_{\mathrm{cal}}}$ 后，对数先验项等效为 $0.65\alpha_{\mathrm{cal}}(s)\log p(k,m)$，等效权重随策略熵在 $[0.1625,0.65]$ 内自适应调节：当策略分布低熵尖锐即 $H(p)<1.85$ 时自动下调先验权重，防止过信离线先验而掩盖在线队列推演揭示的即时拥塞差异。综合评分按 $0.01$ 步长量化后选取最大值，并列时按 $\widetilde{p}$ 加权抽样，仅执行首步动作并在下一宏步滚动重规划。
 
 \begin{algorithm}[!htbp]
 \caption{两种在线联合控制方式}
@@ -427,8 +430,8 @@ KL 系数 $\beta_{\mathrm{KL}}$ & $0.015$ & $0.015$ \\
         平峰 / 高峰到达率 & $15$ / $60$ & $\mathrm{tasks/s}$ & 高峰持续窗口 & $[50,100)$ & $\mathrm{s}$ \\
         任务输入数据量 & $1.5\sim3.0$ & $\mathrm{MB}$ & 计算密度 $\omega_n$ & $500\sim1000$ & $\mathrm{cycles/bit}$ \\
         任务相对截止期 & $2.0\sim3.0$ & $\mathrm{s}$ & 覆盖 / 感知半径 & $100$ / $460$ & $\mathrm{m}$ \\
-        机载算力 $\mathbf F_u$ & $[75{,}60{,}70{,}85{,}50]$ & $\mathrm{GHz}$ & 宏基站算力 $F_{\mathrm M}$ & $200$ & $\mathrm{GHz}$ \\
-        三频段信道带宽 & $40$ / $20$ / $0.75$ & $\mathrm{MHz}$ & 候选数 $K$ / $N_{\mathrm{mot}}$ & $\leq 4$ / $4\sim 8$ & 个 \\
+        机载算力 $F_u$ & $[75{,}60{,}70{,}85{,}50]$ & $\mathrm{GHz}$ & 宏基站算力 $F_{\mathrm M}$ & $200$ & $\mathrm{GHz}$ \\
+        三频段信道带宽 & $40$ / $20$ / $0.75$ & $\mathrm{MHz}$ & 候选数 $K$ / $N_{\mathrm{mot}}$ & $\leq 4$ / $\leq 20$ & 个 \\
         上游预训练组数 & $3$ & 组 & 确认工作负载数 & $8$ & 个 \\
         每方案评估回合 & $48$ & 回合 & 累计生成请求 $G$ & $252{,}024$ & 个 \\
         \bottomrule
@@ -534,10 +537,10 @@ KL 系数 $\beta_{\mathrm{KL}}$ & $0.015$ & $0.015$ \\
 
 结合图~\ref{fig:ch5-dynamic-cost}(b)--(c) 对全部 $48$ 个确认回合共 $9{,}696$ 个宏决策步的细粒度剖析可见，联合微调与微调 Top-6 MPC 的单步耗时中位数分别为 $0.273\,\mathrm{s}$ 与 $0.372\,\mathrm{s}$，$\mathrm{P95}$ 尾延迟分别为 $1.297\,\mathrm{s}$ 与 $2.203\,\mathrm{s}$，超 $1.0\,\mathrm{s}$ 步占比分别为 $16.9\%$ 与 $24.5\%$，均大幅低于在线规划基线的 $\mathrm{P95}=5.998\,\mathrm{s}$ 与超限占比 $29.7\%$。按运行阶段拆分，在平峰期 $t<40\,\mathrm{s}$ 与恢复排空期 $t\geq 105\,\mathrm{s}$ 内，联合蒸馏、联合微调与微调 Top-6 MPC 的两阶段单步平均耗时依次为 $0.224\,\mathrm{s}$ 与 $0.241\,\mathrm{s}$、$0.294\,\mathrm{s}$ 与 $0.260\,\mathrm{s}$ 以及 $0.344\,\mathrm{s}$ 与 $0.326\,\mathrm{s}$，均远低于 $1.0\,\mathrm{s}$ 宏步长；超限延迟主要集中于在途活跃队列骤增的突发拥塞窗口 $40\leq t<105\,\mathrm{s}$，其间在线规划基线阶段均值升至 $3.817\,\mathrm{s}$，而联合蒸馏、联合微调与微调 Top-6 MPC 分别控制在 $0.868\,\mathrm{s}$、$1.048\,\mathrm{s}$ 与 $1.546\,\mathrm{s}$，其中 Top-6 三步克隆推演相对零前瞻方案全程平均仅增加 $0.202\,\mathrm{s}$，折合单候选分支约 $33.6\,\mathrm{ms}$。跨三组上游模型共 $606$ 个完整决策步的内部子阶段计时进一步显示：上游候选提议与回归打分占零前瞻总耗时的 $73.7\%$，安全方案注入与防碰救援扫描占 $3.2\%$，$K\times N_{\mathrm{mot}}$ 组两阶段串联排队与未来到达解析特征计算占 $22.9\%$，而双分支策略网络本身的前向张量推理仅占 $0.21\%$，折算约 $1.1\,\mathrm{ms}$。这表明超过 $99.7\%$ 的原型耗时来自解释型软件栈中的状态对象克隆与串行循环开销；面向宏基站边缘服务器工程部署，将串行排队算子与候选构造器以编译型并行内核实现并配合极端超限下的本地安全回退动作 $(k_{\mathrm{safe}},\mathbf{0})$，可进一步将常规在线决策延迟压缩至毫秒量级。
 
-在方法适用边界方面，离线规划教师与解析特征包含单通道尾时刻聚合近似误差，反事实三步推演依托因果滑窗到达估计与固定安全延续策略，且决策空间建立在三组固定上游模型提供的有限结构化候选集合之上；面向更大集群规模、非理想控制时延及真实外场业务流量的扩展验证将在第六章未来展望中进一步讨论。
+在方法适用边界方面，离线规划教师与解析特征在第一阶段通信递推中包含单通道尾时刻聚合与超期任务残余信道占用乐观省略近似，反事实三步推演依托因果滑窗到达估计与固定安全延续策略，且决策空间建立在三组固定上游模型提供的有限结构化候选集合之上；面向更大集群规模、非理想控制时延及真实外场业务流量的扩展验证将在第六章未来展望中进一步讨论。
 
 \section{本章小结}
 \label{sec:ch5-discussion}
 \label{sec:ch5-summary}
 
-本章在跨时隙持续串联排队协议下建立了两轮规划知识蒸馏、共同随机数反事实辅助微调以及零在线仿真前瞻与神经引导 Top-6 模型预测控制协同框架。首先，针对通信与先占式最早截止期优先计算串联队列设计了两阶段释放时间解析近似算子，构建了严格满足候选槽位置换同变性的双分支联合策略网络与两轮数据聚合蒸馏流程。其次，结合双动作流阻尼留一基线提出了共同随机数三步反事实组相对优势估计，从理论上证明了组中心化消去公共到达波动与缩减条件方差的性质，并融合熵自适应先验校准构建了双模式在线控制机制。最后，$816$ 个盲测确认回合与单变量受控开关消融表明：两轮规划蒸馏将初始先验选择器的端到端截止期满足率由 $44.30\%$ 提升至 $48.04\%$，净增 $+3.74$ 个百分点；在相同暖启动配置下，共同随机数反事实辅助模块相对纯在策略微调独立贡献 $+0.69$ 个百分点，推动零前瞻联合微调达到 $48.74\%$，较蒸馏起点显著提升 $+0.70$ 个百分点，并以降低 $67.5\%$ 的 $0.520\,\mathrm{s}$ 平均耗时达到与 $1.602\,\mathrm{s}$ 在线规划基线统计等效的服务水平；微调 Top-6 MPC 则将全程满足率进一步推升至 $49.31\%$，较在线规划基线显著提升 $+0.75$ 个百分点、高峰窗口净增 $+1.30$ 个百分点，同时将平均决策耗时压降 $54.9\%$ 至 $0.722\,\mathrm{s}$，实现了跨时隙动态排队服务质量与在线推理耗时的协同跃升。
+本章在跨时隙持续串联排队协议下建立了两轮规划知识蒸馏、共同随机数反事实辅助微调以及零在线仿真前瞻与神经引导 Top-6 模型预测控制协同框架。首先，针对通信与先占式最早截止期优先计算串联队列设计了两阶段释放时间解析近似算子，构建了严格满足候选槽位置换同变性的双分支联合策略网络与两轮数据聚合蒸馏流程。其次，结合双动作流阻尼留一基线提出了共同随机数三步反事实组相对优势估计，从理论上证明了给定状态与候选集下组中心化评分消去公共到达波动并缩减条件方差的性质，并融合熵自适应先验校准构建了双模式在线控制机制。最后，$816$ 个盲测确认回合与单变量受控开关消融表明：两轮规划蒸馏将初始先验选择器的端到端截止期满足率由 $44.30\%$ 提升至 $48.04\%$，净增 $+3.74$ 个百分点；在相同暖启动配置下，共同随机数反事实辅助模块相对纯在策略微调独立贡献 $+0.69$ 个百分点，推动零前瞻联合微调达到 $48.74\%$，较蒸馏起点显著提升 $+0.70$ 个百分点，并以降低 $67.5\%$ 的 $0.520\,\mathrm{s}$ 平均耗时达到与 $1.602\,\mathrm{s}$ 在线规划基线统计等效的服务水平；微调 Top-6 MPC 则将全程满足率进一步推升至 $49.31\%$，较在线规划基线显著提升 $+0.75$ 个百分点、高峰窗口净增 $+1.30$ 个百分点，同时将平均决策耗时压降 $54.9\%$ 至 $0.722\,\mathrm{s}$，实现了跨时隙动态排队服务质量与在线推理耗时的协同跃升。

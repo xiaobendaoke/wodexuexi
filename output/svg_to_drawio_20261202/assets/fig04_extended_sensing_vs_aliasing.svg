@@ -1,0 +1,200 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <!-- 等轴测斜向地面网格图案 -->
+    <pattern id="iso-grid" width="18" height="10.4" patternUnits="userSpaceOnUse">
+      <path d="M0,5.2L9,0L18,5.2L9,10.4Z" fill="none" stroke="#DCE2EA" stroke-width=".75"/>
+    </pattern>
+
+    <!-- 视窗与三维菱形地面裁剪路径 -->
+    <clipPath id="cp-l1"><rect x="25.5" y="170" width="99.5" height="94" rx="4.5"/></clipPath>
+    <clipPath id="cp-l2"><rect x="136" y="170" width="99.5" height="94" rx="4.5"/></clipPath>
+    <clipPath id="cp-rh"><polygon points="381,167.5 475,219 381,270.5 287,219"/></clipPath>
+
+    <!-- 十字四旋翼无人机组件（等轴测俯视比例） -->
+    <g id="uav-c" stroke="#233244" stroke-width=".9" stroke-linejoin="round">
+      <g fill="#DDE7F2" fill-rule="evenodd">
+        <path d="M-4.3,-5.8a4.3,2.4 0 1,0 8.6,0a4.3,2.4 0 1,0 -8.6,0M-2.5,-5.8a2.5,1.3 0 1,1 5,0a2.5,1.3 0 1,1 -5,0"/>
+        <path d="M-4.3,5.8a4.3,2.4 0 1,0 8.6,0a4.3,2.4 0 1,0 -8.6,0M-2.5,5.8a2.5,1.3 0 1,1 5,0a2.5,1.3 0 1,1 -5,0"/>
+        <path d="M-15.2,0a4.6,2.5 0 1,0 9.2,0a4.6,2.5 0 1,0 -9.2,0M-13.3,0a2.7,1.4 0 1,1 5.4,0a2.7,1.4 0 1,1 -5.4,0"/>
+        <path d="M6,0a4.6,2.5 0 1,0 9.2,0a4.6,2.5 0 1,0 -9.2,0M7.9,0a2.7,1.4 0 1,1 5.4,0a2.7,1.4 0 1,1 -5.4,0"/>
+      </g>
+      <path d="M-1.4,-5.8C-1.4,-2.2 -3.4,-1.2 -10.6,-1V1C-3.4,1.2 -1.4,2.2 -1.4,5.8H1.4C1.4,2.2 3.4,1.2 10.6,1V-1C3.4,-1.2 1.4,-2.2 1.4,-5.8Z" fill="#5D738A"/>
+      <ellipse rx="2.6" ry="2" fill="#8298AF"/>
+    </g>
+
+    <!-- 高密度热点需求散点簇复用组件 -->
+    <g id="hotspot">
+      <ellipse rx="14.5" ry="8.8" fill="#FBBF6B" opacity=".3"/>
+      <g fill="#F8AC39">
+        <circle cx="-12" cy="-7" r="1.4"/><circle cx="-7" cy="-10" r="1.3"/><circle cx="2" cy="-10.5" r="1.3"/><circle cx="9" cy="-8.5" r="1.4"/>
+        <circle cx="14" cy="-4.5" r="1.3"/><circle cx="16.5" cy="0" r="1.2"/><circle cx="13" cy="5.5" r="1.4"/><circle cx="7" cy="9.5" r="1.3"/>
+        <circle cx="-2" cy="10.2" r="1.2"/><circle cx="-9" cy="8.5" r="1.4"/><circle cx="-14.5" cy="4" r="1.3"/><circle cx="-15.5" cy="-2" r="1.2"/>
+        <circle cx="-4" cy="-5" r="1.6"/><circle cx="5" cy="-5.5" r="1.6"/><circle cx="8" cy="2" r="1.6"/><circle cx="-5" cy="5" r="1.6"/>
+        <circle cx="-1" cy="-9.5" r="1.2"/><circle cx="11" cy="-6" r="1.2"/><circle cx="-12" cy="7" r="1.2"/><circle cx="3" cy="9.5" r="1.2"/>
+      </g>
+      <g fill="#E66924">
+        <circle cx="-9" cy="-5.5" r="1.6"/><circle cx="-2" cy="-7.5" r="1.7"/><circle cx="5.5" cy="-7.5" r="1.5"/><circle cx="10.5" cy="-2.8" r="1.6"/>
+        <circle cx="9.8" cy="3.8" r="1.6"/><circle cx="3" cy="6.8" r="1.7"/><circle cx="-4" cy="7.5" r="1.5"/><circle cx="-10.5" cy="4.8" r="1.6"/>
+        <circle cx="-11.5" cy="-1" r="1.6"/><circle cx="0" cy="-2" r="1.8"/><circle cx="4" cy="1.8" r="1.8"/><circle cx="-3.2" cy="2" r="1.7"/>
+        <circle cx="-7" cy="2" r="1.5"/><circle cx="7" cy="-2" r="1.6"/><circle cx="1.5" cy="4.5" r="1.6"/><circle cx="-6" cy="-4" r="1.5"/>
+      </g>
+      <g fill="#C63A27">
+        <circle cx="-4.8" cy="-1.8" r="1.6"/><circle cx="1.2" cy="-4.8" r="1.6"/><circle cx="2.8" cy="-.8" r="1.7"/><circle cx="-1" cy="3.8" r="1.6"/>
+        <circle cx="-8" cy="-3" r="1.4"/><circle cx="6" cy="3.8" r="1.4"/><circle cx="11.5" cy="1" r="1.3"/><circle cx="-2" cy="0" r="1.5"/>
+      </g>
+    </g>
+  </defs>
+
+  <rect width="512" height="512" fill="#FFFFFF"/>
+
+  <!-- 1. 左卡：局部自然覆盖下的观测混叠与漏检 -->
+  <g id="left-aliasing-card">
+    <rect x="16" y="128" width="230" height="256" rx="13" fill="#FFF9F1" stroke="#9F5414" stroke-width="1.9"/>
+    <path d="M16,148.5a13,13 0 0,0 13,13h204a13,13 0 0,0 13,-13" fill="none" stroke="#9F5414" stroke-width="1.9"/>
+
+    <!-- 左视窗（左上角未覆盖热点） -->
+    <g id="viewport-left">
+      <rect x="25.5" y="170" width="99.5" height="94" rx="4.5" fill="#F7F9FC"/>
+      <g clip-path="url(#cp-l1)">
+        <rect x="20" y="165" width="112" height="105" fill="url(#iso-grid)"/>
+        <use href="#hotspot" transform="translate(40,181.5) scale(.92)"/>
+        <ellipse cx="75.2" cy="221" rx="21.5" ry="11.5" fill="#DCE9F8" stroke="#9AB5D3" stroke-width="1"/>
+        <use href="#uav-c" transform="translate(75.2,210)"/>
+      </g>
+      <rect x="25.5" y="170" width="99.5" height="94" rx="4.5" fill="none" stroke="#3A4959" stroke-width="1.4"/>
+    </g>
+
+    <!-- 右视窗（右下角未覆盖热点） -->
+    <g id="viewport-right">
+      <rect x="136" y="170" width="99.5" height="94" rx="4.5" fill="#F7F9FC"/>
+      <g clip-path="url(#cp-l2)">
+        <rect x="130" y="165" width="112" height="105" fill="url(#iso-grid)"/>
+        <use href="#hotspot" transform="translate(220.5,253.5) rotate(180) scale(.92)"/>
+        <ellipse cx="185.8" cy="221" rx="21.5" ry="11.5" fill="#DCE9F8" stroke="#9AB5D3" stroke-width="1"/>
+        <use href="#uav-c" transform="translate(185.8,210)"/>
+      </g>
+      <rect x="136" y="170" width="99.5" height="94" rx="4.5" fill="none" stroke="#3A4959" stroke-width="1.4"/>
+    </g>
+
+    <!-- 双视窗混叠汇总箭头 -->
+    <g fill="none" stroke="#C16414" stroke-width="1.8">
+      <path d="M75.2,264v16.2H124.5v11.5"/>
+      <path d="M185.8,264v16.2H136.5v11.5"/>
+    </g>
+    <polygon points="124.5,297 120.8,290.5 128.2,290.5" fill="#C16414"/>
+    <polygon points="136.5,297 132.8,290.5 140.2,290.5" fill="#C16414"/>
+
+    <!-- 全空混叠特征槽（18格） -->
+    <g id="empty-obs-bar">
+      <rect x="25.5" y="302" width="210" height="13.8" rx="2.2" fill="#FFFFFF" stroke="#B7BFC8" stroke-width="1.3"/>
+      <path d="M37.2,302v13.8M48.8,302v13.8M60.5,302v13.8M72.2,302v13.8M83.8,302v13.8M95.5,302v13.8M107.2,302v13.8M118.8,302v13.8M130.5,302v13.8M142.2,302v13.8M153.8,302v13.8M165.5,302v13.8M177.2,302v13.8M188.8,302v13.8M200.5,302v13.8M212.2,302v13.8M223.8,302v13.8" stroke="#D5DCE3" stroke-width=".95"/>
+    </g>
+
+    <!-- 底部盲目探索失败警示栏 -->
+    <g id="aliasing-failure-box">
+      <rect x="24" y="336" width="213" height="39.5" rx="7.5" fill="#FDE4E0" stroke="#BA3A3A" stroke-width="1.6"/>
+      <g fill="none" stroke="#C53B3B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="33.5" y1="356" x2="51.5" y2="356" stroke-dasharray="3.2 2.8"/>
+        <path d="M46.5,351.2l5.8,4.8l-5.8,4.8" stroke-dasharray="2.6 2.2"/>
+        <line x1="56.5" y1="356" x2="71.5" y2="356" stroke-dasharray="3.2 2.8"/>
+        <path d="M66.8,352.2l5.5,3.8l-5.5,3.8"/>
+        <path d="M216,351l10.2,10.2M226.2,351l-10.2,10.2" stroke-width="3.6"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- 2. 右卡：扩展感知范围下的未覆盖需求观测与定向引导 -->
+  <g id="right-extended-sensing-card">
+    <rect x="266" y="128" width="230" height="256" rx="13" fill="#F6F9FF" stroke="#0B4F7C" stroke-width="1.9"/>
+    <path d="M266,148.5a13,13 0 0,0 13,13h204a13,13 0 0,0 13,-13" fill="none" stroke="#0B4F7C" stroke-width="1.9"/>
+
+    <!-- 三维等轴测全景地面平板 -->
+    <g id="iso-scene-plate">
+      <!-- 平板侧边厚度 -->
+      <polygon points="287,219 381,270.5 381,274.2 287,222.7" fill="#CBD5E1" stroke="#64748B" stroke-width=".85" stroke-linejoin="round"/>
+      <polygon points="381,270.5 475,219 475,222.7 381,274.2" fill="#94A3B8" stroke="#64748B" stroke-width=".85" stroke-linejoin="round"/>
+      <!-- 平板顶面与裁剪内容 -->
+      <polygon points="381,167.5 475,219 381,270.5 287,219" fill="#F8FAFC"/>
+      <g clip-path="url(#cp-rh)">
+        <rect x="285" y="165" width="192" height="110" fill="url(#iso-grid)"/>
+        <!-- 外圈虚线扩展感知范围 -->
+        <ellipse cx="381" cy="219" rx="61" ry="32" fill="#C9E7E3" fill-opacity=".56" stroke="#168676" stroke-width="1.35" stroke-dasharray="3.5 2.5"/>
+        <!-- 内圈实线自然覆盖范围 -->
+        <ellipse cx="381" cy="219" rx="28" ry="14.5" fill="#BDD5EE" fill-opacity=".82" stroke="#115184" stroke-width="1.35"/>
+        <!-- 已关联绿点UE -->
+        <g fill="#0D9668">
+          <circle cx="373.5" cy="213.5" r="2.7"/><circle cx="389.5" cy="213.5" r="2.7"/>
+          <circle cx="373" cy="223.8" r="2.7"/><circle cx="389.5" cy="223.8" r="2.7"/>
+        </g>
+        <!-- 右侧远端未覆盖热点簇 -->
+        <use href="#hotspot" transform="translate(445.5,219.5) scale(1.05)"/>
+        <!-- 无人机向未覆盖热点投射的感知虚线束 -->
+        <g stroke="#168676" stroke-width="1" stroke-dasharray="1.3 1.8">
+          <line x1="387" y1="196.5" x2="439" y2="210.5"/>
+          <line x1="387" y1="197.5" x2="442" y2="215.5"/>
+          <line x1="386" y1="198.5" x2="438" y2="220.5"/>
+          <line x1="385" y1="199.5" x2="432" y2="224.5"/>
+        </g>
+      </g>
+      <polygon points="381,167.5 475,219 381,270.5 287,219" fill="none" stroke="#64748B" stroke-width=".95" stroke-linejoin="round"/>
+      <use href="#uav-c" transform="translate(381,193.5) scale(1.08)"/>
+    </g>
+
+    <!-- 上排观测槽：仅含已关联UE（5蓝 + 12空） -->
+    <g id="associated-only-bar">
+      <rect x="276" y="282" width="210" height="13.6" rx="2.2" fill="#ECEFF3" stroke="#B4BCC6" stroke-width="1.2"/>
+      <g fill="#0B558A">
+        <rect x="277" y="283" width="11.2" height="11.6" rx="1"/><rect x="289.4" y="283" width="11.2" height="11.6"/>
+        <rect x="301.8" y="283" width="11.2" height="11.6"/><rect x="314.2" y="283" width="11.2" height="11.6"/>
+        <rect x="326.6" y="283" width="11.2" height="11.6"/>
+      </g>
+      <path d="M350.2,282v13.6M362.5,282v13.6M374.8,282v13.6M387.2,282v13.6M399.5,282v13.6M411.8,282v13.6M424.2,282v13.6M436.5,282v13.6M448.8,282v13.6M461.2,282v13.6M473.5,282v13.6" stroke="#CFD6DF" stroke-width=".95"/>
+    </g>
+
+    <!-- 特征补入向下箭头 -->
+    <line x1="381" y1="298.5" x2="381" y2="307.5" stroke="#0B558A" stroke-width="1.8"/>
+    <polygon points="381,312 377.3,306 384.7,306" fill="#0B558A"/>
+
+    <!-- 下排扩展观测槽：5蓝 + 8格未覆盖热点特征（红->橙渐变） + 4空 -->
+    <g id="augmented-obs-bar">
+      <rect x="276" y="314" width="210" height="13.6" rx="2.2" fill="#ECEFF3" stroke="#B4BCC6" stroke-width="1.2"/>
+      <g fill="#0B558A">
+        <rect x="277" y="315" width="11.2" height="11.6" rx="1"/><rect x="289.4" y="315" width="11.2" height="11.6"/>
+        <rect x="301.8" y="315" width="11.2" height="11.6"/><rect x="314.2" y="315" width="11.2" height="11.6"/>
+        <rect x="326.6" y="315" width="11.2" height="11.6"/>
+      </g>
+      <rect x="339" y="315" width="11.2" height="11.6" fill="#D14928"/>
+      <rect x="351.4" y="315" width="11.2" height="11.6" fill="#DD5D26"/>
+      <rect x="363.8" y="315" width="11.2" height="11.6" fill="#E66E25"/>
+      <rect x="376.2" y="315" width="11.2" height="11.6" fill="#EC7C26"/>
+      <rect x="388.6" y="315" width="11.2" height="11.6" fill="#F18828"/>
+      <rect x="401" y="315" width="11.2" height="11.6" fill="#F5932B"/>
+      <rect x="413.4" y="315" width="11.2" height="11.6" fill="#F89D2F"/>
+      <rect x="425.8" y="315" width="11.2" height="11.6" fill="#FAA634"/>
+      <path d="M448.8,314v13.6M461.2,314v13.6M473.5,314v13.6" stroke="#CFD6DF" stroke-width=".95"/>
+    </g>
+
+    <!-- 底部需求引导飞向热点与服务增益栏 -->
+    <g id="guided-benefit-box">
+      <rect x="274" y="336" width="213" height="39.5" rx="7.5" fill="#E6F3EA" stroke="#1F7D59" stroke-width="1.6"/>
+      <use href="#uav-c" transform="translate(294.5,361) scale(.85)"/>
+      <path d="M303.5,353.5l7,-4.2" stroke="#1EA358" stroke-width="2.3" stroke-linecap="round"/>
+      <polygon points="314.2,347 308,347.4 311,352.4" fill="#1EA358"/>
+      <g fill="#E66924">
+        <circle cx="316" cy="343.5" r="1.1"/><circle cx="318.5" cy="342.5" r="1"/><circle cx="320.5" cy="344.2" r="1.1"/>
+        <circle cx="317.5" cy="345.5" r="1.1" fill="#C63A27"/><circle cx="319.8" cy="346.8" r="1" fill="#F8AC39"/><circle cx="315" cy="345.8" r=".9" fill="#F8AC39"/>
+      </g>
+
+      <!-- 右上角公平性天平图标与可靠服务挂锁图标 -->
+      <g id="fairness-and-qos-icons" stroke="#1C7C58" stroke-width="1.15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <!-- 天平 -->
+        <path d="M457.2,355.5h5.6M460,344.5v11M455.2,347.2l9.6,-1.6"/>
+        <path d="M455.2,347.2l-1.8,4.2h3.6ZM464.8,345.6l-1.8,4.2h3.6Z" fill="#A9DEC6" stroke-width=".95"/>
+        <!-- 挂锁 -->
+        <path d="M473.2,348.5v-2.2a2.5,2.5 0 0,1 5,0v2.2" stroke-width="1.3"/>
+        <rect x="471.5" y="348.5" width="8.4" height="6.8" rx="1.3" fill="#1C7C58" stroke="none"/>
+        <circle cx="475.7" cy="351.9" r="1" fill="#E6F3EA" stroke="none"/>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -112,7 +112,7 @@
     \frac{1}{I}\sum_{i=1}^{I}(\alpha_i-\bar\alpha)(\eta_i-\bar\eta).
     \label{eq:ch3-mean-decomposition}
 \end{equation}
-在时延与公平性评价上，定义单终端当步惩罚时延 $T_m^{\mathrm{metric}}(t)$：当终端被自然覆盖接纳时取实际路径时延 $T_m(t)$，未覆盖时统一取惩罚常数 $T^{\mathrm{pen}}=20.0\,\mathrm{s}$；评估单元每生成服务请求惩罚系统时延定义为 $\bar{T}_{\mathrm{sys}}^{\mathrm{pen}}=\frac{1}{G}\sum_{t=0}^{T-1}\allowbreak\sum_{m=1}^{M}\allowbreak T_m^{\mathrm{metric}}(t)$（因分子汇总全网全部 $M$ 个服务与内容终端的系统总惩罚时延再按生成服务请求数 $G$ 折算，其量值可高于单终端未覆盖惩罚常数 $T^{\mathrm{pen}}$），而已接纳服务请求平均时延仅对 $m\in\mathcal{M}(t)$ 取条件平均，终端服务均衡性按第二章式~\eqref{eq:ch2-jain} 的 Jain 公平性指数 $J(t)$ 度量\cite{jain1984quantitative}。
+在时延与公平性评价上，定义单终端当步惩罚时延 $T_m^{\mathrm{metric}}(t)$：当终端被自然覆盖接纳时取实际路径时延 $T_m(t)$，未覆盖时统一取惩罚常数 $T^{\mathrm{pen}}=20.0\,\mathrm{s}$；定义按生成服务请求数归一化的全网累计惩罚时延（简称每生成服务请求惩罚系统时延）为 $\bar{T}_{\mathrm{sys}}^{\mathrm{pen}}=\frac{1}{G}\sum_{t=0}^{T-1}\allowbreak\sum_{m=1}^{M}\allowbreak T_m^{\mathrm{metric}}(t)$（该指标度量单位生成服务请求摊销的全网服务与内容总惩罚时延而非单服务请求条件平均响应时延，故数值可高于单终端惩罚上限 $T^{\mathrm{pen}}$），而已接纳服务请求平均时延仅对 $m\in\mathcal{M}(t)$ 取条件平均，终端服务均衡性按第二章式~\eqref{eq:ch2-jain} 的 Jain 公平性指数 $J(t)$ 度量\cite{jain1984quantitative}。
 
 基于上述系统模型，下面从理论上刻画仅关联局部观测对覆盖圈外未接纳需求的盲区机理。记时隙 $t$ 系统的全局物理状态为 $s_t=\big(\mathbf{q}(t),\allowbreak\mathbf{h}(t),\allowbreak\{\mathbf{w}_m(t),\boldsymbol{\xi}_m(t)\}_{m\in\mathcal{I}}\big)$，其中 $\boldsymbol{\xi}_m(t)$ 为终端 $m$ 的当步请求特征向量，无人机 $u\in\mathcal{U}$ 的上层局部观测映射记为 $o_{u,t}=\Phi_u(s_t)$，首先给出预接纳观测混叠的定义：
 
@@ -123,7 +123,7 @@
 对于严格位于全体无人机覆盖半径之外、即满足 $\min_{v\in\mathcal{U}}\|\mathbf{w}_m(t)-\mathbf{q}_v(t)\|_2>R_c$ 的未覆盖终端 $m\in\mathcal{U}_{\mathrm{uncov}}(t)$，原始仅关联观测算子 $\Phi_u^{\mathrm{assoc}}$ 具有如下策略梯度盲区性质：
 
 \begin{theorem}
-设原始上层观测算子 $o_{u,t}=\Phi_u^{\mathrm{assoc}}(s_t)$ 仅编码无人机 $u$ 自身状态、感知域内邻机位置及本机当前已关联终端集合 $\mathcal{U}_u(t)$。对任意满足 $\min_{v\in\mathcal{U}}\|\mathbf{w}_m(t)-\mathbf{q}_v(t)\|_2>R_c$ 的未覆盖终端 $m\in\mathcal{U}_{\mathrm{uncov}}(t)$，在保持其余状态不变且微扰后仍位于全体覆盖半径之外的位置微扰 $s_t\to s_t'$ 下，任意对观测与参数可微的分散式策略 $\pi_\theta(\mathbf{z}_u\mid o_{u,t})$ 恒满足：
+设原始上层观测算子 $o_{u,t}=\Phi_u^{\mathrm{assoc}}(s_t)$ 仅编码无人机 $u$ 自身状态、感知域内邻机位置及本机当前已关联终端集合 $\mathcal{U}_u(t)$。对任意满足 $\min_{v\in\mathcal{U}}\|\mathbf{w}_m(t)-\mathbf{q}_v(t)\|_2>R_c$ 的未覆盖终端 $m\in\mathcal{U}_{\mathrm{uncov}}(t)$，在保持其余状态不变且微扰后仍位于全体覆盖半径之外的位置微扰 $s_t\to s_t'$ 下，任意正密度参数化分散式策略 $\pi_\theta(\mathbf{z}_u\mid o_{u,t})$ 在对数似然参数梯度存在的参数点 $\theta$（分段线性激活折点采用固定自动微分次梯度约定）上恒满足：
 \begin{equation}
     \pi_\theta\big(\mathbf{z}_u\mid\Phi_u^{\mathrm{assoc}}(s_t)\big)=\pi_\theta\big(\mathbf{z}_u\mid\Phi_u^{\mathrm{assoc}}(s_t')\big),\qquad
     \frac{\partial\nabla_\theta\log\pi_\theta\big(\mathbf{z}_u\mid\Phi_u^{\mathrm{assoc}}(s_t)\big)}{\partial\mathbf{w}_m(t)}=\mathbf{0}.
@@ -132,13 +132,7 @@
 \end{theorem}
 
 \begin{proof}
-任取满足 $\min_{v\in\mathcal{U}}\|\mathbf{w}_m(t)-\mathbf{q}_v(t)\|_2>R_c$ 的未覆盖终端 $m\in\mathcal{U}_{\mathrm{uncov}}(t)$。由欧氏距离函数的连续性可知，当终端坐标在 $\mathbf{w}_m(t)$ 的充分小开邻域内微扰至 $\mathbf{w}_m'(t)$ 时，仍有 $\min_{v\in\mathcal{U}}\|\mathbf{w}_m'(t)-\mathbf{q}_v(t)\|_2>R_c$，故该终端不进入任何无人机的关联集合，本机已关联集合保持 $\mathcal{U}_u(t)$ 不变。因此，原始观测 $o_{u,t}=\Phi_u^{\mathrm{assoc}}(s_t)$ 在该开邻域内关于 $\mathbf{w}_m(t)$ 为严格常值映射，即 $\Phi_u^{\mathrm{assoc}}(s_t')=\Phi_u^{\mathrm{assoc}}(s_t)$ 且局部雅可比满足 $\partial o_{u,t}/\partial\mathbf{w}_m(t)=\mathbf{0}$，代入策略分布立得式~\eqref{eq:ch3-aliasing-theorem} 第一式；同时复合后的对数策略梯度关于 $\mathbf{w}_m(t)$ 局部恒为常值向量（即便网络含分段线性激活亦处处成立），在光滑点上按复合函数链式求导法则同样有：
-\[
-    \frac{\partial\nabla_\theta\log\pi_\theta(\mathbf{z}_u\mid o_{u,t})}{\partial\mathbf{w}_m(t)}
-    =\frac{\partial\nabla_\theta\log\pi_\theta(\mathbf{z}_u\mid o_{u,t})}{\partial o_{u,t}}
-     \frac{\partial o_{u,t}}{\partial\mathbf{w}_m(t)}=\mathbf{0}.
-\]
-至此，定理 3.2.1 证毕。
+任取满足 $\min_{v\in\mathcal{U}}\|\mathbf{w}_m(t)-\mathbf{q}_v(t)\|_2>R_c$ 的未覆盖终端 $m\in\mathcal{U}_{\mathrm{uncov}}(t)$。由欧氏距离函数的连续性可知，当终端坐标在 $\mathbf{w}_m(t)$ 的充分小开邻域内微扰至 $\mathbf{w}_m'(t)$ 时，仍有 $\min_{v\in\mathcal{U}}\|\mathbf{w}_m'(t)-\mathbf{q}_v(t)\|_2>R_c$，故该终端不进入任何无人机的关联集合，本机已关联集合保持 $\mathcal{U}_u(t)$ 不变。因此，原始观测 $o_{u,t}=\Phi_u^{\mathrm{assoc}}(s_t)$ 在该开邻域内关于 $\mathbf{w}_m(t)$ 为严格常值映射，即 $\Phi_u^{\mathrm{assoc}}(s_t')=\Phi_u^{\mathrm{assoc}}(s_t)$，代入策略分布立得式~\eqref{eq:ch3-aliasing-theorem} 第一式。进一步地，对给定动作 $\mathbf{z}_u$ 与参数梯度存在的参数点 $\theta$（或固定自动微分次梯度映射下），因输入 $o_{u,t}$ 在 $\mathbf{w}_m(t)$ 的上述开邻域内恒定不变，得分向量 $\nabla_\theta\log\pi_\theta(\mathbf{z}_u\mid o_{u,t})$ 关于 $\mathbf{w}_m(t)$ 局部恒为常值向量，故其关于 $\mathbf{w}_m(t)$ 的偏导矩阵恒为零矩阵，即式~\eqref{eq:ch3-aliasing-theorem} 第二式成立。至此，定理 3.2.1 证毕。
 \end{proof}
 
 由定理 3.2.1 可知，在如图~\ref{fig:ch3-overview}(a) 所示的仅关联局部观测下，单步对数策略梯度对覆盖圈外未接纳终端的位置变化完全不敏感；尽管大量请求未覆盖会拉低全局回报与优势估计，但不同方位的圈外热点构型映射到相同的局部观测输入，导致策略更新无法根据外部待服务热点的瞬时方位做出针对性机动转向。
@@ -159,7 +153,7 @@
     -0.5\rho_{\mathrm{MBS},t},
     \label{eq:upper-reward}
 \end{equation}
-式中，$\widehat{L}_t=\frac{1}{MT^{\mathrm{pen}}+\epsilon_0}\sum_{m=1}^{M}T_m^{\mathrm{metric}}(t)$ 为归一化惩罚时延，$\rho_{\mathrm{MBS},t}$ 为当步回传至宏基站执行的服务请求数占 $G_t$ 的比例，各权重系数在全部对比方法中统一取 $W_{\mathrm{fair}}=W_{\mathrm{lat}}=W_{\mathrm{dsr}}=1.0$。在此基础上，叠加各无人机自身的越界与防碰修复触发惩罚并进行尺度缩放，得到无人机 $u$ 的当步个体奖励：
+式中，$\widehat{L}_t=\frac{1}{MT^{\mathrm{pen}}+\epsilon_0}\sum_{m=1}^{M}T_m^{\mathrm{metric}}(t)$ 为归一化惩罚时延，$\rho_{\mathrm{MBS},t}$ 为当步回传至宏基站执行的服务请求数占 $G_t$ 的比例（当 $G_t=0$ 时约定 $S_t/G_t=0,\ \rho_{\mathrm{MBS},t}=0$），各权重系数在全部对比方法中统一取 $W_{\mathrm{fair}}=W_{\mathrm{lat}}=W_{\mathrm{dsr}}=1.0$。在此基础上，叠加各无人机自身的越界与防碰修复触发惩罚并进行尺度缩放，得到无人机 $u$ 的当步个体奖励：
 \begin{equation}
     r_{u,t}=0.1\left[r_t^{\mathrm{shared}}
     -10\mathbb{I}\{\mathrm{boundary}_{u,t}\}
@@ -206,9 +200,10 @@
 
 上层 $K_{\mathrm{slot}}=30$ 个终端可见槽位与下层卸载模块的请求处理容量相互独立。本机已关联终端集合 $\mathcal{U}_u(t)$ 按距无人机 $u$ 的水平欧氏距离升序填入槽位，距离相等时按终端编号升序；在五机协同分担与 $d_{\min}=200\,\mathrm{m}$ 安全间距约束下，单机当步实际关联终端数远低于 $30$ 槽上限。与此同时，下层卸载模块仅处理本机真实自然接纳的计算服务请求集合 $\mathcal{A}_u^{\mathrm{srv}}(t)=\{m\in\mathcal{U}_u(t):\mathrm{type}_m=1\}$，为每架无人机预留 $100$ 个 $14$ 维服务请求槽位并拼接 $5$ 维本机状态特征，构成 $1405$ 维下层观测向量 $\mathbf{o}_u^{\mathrm{offload}}$：其中 $5$ 维本机特征包含归一化二维坐标、当前接纳服务数占比、感知邻机数占比及对数回传速率，每个 $14$ 维请求槽位特征依次包含非空活跃槽位指示、任务数据量、服务类别、截止期、优先级、本地缓存命中指示、协作邻机存在指示、本机初始服务队列负载占比、基于式~\eqref{eq:ch3-cache-belief} 计算的本地与协作及宏基站三类路径预测归一化时延比、邻机最大边际可用算力以及终端二维相对坐标。下层离散卸载动作空间为 $\{0,1,\ldots,6\}$，依次对应本地执行、宏基站回传及五架无人机编号，并通过硬掩码屏蔽自身协作编号与不可达邻机。
 
-针对定理 3.2.1 揭示的预接纳观测盲区，本章提出如图~\ref{fig:ch3-overview}(b) 所示的预接纳需求扩展观测机制。记无人机 $u$ 在感知半径 $R_s=460\,\mathrm{m}$ 内观测到的未覆盖地面终端集合为 $\mathcal{V}_u^{\mathrm{un}}(t)=\{m\in\mathcal{U}_{\mathrm{uncov}}(t):\|\mathbf{w}_m(t)-\mathbf{q}_u(t)\|_2\leq R_s\}$，已被邻机覆盖接纳的终端不重复计入。当本机已关联终端数满足 $|\mathcal{U}_u(t)|<K_{\mathrm{slot}}$ 时，将 $\mathcal{V}_u^{\mathrm{un}}(t)$ 按距本机欧氏距离升序排列，距离相等按终端编号升序，截取前 $K_u^{\mathrm{un}}(t)=\min\big(|\mathcal{V}_u^{\mathrm{un}}(t)|,\,K_{\mathrm{slot}}-|\mathcal{U}_u(t)|\big)$ 个最近未覆盖终端构成可见子集 $\mathcal{V}_{u,\mathrm{vis}}^{\mathrm{un}}(t)$，在保留全部本机已关联终端之后依次填入剩余空闲槽位，不足 $30$ 槽处补零，即上层可见终端集合为：
+针对定理 3.2.1 揭示的预接纳观测盲区，本章提出如图~\ref{fig:ch3-overview}(b) 所示的预接纳需求扩展观测机制。首先将本机已关联终端集 $\mathcal{U}_u(t)$ 按距本机欧氏距离与终端编号升序截取至多 $K_{\mathrm{slot}}=30$ 项构成上层可见关联子集 $\mathcal{U}_{u,\mathrm{vis}}(t)=\operatorname{Top}_{K_{\mathrm{slot}}}(\mathcal{U}_u(t))$（该截断仅作用于上层固定槽位观测，不影响下层全部接纳请求的处理）。记无人机 $u$ 在感知半径 $R_s=460\,\mathrm{m}$ 内观测到的未覆盖地面终端集合为 $\mathcal{V}_u^{\mathrm{un}}(t)=\{m\in\mathcal{U}_{\mathrm{uncov}}(t):\|\mathbf{w}_m(t)-\mathbf{q}_u(t)\|_2\leq R_s\}$，已被邻机覆盖接纳的终端不重复计入。将 $\mathcal{V}_u^{\mathrm{un}}(t)$ 按距本机欧氏距离与终端编号升序排列，截取前 $K_u^{\mathrm{un}}(t)=\min\big(|\mathcal{V}_u^{\mathrm{un}}(t)|,\,K_{\mathrm{slot}}-|\mathcal{U}_{u,\mathrm{vis}}(t)|\big)$ 个最近未覆盖终端构成可见未覆盖子集 $\mathcal{V}_{u,\mathrm{vis}}^{\mathrm{un}}(t)$，在优先填入 $\mathcal{U}_{u,\mathrm{vis}}(t)$ 之后依次填入剩余空闲槽位，不足 $30$ 槽处补零，即上层可见终端集合为：
 \begin{equation}
-    \mathcal L_u(t)=\mathcal U_u(t)\cup\mathcal V_{u,\mathrm{vis}}^{\mathrm{un}}(t),\qquad
+    \mathcal U_{u,\mathrm{vis}}(t)=\operatorname{Top}_{K_{\mathrm{slot}}}\!\big(\mathcal U_u(t)\big),\quad
+    \mathcal L_u(t)=\mathcal U_{u,\mathrm{vis}}(t)\cup\mathcal V_{u,\mathrm{vis}}^{\mathrm{un}}(t),\quad
     |\mathcal L_u(t)|\leq K_{\mathrm{slot}}=30.
     \label{eq:ch3-slot-selection}
 \end{equation}
@@ -309,7 +304,7 @@
     \end{aligned}
     \label{eq:ch3-lower-reward-lagrange}
 \end{equation}
-式中，$w_{\mathrm{dsr}}^{\mathrm{low}}=3.40$，$w_{\mathrm{lat}}^{\mathrm{low}}=4.0$，$w_{\mathrm{mbs}}^{\mathrm{low}}=0.35$，$\rho_{\mathrm{MBS},t}^{\mathrm{low}}$ 为已接纳服务请求卸载至宏基站的比例，目标下限 $\mathrm{DSR}_{\mathrm{target}}^{\mathrm{low}}=0.18$，宏基站配额上限 $\eta_{\mathrm{MBS}}^{\max}=0.03$，步长 $\alpha_\lambda=0.1$，上限 $\lambda_{\max}=10.0$，初值取 $\lambda_{\mathrm{dsr}}(0)=\lambda_{\mathrm{mbs}}(0)=0$，$\bar{v}_{\mathrm{dsr}},\bar{v}_{\mathrm{mbs}}\geq 0$ 为单轮采样窗口内对应违例项的均值；当 $A_t=0$ 时取 $r_t^{\mathrm{low}}=0$。下层质量掩码在始终保留本地执行动作的基础上，要求协作卸载的启发式预测时延不超过 $1.50D_m$ 且不超过最优本地或宏基站预测时延的 $1.35$ 倍，同时邻机算力份额比不低于 $0.25$。由于 $\bar{v}_{\mathrm{dsr}},\bar{v}_{\mathrm{mbs}}$ 非负，式~\eqref{eq:ch3-lower-reward-lagrange} 构成单侧累加限幅的自适应违例惩罚机制；其中 $\eta_{\mathrm{MBS}}^{\max}=0.03$ 的配额约束在抑制在线回传拥塞的同时也限制了高接纳密度下的宏基站分流比例，这一现象将在第四章 4.4.3 节的快照桥接分析中进一步印证。
+式中，$w_{\mathrm{dsr}}^{\mathrm{low}}=3.40$，$w_{\mathrm{lat}}^{\mathrm{low}}=4.0$，$w_{\mathrm{mbs}}^{\mathrm{low}}=0.35$，$\rho_{\mathrm{MBS},t}^{\mathrm{low}}$ 为已接纳服务请求卸载至宏基站的比例，目标下限 $\mathrm{DSR}_{\mathrm{target}}^{\mathrm{low}}=0.18$，宏基站配额上限 $\eta_{\mathrm{MBS}}^{\max}=0.03$，步长 $\alpha_\lambda=0.1$，上限 $\lambda_{\max}=10.0$，初值取 $\lambda_{\mathrm{dsr}}(0)=\lambda_{\mathrm{mbs}}(0)=0$，$\bar{v}_{\mathrm{dsr}},\bar{v}_{\mathrm{mbs}}\geq 0$ 为单轮采样窗口内对应违例项的均值；当 $A_t=0$ 时约定当步两项违例值与下层奖励 $r_t^{\mathrm{low}}$ 均取 $0$。下层质量掩码在始终保留本地执行动作的基础上，要求协作卸载的启发式预测时延不超过 $1.50D_m$ 且不超过最优本地或宏基站预测时延的 $1.35$ 倍，同时邻机算力份额比不低于 $0.25$。由于 $\bar{v}_{\mathrm{dsr}},\bar{v}_{\mathrm{mbs}}$ 非负，式~\eqref{eq:ch3-lower-reward-lagrange} 构成单侧累加限幅的自适应违例惩罚机制；其中 $\eta_{\mathrm{MBS}}^{\max}=0.03$ 的配额约束在抑制在线回传拥塞的同时也限制了高接纳密度下的宏基站分流比例，这一现象将在第四章 4.4.3 节的快照桥接分析中进一步印证。
 
 \section{仿真案例与结果分析}
 \label{sec:upper-evidence}
@@ -475,7 +470,7 @@
     \label{fig:ch3-admission-quality}
 \end{figure}
 
-依据第二章引理 2.3.1 的式~\eqref{eq:ch2-dsr-symmetric-diff} 对全部 $50$ 个配对评估单元逐单元执行对称分解并取平均，瀑布分解与三类请求结局构成分别如图~\ref{fig:ch3-admission-quality}(b) 和图~\ref{fig:ch3-admission-quality}(c) 所示：前端空间接纳扩张项平均贡献 $+4.87$ 个百分点，后端条件完成率稀释项平均抵消 $-2.02$ 个百分点，二者相加严格等于端到端 $\mathrm{DSR}$ 净增益 $+2.85$ 个百分点；若直接将宏观均值代入中点差分公式，所得前端项 $+4.89$ 个百分点与逐单元均值之间仅相差 $0.02$ 个百分点，对应式~\eqref{eq:ch3-mean-decomposition} 中的跨单元接纳与质量负协方差项。此外，每生成服务请求惩罚系统时延 $\bar{T}_{\mathrm{sys}}^{\mathrm{pen}}$ 由 $33.73\,\mathrm{s}$ 显著下降至 $28.15\,\mathrm{s}$，降低 $5.58\,\mathrm{s}$，配对 $95\%$ 置信区间为 $[-8.03,-3.12]\,\mathrm{s}$；Jain 服务公平性指数由 $0.8665$ 提升至 $0.9210$，净增 $+0.0544$，配对 $95\%$ 置信区间为 $[+0.0361,+0.0728]$，表明集群在改善热点接入的同时显著提升了跨终端服务覆盖的均衡度。
+依据第二章引理 2.3.1 的式~\eqref{eq:ch2-dsr-symmetric-diff} 对全部 $50$ 个配对评估单元逐单元执行对称分解并取平均，瀑布分解与三类请求结局构成分别如图~\ref{fig:ch3-admission-quality}(b) 和图~\ref{fig:ch3-admission-quality}(c) 所示：前端空间接纳扩张项平均贡献 $+4.87$ 个百分点，后端条件完成率稀释项平均抵消 $-2.02$ 个百分点，二者相加严格等于端到端 $\mathrm{DSR}$ 净增益 $+2.85$ 个百分点；若直接将宏观均值代入中点差分公式，所得前端项 $+4.89$ 个百分点与逐单元均值之间仅相差 $0.02$ 个百分点，源于跨评估单元平均条件完成率 $\bar{\eta}_b$ 与接纳率增量 $\alpha_b^{(1)}-\alpha_b^{(0)}$ 之间的弱负协方差（前后端两项跨单元协方差之和对应式~\eqref{eq:ch3-mean-decomposition} 的单元均值协方差差分）。此外，每生成服务请求惩罚系统时延 $\bar{T}_{\mathrm{sys}}^{\mathrm{pen}}$ 由 $33.73\,\mathrm{s}$ 显著下降至 $28.15\,\mathrm{s}$，降低 $5.58\,\mathrm{s}$，配对 $95\%$ 置信区间为 $[-8.03,-3.12]\,\mathrm{s}$；Jain 服务公平性指数由 $0.8665$ 提升至 $0.9210$，净增 $+0.0544$，配对 $95\%$ 置信区间为 $[+0.0361,+0.0728]$，表明集群在改善热点接入的同时显著提升了跨终端服务覆盖的均衡度。
 
 为进一步在微观时空尺度直观印证空间部署差异，图~\ref{fig:ch3-trajectory-coverage} 与表~\ref{tab:ch3-trajectory} 对比了独立确认集中代表性中位增益训练种子 $7541$ 在确认工作负载 $2203$ 首个测试回合上的完整 $1000$ 步执行轨迹及第 $500$ 时隙移动前覆盖快照，两种策略均加载各自冻结检查点并在相同的初始部署与外生随机流下回放。
 

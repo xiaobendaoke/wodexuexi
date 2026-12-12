@@ -33,11 +33,13 @@
 \label{sec:tx-cmp-model}
 \label{sec:ch4-final-load}
 
-沿用第二章式~\eqref{eq:ch2-byte-bit}、式~\eqref{eq:ch2-shared-computation} 与第三章式~\eqref{eq:ch3-service-three-paths} 的移动前几何信道及路径定义，记请求 $m$ 的上行接入上传耗时为 $U_m=8L_m/R^{\mathrm{edge}}_{m,u_m}$，其带宽按来源无人机 $u_m$ 的当步全部关联终端数均分且不随卸载目标改变；服务镜像缺失回源耗时记为 $V_{j,s}=8B_s/R^{\mathrm{bh}}_{j,\mathrm{M}}$，机间输入转发耗时记为 $I_{m,u,v}=8L_m/R^{\mathrm{inter}}_{u,v}$。快照重评估直接读取时隙起点冻结的真实二值缓存状态 $h_{j,s}\in\{0,1\}$，由此可将请求 $m$ 选择目标节点 $v\in\mathcal{J}$ 时的非计算通信与回源总耗时统一记为 $T_{m,v}^{\mathrm{comm}}$：当 $v=u_m$ 时取 $U_m+(1-h_{u_m,s_m})V_{u_m,s_m}$，当 $v\in\mathcal{N}_{u_m}$ 时取 $U_m+I_{m,u_m,v}+(1-h_{v,s_m})V_{v,s_m}$，当 $v=\mathrm{MBS}$ 时取 $U_m+8L_m/R^{\mathrm{bh}}_{u_m,\mathrm{M}}$。给定完整分配向量 $\mathbf{a}\in\mathcal{A}$，先汇总分配至无人机 $j\in\mathcal{U}$ 执行计算的服务任务子集 $\mathcal{M}_j(\mathbf{a})=\{m\in\mathcal{M}:d_m(a_m)=j\}$ 及其并发负载计数 $N_j(\mathbf{a})=|\mathcal{M}_j(\mathbf{a})|$，再结合机载等份共享算力 $F_j/N_j(\mathbf{a})$ 与宏基站固定算力 $F_{\mathrm{M}}=200\,\mathrm{GHz}$，得到请求 $m$ 的端到端完成时延：
+沿用第二章式~\eqref{eq:ch2-byte-bit}、式~\eqref{eq:ch2-shared-computation} 与第三章式~\eqref{eq:ch3-service-three-paths} 的移动前几何信道及路径定义，记请求 $m$ 的上行接入上传耗时为 $U_m=8L_m/R^{\mathrm{edge}}_{m,u_m}$，其带宽按来源无人机 $u_m$ 的当步全部关联终端数均分且不随卸载目标改变；服务镜像缺失回源耗时记为 $V_{j,s}=8B_s/R^{\mathrm{bh}}_{j,\mathrm{M}}$，机间输入转发耗时记为 $I_{m,u,v}=8L_m/R^{\mathrm{inter}}_{u,v}$。快照重评估直接读取时隙起点冻结的真实二值缓存状态 $h_{j,s}\in\{0,1\}$，由此可将请求 $m$ 选择目标节点 $v\in\mathcal{J}$ 时的非计算通信与回源总耗时统一记为 $T_{m,v}^{\mathrm{comm}}$：当 $v=u_m$ 时取 $U_m+(1-h_{u_m,s_m})V_{u_m,s_m}$，当 $v\in\mathcal{N}_{u_m}$ 时取 $U_m+I_{m,u_m,v}+(1-h_{v,s_m})V_{v,s_m}$，当 $v=\mathrm{MBS}$ 时取 $U_m+8L_m/R^{\mathrm{bh}}_{u_m,\mathrm{M}}$。给定完整分配向量 $\mathbf{a}\in\mathcal{A}$，对任意可选执行节点 $j\in\mathcal{J}=\mathcal{U}\cup\{\mathrm{MBS}\}$ 汇总分配至该节点的服务任务子集 $\mathcal{M}_j(\mathbf{a})=\{m\in\mathcal{M}:d_m(a_m)=j\}$ 及其并发负载计数 $N_j(\mathbf{a})=|\mathcal{M}_j(\mathbf{a})|$；再结合机载等份共享算力 $F_j/N_j(\mathbf{a})$（$j\in\mathcal{U}$）与宏基站固定算力 $F_{\mathrm{M}}=200\,\mathrm{GHz}$，记请求 $m$ 的目标执行节点为 $j_m=d_m(a_m)$，得到其端到端完成时延：
 \begin{equation}
-    T_m(\mathbf{a})=T_{m,d_m(a_m)}^{\mathrm{comm}}
-    +\mathbb{I}\{d_m(a_m)\in\mathcal{U}\}\frac{C_m N_{d_m(a_m)}(\mathbf{a})}{F_{d_m(a_m)}}
-    +\mathbb{I}\{d_m(a_m)=\mathrm{MBS}\}\frac{C_m}{F_{\mathrm{M}}}.
+    T_m(\mathbf{a})=T_{m,j_m}^{\mathrm{comm}}
+    +\begin{cases}
+    C_m N_{j_m}(\mathbf{a})/F_{j_m}, & j_m\in\mathcal{U},\\
+    C_m/F_{\mathrm{M}}, & j_m=\mathrm{MBS}.
+    \end{cases}
     \label{eq:ch4-actual-service-paths}
 \end{equation}
 在反事实重评估过程中，每个候选分配均在冻结初始状态的独立私有副本上执行结算：同批次多个缺失同一服务镜像的请求各自计入当步回源下载耗时，私有副本内的缓存访问更新不向后续候选泄漏，故评估结果与候选遍历顺序严格无关；对地回传时延遵循第二章假设 2.2.2 的协议 I 单拍近似，按 $8L_m/R^{\mathrm{bh}}_{u_m,\mathrm{M}}$ 计算而不叠加在线配额惩罚。
@@ -143,7 +145,7 @@
         \midrule
         Heuristic-Control & 自身即初值 & 原启发式规则，不迭代 & 单次构造 \\
         Greedy-Single-Pass & Heuristic-Control & 逐请求自身字典序代价 & 单轮顺序扫描 \\
-        Iterative-Base & Greedy-Single-Pass & 被迁移请求自身代价 & 自身无改善/环路/预算 \\
+        Iterative-Base & Greedy-Single-Pass & 被迁移请求自身代价 & 自身无改善/守卫/预算 \\
         MC-ITR & Greedy-Single-Pass & 系统整体字典序目标 & 邻域无改善/预算退出 \\
         \bottomrule
     \end{sysutabular}
@@ -156,7 +158,13 @@ Greedy-Single-Pass 以 Heuristic-Control 输出为初值，按地面终端编号
 \end{equation}
 扫描至请求 $m$ 时，算法基于完整批量结算评估各候选动作下的 $f_m$，仅在存在使 $f_m$ 严格下降的目标节点时更新选择，平局保持原动作，单轮扫描完毕后不再回看前序请求。
 
-Iterative-Base 从 Greedy-Single-Pass 的输出分配出发，多轮重复枚举单请求迁移，筛选使被迁请求自身代价 $f_m$ 严格改善的候选动作，并按个体代价改善幅度、请求编号与目标编号择优更新。不同于具备精确势函数或序数势函数从而保证自利更新收敛的同质干扰卸载博弈\cite{monderer1996potential,chen2016efficient}，在本章异构截止时间、异构计算周期与批量等份算力共享并存的条件下，个体二元代价 $f_m(\mathbf{a})$ 并不构成与系统全局目标 $F(\mathbf{a})$ 对齐的势函数：如表~\ref{tab:ch4-externality-example} 所示，单请求自利改进可能引发系统超时总数上升，也可能在有限离散状态空间中形成状态环路，故算法显式维护已访问分配集合，在无个体改善、触发环路守卫或达到轮数上限时终止。
+Iterative-Base 从 Greedy-Single-Pass 的输出分配出发，多轮重复枚举单请求迁移，筛选使被迁请求自身代价 $f_m$ 严格改善的候选动作，并按个体代价改善幅度、请求编号与目标编号择优更新。在固定快照与确定性结算条件下，因个体代价满足 $f_m(\mathbf{a}')<_{\mathrm{lex}}f_m(\mathbf{a})\iff T_m(\mathbf{a}')<T_m(\mathbf{a})$ 且 $C_m>0$，可构造加权精确势函数\cite{monderer1996potential,chen2016efficient}：
+\[
+    \Psi(\mathbf{a})=\sum_{m\in\mathcal{M}}\frac{T_{m,d_m(a_m)}^{\mathrm{comm}}}{C_m}
+    +\sum_{u\in\mathcal{U}}\frac{N_u(\mathbf{a})\big(N_u(\mathbf{a})+1\big)}{2F_u}
+    +\frac{N_{\mathrm{MBS}}(\mathbf{a})}{F_{\mathrm{M}}},
+\]
+使得任意单请求严格自利迁移均满足 $\Psi(\mathbf{a}')-\Psi(\mathbf{a})=\big(T_m(\mathbf{a}')-T_m(\mathbf{a})\big)/C_m<0$。因此，精确算术下的严格自利更新在有限分配空间中单调降低 $\Psi(\mathbf{a})$ 而不会形成状态环路（实现中保留已访问状态集合作为浮点容差异常守卫及轮数预算保护）；然而在本章异构截止时间与批量等份算力共享耦合下，个体势函数 $\Psi(\mathbf{a})$ 与系统全局字典序目标 $F(\mathbf{a})$ 并不一致：如表~\ref{tab:ch4-externality-example} 所示，使 $\Delta\Psi<0$ 的个体自利改进仍可能因算力稀释外部性引发系统超时总数 $F_1$ 上升并停滞于劣质纳什均衡。
 
 MC-ITR 同样以 Greedy-Single-Pass 输出作为共享初值，但将接受判据替换为系统全批次字典序目标 $F(\mathbf{a})$ 的严格改善。令 Iterative-Base 与 MC-ITR 共享完全相同的贪心起点、候选集合与快照结算器，可将两者的性能差异严格归因于“个体自利判据”与“全批次协同判据”之间的机制区别。
 
@@ -230,18 +238,18 @@ MC-ITR 同样以 Greedy-Single-Pass 输出作为共享初值，但将接受判�
 再由定义 4.3.1 中 $F(\mathbf{a}')<_{\mathrm{lex}}F(\mathbf{a})$ 蕴含 $F_1(\mathbf{a}')\leq F_1(\mathbf{a})$，立得式~\eqref{eq:ch4-strict-descent}。（2）因每个请求的硬可行集满足 $1\leq|\mathcal{C}_m|\leq N+1$，联合分配空间基数 $|\mathcal{A}|=\prod_{m\in\mathcal{M}}|\mathcal{C}_m|\leq(N+1)^K<\infty$。由评价器确定性及 $<_{\mathrm{lex}}$ 的反自反性与传递性可知，对任意 $0\leq r_1<r_2$ 恒有 $F(\mathbf{a}^{r_2})<_{\mathrm{lex}}F(\mathbf{a}^{r_1})$，故 $\mathbf{a}^{r_2}\neq\mathbf{a}^{r_1}$，接受序列不出现重复分配状态，至多接受 $\min(R_{\max},|\mathcal{A}|-1)$ 步后必定终止。（3）若算法由“邻域无改善”出口返回 $\mathbf{a}^*$，则完整遍历 $\mathcal{N}_1(\mathbf{a}^*)$ 后不存在满足 $F(\mathbf{a}')<_{\mathrm{lex}}F(\mathbf{a}^*)$ 的单迁邻居；由 $\mathbb{N}\times\mathbb{R}$ 上二元字典序 $\leq_{\mathrm{lex}}$ 的全序性，对任意 $\mathbf{a}'\in\mathcal{N}_1(\mathbf{a}^*)$ 必有 $F(\mathbf{a}^*)\leq_{\mathrm{lex}}F(\mathbf{a}')$，即式~\eqref{eq:ch4-conditional-local-optimum} 成立。至此，定理 4.3.1 证毕。
 \end{proof}
 
-由定理 4.3.1 可知，MC-ITR 在任意冻结快照上严格保证输出解不劣于共享贪心初值 $\mathbf{a}^0$，且在未触及轮数上限时严格认证单请求邻域局部最优。与此同时，在非凸离散组合空间中，单请求邻域局部最优并不必然等价于全局最优：如表~\ref{tab:ch4-local-counterexample} 构造的双请求双节点离散算例所示，初始分配 $(0,0)$ 的目标为 $(1,1.00)$，任意单请求迁移邻居 $(0,1)$ 与 $(1,0)$ 均使超时数升至 $2$，导致单请求邻域搜索在 $(0,0)$ 处构成局部不动点；唯有同时调整两项请求至 $(1,1)$，方能将目标降至全局最优 $(0,0.80)$。因此，针对多请求同步交换耦合引发的局部与全局间隙，本章将在 4.4.2 节通过精确穷举基准予以定量核验。
+由定理 4.3.1 可知，MC-ITR 在任意冻结快照上严格保证输出解不劣于共享贪心初值 $\mathbf{a}^0$，且在未触及轮数上限时严格认证单请求邻域局部最优。与此同时，在缓存耦合与批量算力共享并存的非凸离散空间中，单请求邻域局部最优并不必然等价于全局最优：考虑表~\ref{tab:ch4-local-counterexample} 所示的双请求双无人机物理算例，设请求 $1,2$ 分别关联无人机 $0,1$，截止期均为 $D_1=D_2=1.20\,\mathrm{s}$，单任务独享计算耗时均为 $C_m/F_u=0.60\,\mathrm{s}$（同机双任务共享时为 $1.20\,\mathrm{s}$），上行上传耗时 $U_m=0.20\,\mathrm{s}$、机间转发耗时 $I=0.10\,\mathrm{s}$、缺失镜像回源耗时 $V=0.60\,\mathrm{s}$，且两机呈交叉缓存命中（$h_{0,s_1}=0,h_{1,s_1}=1$ 及 $h_{1,s_2}=0,h_{0,s_2}=1$），故各自留本地通信回源总耗时为 $0.80\,\mathrm{s}$、交叉协作通信总耗时为 $0.30\,\mathrm{s}$。在初始分配 $(0,1)$ 处，两请求时延均为 $1.40\,\mathrm{s}$、系统目标为 $(2,1.167)$；任意单请求迁移邻居 $(0,0)$ 或 $(1,1)$ 均因目标机双任务算力均分使两请求时延升至 $(2.00,1.50)\,\mathrm{s}$ 或 $(1.50,2.00)\,\mathrm{s}$、目标恶化为 $(2,1.458)$，从而在 $(0,1)$ 处构成单请求邻域局部最优不动点；唯有两请求同步交叉交换至 $(1,0)$，方能同时利用邻机缓存命中与单机独享算力将两请求时延均降至 $0.90\,\mathrm{s}$，抵达全局最优 $(0,0.750)$。因此，针对多请求同步交换耦合引发的局部与全局间隙，本章将在 4.4.2 节通过精确穷举基准予以定量核验。
 
 \begin{table}[!htbp]
  \centering
- \bicaption{单请求局部最优不蕴含全局最优的离散构造}{Discrete construction separating one-request local and global optima}
+ \bicaption{交叉缓存命中与算力共享下单请求局部最优不蕴含全局最优的构造例}{Constructed example separating one-request local and global optima under cross-cache hits and compute sharing}
  \label{tab:ch4-local-counterexample}
  \begin{tabular}{lcccc}
  \toprule
- 分配 & $(0,0)$ & $(0,1)$ & $(1,0)$ & $(1,1)$\\
+ 执行节点分配 $(d_1,d_2)$ & $(0,1)$ 初值 & $(0,0)$ 单迁 & $(1,1)$ 单迁 & $(1,0)$ 联合交换\\
  \midrule
- 构造字典序目标 & $(1,1.00)$ & $(2,1.20)$ & $(2,1.20)$ & $(0,0.80)$\\
- 初始解邻域关系 & 初值 & 单请求迁移 & 单请求迁移 & 两请求联合迁移\\
+ 请求 $1,2$ 完成时延 ($\mathrm{s}$) & $(1.40,\,1.40)$ & $(2.00,\,1.50)$ & $(1.50,\,2.00)$ & $(0.90,\,0.90)$\\
+ 系统二元字典序目标 $(F_1,F_2)$ & $(2,\,1.167)$ & $(2,\,1.458)$ & $(2,\,1.458)$ & $(0,\,0.750)$\\
  \bottomrule
  \end{tabular}
 \end{table}
