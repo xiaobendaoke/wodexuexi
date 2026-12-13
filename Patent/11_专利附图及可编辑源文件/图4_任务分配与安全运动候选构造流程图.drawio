@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="Electron" version="24.7.0" type="device">
+  <diagram id="fig_1" name="图4_候选动作构造流程图">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1080" pageHeight="760" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="grp2" value="下层候选分配方案集合构造" style="rounded=0;html=0;dashed=0;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontFamily=Microsoft YaHei;fontSize=13;fontStyle=1;strokeWidth=1.4;verticalAlign=top;align=left;spacingTop=6;spacingLeft=14;spacingRight=0;" vertex="1" parent="1">
+          <mxGeometry x="25" y="20" width="485" height="600" as="geometry" />
+        </mxCell>
+        <mxCell id="box3" value="生成基础候选分配方案集合&#10;（前缀模型贪心提议、两次抽样及队列启发式）" style="rounded=0;html=0;dashed=0;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;strokeWidth=1.5;verticalAlign=middle;align=center;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="55" y="72" width="425" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="box4" value="构造防级联超时安全分配方案&#10;• 层级0/层级1：自身可完成按四元字典序择优&#10;• 层级2：自身不可行任务按六元键优先减少新增级联超时&#10;  且不累入后续可行任务的预测负载" style="rounded=0;html=0;dashed=0;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;strokeWidth=1.5;verticalAlign=middle;align=center;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="55" y="200" width="425" height="114" as="geometry" />
+        </mxCell>
+        <mxCell id="box5" value="去重并入候选分配方案集合并注入设定先验概率质量&#10;（其余基础分配候选先验按比例缩放重归一化）" style="rounded=0;html=0;dashed=0;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;strokeWidth=1.5;verticalAlign=middle;align=center;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="55" y="362" width="425" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="box6" value="输出合法候选分配方案集合&#10;及基准分配先验分布" style="rounded=0;html=0;dashed=0;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;strokeWidth=1.5;verticalAlign=middle;align=center;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="55" y="492" width="425" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="edg7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;dashed=0;strokeColor=#000000;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="box3" target="box4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edg8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;dashed=0;strokeColor=#000000;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="box4" target="box5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edg9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;dashed=0;strokeColor=#000000;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="box5" target="box6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="grp10" value="上层候选联合位移集合构造" style="rounded=0;html=0;dashed=0;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontFamily=Microsoft YaHei;fontSize=13;fontStyle=1;strokeWidth=1.4;verticalAlign=top;align=left;spacingTop=6;spacingLeft=14;spacingRight=0;" vertex="1" parent="1">
+          <mxGeometry x="570" y="20" width="485" height="600" as="geometry" />
+        </mxCell>
+        <mxCell id="box11" value="根据历史需求分区、上传及转发积压生成位移提案&#10;逐一通过步长、边界及二次极值全路径连续防碰校验建基础库" style="rounded=0;html=0;dashed=0;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;strokeWidth=1.5;verticalAlign=middle;align=center;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="600" y="72" width="425" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="box12" value="紧迫度加权空间救援位移缩放扩展&#10;• 结合乐观服务耗时下界过滤可救援待接纳等待任务&#10;• 沿紧迫需求指向按多档步长缩放并逐一通过全路径防碰校验&#10;• 仅保留空间救援价值严格高于悬停基线的去重救援候选" style="rounded=0;html=0;dashed=0;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;strokeWidth=1.5;verticalAlign=middle;align=center;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="600" y="200" width="425" height="114" as="geometry" />
+        </mxCell>
+        <mxCell id="box13" value="追加高价值救援候选至基础安全位移库并注入救援先验质量&#10;（其余基础安全位移先验同步按比例缩放重归一化）" style="rounded=0;html=0;dashed=0;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;strokeWidth=1.5;verticalAlign=middle;align=center;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="600" y="362" width="425" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="box14" value="输出候选联合位移集合&#10;及条件运动先验分布" style="rounded=0;html=0;dashed=0;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;strokeWidth=1.5;verticalAlign=middle;align=center;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="600" y="492" width="425" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="edg15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;dashed=0;strokeColor=#000000;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="box11" target="box12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edg16" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;dashed=0;strokeColor=#000000;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="box12" target="box13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edg17" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;dashed=0;strokeColor=#000000;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="box13" target="box14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="box18" value="组合形成合法候选动作对集合并输入通信释放时间两阶段串联排队解析近似特征提取" style="rounded=1;arcSize=45;html=0;dashed=0;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;strokeWidth=1.5;verticalAlign=middle;align=center;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="200" y="668" width="680" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="edg19" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;dashed=0;strokeColor=#000000;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.3;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="box6" target="box18">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="267.5" y="642" />
+              <mxPoint x="404.0" y="642" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edg20" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;dashed=0;strokeColor=#000000;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.7;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="box14" target="box18">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="812.5" y="642" />
+              <mxPoint x="676.0" y="642" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

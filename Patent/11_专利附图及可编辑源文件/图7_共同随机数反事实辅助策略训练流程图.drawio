@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="Electron" version="24.7.0" type="device">
+  <diagram id="fig_1" name="图7_反事实辅助训练流程图">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1100" pageHeight="880" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="box2" value="以步骤S201两轮规划蒸馏参考策略初始化双分支网络参数，并复制冻结为静态参考锚点" style="rounded=0;html=0;dashed=0;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;strokeWidth=1.5;verticalAlign=middle;align=center;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="175" y="20" width="750" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="grp3" value="步骤S202 真实双动作流闭环交互支路" style="rounded=0;html=0;dashed=0;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontFamily=Microsoft YaHei;fontSize=13;fontStyle=1;strokeWidth=1.4;verticalAlign=top;align=left;spacingTop=6;spacingLeft=14;spacingRight=0;" vertex="1" parent="1">
+          <mxGeometry x="30" y="145" width="480" height="435" as="geometry" />
+        </mxCell>
+        <mxCell id="box4" value="同一训练工作负载共享外生任务到达流&#10;并行运行两条独立动作流直至尾队列全排空" style="rounded=0;html=0;dashed=0;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;strokeWidth=1.5;verticalAlign=middle;align=center;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="60" y="200" width="420" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="box5" value="复用两阶段释放解析近似计算扩展势差塑性奖励&#10;更新价值网络后重算广义优势估计" style="rounded=0;html=0;dashed=0;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;strokeWidth=1.5;verticalAlign=middle;align=center;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="60" y="330" width="420" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="box6" value="按0.5阻尼系数计算留一标准化轨迹优势&#10;形成真实轨迹样本" style="rounded=0;html=0;dashed=0;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;strokeWidth=1.5;verticalAlign=middle;align=center;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="60" y="460" width="420" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="edg7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;dashed=0;strokeColor=#000000;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="box4" target="box5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edg8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;dashed=0;strokeColor=#000000;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="box5" target="box6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="grp9" value="步骤S202 共同随机数反事实辅助支路" style="rounded=0;html=0;dashed=1;dashPattern=6 4;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontFamily=Microsoft YaHei;fontSize=13;fontStyle=1;strokeWidth=1.4;verticalAlign=top;align=left;spacingTop=6;spacingLeft=14;spacingRight=0;" vertex="1" parent="1">
+          <mxGeometry x="590" y="145" width="480" height="435" as="geometry" />
+        </mxCell>
+        <mxCell id="box10" value="每隔预设活跃宏步构建去重反事实动作组&#10;（合并实际动作与至多前三项，按条件补抽一次）" style="rounded=0;html=0;dashed=0;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;strokeWidth=1.5;verticalAlign=middle;align=center;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="620" y="200" width="420" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="box11" value="同状态克隆推演分支并注入同一因果预测到达流&#10;执行首步候选加两步安全分配悬停的三步推演" style="rounded=0;html=0;dashed=0;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;strokeWidth=1.5;verticalAlign=middle;align=center;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="620" y="330" width="420" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="box12" value="计算拥塞门控评分并经组内中心化与非退化归一化&#10;得反事实组相对优势并形成反事实辅助样本" style="rounded=0;html=0;dashed=0;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;strokeWidth=1.5;verticalAlign=middle;align=center;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="620" y="460" width="420" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="edg13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;dashed=0;strokeColor=#000000;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="box10" target="box11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edg14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;dashed=0;strokeColor=#000000;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="box11" target="box12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edg15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;dashed=0;strokeColor=#000000;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;exitX=0.35;exitY=1.0;exitDx=0;exitDy=0;entryX=0.65;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="box2" target="box4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="437.5" y="112" />
+              <mxPoint x="333.0" y="112" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edg16" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;dashed=0;strokeColor=#000000;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;exitX=0.65;exitY=1.0;exitDx=0;exitDy=0;entryX=0.65;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="box2" target="box10">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="662.5" y="112" />
+              <mxPoint x="893.0" y="112" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="grp17" value="步骤S203 混合近端策略裁剪更新及在线部署" style="rounded=0;html=0;dashed=0;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontFamily=Microsoft YaHei;fontSize=13;fontStyle=1;strokeWidth=1.4;verticalAlign=top;align=left;spacingTop=6;spacingLeft=14;spacingRight=0;" vertex="1" parent="1">
+          <mxGeometry x="30" y="620" width="1040" height="238" as="geometry" />
+        </mxCell>
+        <mxCell id="box18" value="合并真实轨迹样本与按反事实优势权重缩放的反事实辅助样本，联合最小化：&#10;近端策略裁剪损失 + 策略香农熵正则项 + 相对于静态参考锚点的前向相对熵防遗忘约束" style="rounded=0;html=0;dashed=0;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;strokeWidth=1.5;verticalAlign=middle;align=center;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="85" y="670" width="930" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="box19" value="沿期望物理反馈通道反传更新双分支参数，验证集择优冻结并加载至协同控制节点在线下发控制指令" style="rounded=1;arcSize=45;html=0;dashed=0;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;strokeWidth=1.5;verticalAlign=middle;align=center;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="115" y="782" width="870" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="edg20" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;dashed=0;strokeColor=#000000;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.3;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="box6" target="box18">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="270" y="600" />
+              <mxPoint x="364" y="600" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edg21" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;dashed=0;strokeColor=#000000;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.7;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="box12" target="box18">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="830" y="600" />
+              <mxPoint x="736" y="600" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edg22" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;dashed=0;strokeColor=#000000;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="box18" target="box19">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

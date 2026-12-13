@@ -34,6 +34,7 @@ ROOT_ALLOWLIST = {
         '.vscode',
         '.zcode',
         '__pycache__',
+        'Patent',
         'docs',
         'environment',
         'latex',

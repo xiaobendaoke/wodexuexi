@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="Electron" version="24.7.0" type="device">
+  <diagram id="fig_1" name="图3_串联队列与释放机制图">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1200" pageHeight="660" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="grp2" value="物理环境跨时隙三阶段串联排队演化（基准微步长结合二次几何接触时刻切分）" style="rounded=0;html=0;dashed=0;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontFamily=Microsoft YaHei;fontSize=13;fontStyle=1;strokeWidth=1.4;verticalAlign=top;align=left;spacingTop=6;spacingLeft=14;spacingRight=0;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="1160" height="295" as="geometry" />
+        </mxCell>
+        <mxCell id="box3" value="待接纳等待任务&#10;本地留存等待入圈&#10;或超绝对截止期清除" style="rounded=0;html=0;dashed=1;dashPattern=5 4;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;strokeWidth=1.5;verticalAlign=middle;align=center;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="42" y="92" width="185" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="box4" value="阶段一：上行传输队列&#10;首次覆盖锁定来源无人机&#10;等时分共享边缘接入频段" style="rounded=0;html=0;dashed=0;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;strokeWidth=1.5;verticalAlign=middle;align=center;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="298" y="92" width="200" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="rh5" value="本地执行？" style="rhombus;html=0;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;strokeWidth=1.5;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="546" y="89" width="148" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="box6" value="阶段二：跨节点转发队列&#10;机间转发频段或&#10;对地宏基站回传频段" style="rounded=0;html=0;dashed=0;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;strokeWidth=1.5;verticalAlign=middle;align=center;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="748" y="92" width="185" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="box7" value="阶段三：计算队列&#10;目标执行节点就绪集&#10;先占式最早截止期优先" style="rounded=0;html=0;dashed=0;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;strokeWidth=1.5;verticalAlign=middle;align=center;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="986" y="92" width="174" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="edg8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;dashed=0;strokeColor=#000000;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="box3" target="box4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl9" value="自然接纳" style="text;html=0;strokeColor=none;fillColor=none;strokeWidth=0;fontColor=#000000;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=0;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="229" y="98" width="66" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="edg10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;dashed=0;strokeColor=#000000;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="box4" target="rh5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edg11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;dashed=0;strokeColor=#000000;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="rh5" target="box6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl12" value="否" style="text;html=0;strokeColor=none;fillColor=none;strokeWidth=0;fontColor=#000000;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=0;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="696" y="98" width="50" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="edg13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;dashed=0;strokeColor=#000000;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="box6" target="box7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl14" value="释放" style="text;html=0;strokeColor=none;fillColor=none;strokeWidth=0;fontColor=#000000;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=0;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="935" y="98" width="48" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="edg15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;dashed=0;strokeColor=#000000;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=1.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="rh5" target="box7">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="620.0" y="240" />
+              <mxPoint x="1073.0" y="240" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl16" value="是：目标执行节点即来源无人机，免跨节点转发直达计算就绪集" style="text;html=0;strokeColor=none;fillColor=none;strokeWidth=0;fontColor=#000000;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=0;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="665" y="250" width="360" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="grp17" value="通信释放时间两阶段串联排队解析近似算子（不启动离散事件队列仿真器）" style="rounded=0;html=0;dashed=1;dashPattern=6 4;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontFamily=Microsoft YaHei;fontSize=13;fontStyle=1;strokeWidth=1.4;verticalAlign=top;align=left;spacingTop=6;spacingLeft=14;spacingRight=0;" vertex="1" parent="1">
+          <mxGeometry x="20" y="345" width="1160" height="290" as="geometry" />
+        </mxCell>
+        <mxCell id="box18" value="近似阶段一：通信释放相对时刻解析递推&#10;• 按相对截止余量升序累计上行与转发耗时&#10;• 估算终点新覆盖等待任务的接纳及释放&#10;• 通信即超期任务实施乐观信道省略简化" style="rounded=0;html=0;dashed=0;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;strokeWidth=1.5;verticalAlign=middle;align=center;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="42" y="412" width="375" height="134" as="geometry" />
+        </mxCell>
+        <mxCell id="box19" value="近似阶段二：释放时间先占式最早截止期优先推进&#10;• 维护相对时刻下已释放且未过期计算就绪任务集&#10;• 早释放任务先行利用空闲算力消除虚假跨阶段阻塞&#10;• 晚释放紧迫任务到达释放时刻触发算力先占" style="rounded=0;html=0;dashed=0;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;strokeWidth=1.5;verticalAlign=middle;align=center;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="490" y="412" width="415" height="134" as="geometry" />
+        </mxCell>
+        <mxCell id="box20" value="输出结构化特征所需&#10;近似可完成分与&#10;近似溢出分" style="rounded=1;arcSize=45;html=0;dashed=0;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;strokeWidth=1.5;verticalAlign=middle;align=center;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="964" y="430" width="196" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="edg21" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;dashed=0;strokeColor=#000000;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="box18" target="box19">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl22" value="释放事件" style="text;html=0;strokeColor=none;fillColor=none;strokeWidth=0;fontColor=#000000;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=0;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="420" y="436" width="66" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="edg23" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;dashed=0;strokeColor=#000000;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="box19" target="box20">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
