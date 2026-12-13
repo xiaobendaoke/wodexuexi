@@ -15,7 +15,7 @@ doc=pymupdf.open(L/'main.pdf')
 pages={i+1:p.get_text() for i,p in enumerate(doc)}
 pn={i:norm(t) for i,t in pages.items()}
 def label(i):return doc[i-1].get_label() if i>8 and i!=20 else '无'
-write('pages','PDF 印刷或标签 提取字数 首段 末段 范围',[(i,label(i),len(t),t[:85],t[-55:],next(x for j,x in [(8,'前置'),(13,'摘要'),(20,'目录'),(31,'1'),(42,'2'),(63,'3'),(82,'4'),(113,'5'),(116,'6'),(122,'书目'),(124,'附属')] if i<=j)) for i,t in pages.items()])
+write('pages','PDF 印刷或标签 提取字数 首段 末段 范围',[(i,label(i),len(t),t[:85],t[-55:],next(x for j,x in [(8,'前置'),(13,'摘要'),(20,'目录'),(32,'1'),(44,'2'),(65,'3'),(84,'4'),(115,'5'),(118,'6'),(124,'书目'),(126,'附属')] if i<=j)) for i,t in pages.items()])
 aux=get(L/'main.aux')
 labs={k:(n,int(p)+20) for k,n,p in re.findall(r'\\newlabel\{(.*?)\}\{\{([^{}]*)\}\{(\d+)\}',aux)}
 files=[L/'main.tex',L/'main.pdf',L/'main.aux',L/'main.bbl',L/'reference.bib']
@@ -25,7 +25,7 @@ math=[];struc=[];claims=[];cit=[];lines=[];miss=[]
 for f in src:
  name=f.stem; t=clean(get(f));ls=t.splitlines()
  def ln(i):return 1+t.count('\n',0,i)
- anchors={1:dict(abstract=9,chap01=21,chap02=32,chap03=43,chap04=64,chap05=83,chap06=114,achievements=123,acknowledgements=124).get(name,106)}
+ anchors={1:dict(abstract=9,chap01=21,chap02=33,chap03=45,chap04=66,chap05=85,chap06=116,achievements=125,acknowledgements=126).get(name,106)}
  q={}
  for j,s in enumerate(ls,1):
   for key in re.findall(r'\\label\{(.+?)\}',s):

@@ -23,13 +23,13 @@ log('cf0 SHA and match',h(original),json.loads(original)==cf['confirmation_analy
 for item in ['source_sha256','model_sha256','parent_checkpoint_sha256']:
  log(item,'different', [k for k,v in a[item].items() if b[item].get(k)!=v])
  base=P if item=='model_sha256' else R
- log('missing or mismatch now (raw or LF)',[k for k,v in b[item].items() if not (base/k).exists() or v not in (h((base/k).read_bytes()),h((base/k).read_bytes().replace(b'\r\n',b'\n')))])
+ log('missing or mismatch now (raw/LF/CRLF)',[k for k,v in b[item].items() if not (base/k).exists() or v not in (h((base/k).read_bytes()),h((base/k).read_bytes().replace(b'\r\n',b'\n')),h((base/k).read_bytes().replace(b'\r\n',b'\n').replace(b'\n',b'\r\n')))])
 for k,v in a['source_sha256'].items():
  if v==b['source_sha256'][k]:continue
  matches=[]
  for rev in subprocess.check_output(['git','log','--format=%H','--',k],cwd=R).decode().splitlines():
   raw=subprocess.check_output(['git','show',rev+':'+k],cwd=R)
-  if h(raw)==v:matches.append(rev)
+  if v in [h(raw),h(raw.replace(b'\n',b'\r\n'))]:matches.append(rev)
  log('cf0 frozen matching revision for',k,matches,'same commit matches',h(git(k))==v)
 log('frozen times',a['frozen_at_utc'],b['frozen_at_utc'],'same confirmation?',a['confirmation_workloads']==b['confirmation_workloads'])
 for z in ['joint_rl_finetuned','joint_no_expectation_rl_finetuned','decomposed_rl_finetuned']:
@@ -47,20 +47,20 @@ for jobs in [[(0,1,2,2,1),(.2,.2,.5,.5,2)],[(0,.5,.5,.5,1)],[(0,1,1,1,1),(0,.1,1
 log('endpoint and midpoint',np.hypot(199.9,7.5),199.9)
 # production neighborhood search over a concrete 5 UAV feasible synthetic snapshot.
 # Coordinates of first two UAVs at (50,50),(250,50); other nodes (50,650),(350,650),(650,650).
-# one request at each of the first two UAVs. Cross-cached; mirror size tuned within catalogue range
+# two service requests 100m south of (50,50) in +y direction, plus three content UEs. Both images cached. Node IDs relabeled, capacities 60,50 GHz.
 def tx(L,B,d2):return 8*L/(B*math.log2(1+.5*3.244132e-4/(d2*1e-13)))
-L=4.9e6;C=L*2700;D=.75
-F=[75e9,60e9,200e9]
-U=tx(L,40e6,100**2);I=tx(L,20e6,200**2)
+L=4.9e6;C=L*2700;D=[.65,.8]
+F=[60e9,50e9,200e9]
+U=5*tx(L,40e6,20000);I=tx(L,20e6,200**2)
 def tim(a,i):
- j=a[i];d2=(300-200*i)**2+300**2+70**2
- return U+(tx(1e6,.75e6,d2) if j==i else I if j<2 else tx(L,.75e6,d2))+C*(a.count(j) if j<2 else 1)/F[j]
+ j=a[i];d2=300**2+300**2+70**2
+ return U+(0 if j==0 else I if j<2 else tx(L,.75e6,d2))+C*(a.count(j) if j<2 else 1)/F[j]
 def objective(a):
  vals=[tim(a,i)for i in range(2)]
- return sum(t>D for t in vals),sum(vals)/(2*D)
+ return sum(x>d for x,d in zip(vals,D)),sum(x/d for x,d in zip(vals,D))/2
 cands=[(0,1,2)]*2
 for x in itertools.product(*cands):log(x,[tim(x,i)for i in range(2)],objective(x))
-log('local',best_improvement(cands,(0,1),objective,tau=0),'exact',exact_small(cands,objective))
+log('local',best_improvement(cands,(1,0),objective,tau=0),'exact',exact_small(cands,objective))
 log('empty',best_improvement([],(),lambda a:(0,0),tau=0))
 log('budget',best_improvement([[0,1]]*2,(0,0),lambda x:(2-sum(x),0),tau=0,max_rounds=1))
 rng=np.random.default_rng(20261212)
@@ -126,4 +126,68 @@ row['prior'][:]=1/K
 fn=lambda:rl.ppo_actor_loss_and_gradient(row,model,(0,0),-27.,-1.,ent_coef=0,kl_coef=0,l2_reg=0)
 z=model['parameters']['allocation']['w'];old=z[0];l,g=fn();z[0]+=1e-6
 log('saturated ratio',l,'analytic',g['allocation']['w'][0],'numerical',(fn()[0]-l)/1e-6)
+fp.close()
+
+
+from scipy.stats import t as student
+fp=(V/'secondary.txt').open('w',encoding='utf8')
+A=B.parent/'chapter34_20261004'
+for k,v in js(A/'mc_itr_trace_example.json')['snapshots'].items():
+ for name,r in v['methods'].items():
+  log(k,name,r['trace'],r['termination'])
+  if name=='mc_itr':assert all(b0<a0 for a0,b0 in zip(r['trace'],r['trace'][1:]))
+for j in js(A/'source_manifest.json')['sources']:
+ f=A/j['file'];log(f.name,'exact hash',h(f.read_bytes())==j['sha256'])
+def rows(f):return list(csv.DictReader(f.open(encoding='utf-8-sig')))
+for r in rows(A/'confirmation_units.csv'):
+ if r['training_seed']=='7541' and r['workload_seed']=='2203':log(r)
+D=js(V/'recalc3.json')['confirm'];log('dsr',D['DSR'],'alpha',D['Admission fraction'],'eta term',D['mid_eta'])
+u=js(A/'exact_competitive_verification.json')['records'];v=[z for z in u if z['objectives']['mc_itr'][0]>z['objectives']['exact_small'][0]]
+log('same source',sum(z['has_same_source_uav'] for z in u),'miss K',np.unique([z['num_requests']for z in v],return_counts=True),'space',max(z['assignment_space']for z in u),np.mean([z['assignment_space']for z in u]))
+for k in ['main','exact_small']:
+ x=js(V/'recalc4.json')[k];log(k,x['mc_itr']['mean'],x['iterative_base']['delta'],x['iterative_base']['ci95'])
+source=js(B/'source_manifest.json')['sources']
+bad=[]
+for k,v in js(V/'records5.json').items():
+ f=P/k;expected=source[f.relative_to(R).as_posix()]
+ if expected!=v and h(f.read_bytes().replace(b'\r\n',b'\n'))!=expected:bad.append(k)
+log('816 source mismatch',bad)
+summary=js(V/'recalc5.json')
+for r in rows(B/'confirmation_summary.csv'):
+ z=r['arm'];x=summary[z];assert list(map(int,[r[k]for k in ('generated','admitted','success')]))==x['counts'][0]
+ assert np.allclose([float(r[k])for k in ('decision_mean_s','decision_p95_s','over_1s','engine_steps','forecast_calls')],[x[k] for k in ('mean','p95','slow','engine_steps','forecast')])
+for r in rows(B/'arrival_cohorts.csv'):
+ assert np.allclose([int(r[k])for k in ('generated','admitted','success')],summary[r['arm']]['counts'][['all','pre','peak','post','nonpeak'].index(r['phase'])])
+for r in rows(B/'stage_decision_cost.csv'):
+ assert np.allclose([float(r[k+'_mean_s']) for k in ('pre','peak','post')],summary[r['arm']]['stage'])
+for z in ['joint_rl_mpc','quality_amortized','joint_rl_finetuned','joint_distilled']:
+ x=summary[z];log(z,x['dsr'],x['eta_episode'],x['example_success'],x['stage'],1-x['mean']/summary['quality_amortized']['mean'])
+cf0=cf['confirmation_analysis'];ref=js(P/'confirmation_analysis.json')
+for k in ['joint_rl_finetuned--joint_distilled','joint_no_expectation_rl_finetuned--joint_distilled','decomposed_rl_finetuned--decomposed_distilled','joint_rl_finetuned--joint_rl']:
+ z=k.split('--')[0];x=ref['comparisons'][k]['all']['dsr'];y=cf0['comparisons'][k]['all']['dsr']
+ d=np.subtract(x['by_parent'],y['by_parent'])*100
+ log(k,'off (summary)',y['mean'],y['ci95'],'net pp',d,d.mean(),d.mean()+np.array([-1,1])*student.ppf(.975,2)*d.std(ddof=1)/np.sqrt(3))
+cur=js(P/'rl_training_curves.json');old=json.loads(git(path+'rl_training_curves.json'))
+va=[js(f) for f in (P/'rl_val').rglob('*.json')];tr=[js(f)for f in (P/'rl_curves').glob('*.json')]
+for z in cur['selected']:
+ for j in range(3):
+  s=[]
+  for it in range(5):
+   block=[r for r in va if r['iteration']==it and r['arm']==z and r['parent']==j]
+   c=[r['counts'] for r in block]
+   assert all(np.isclose(r['dsr'],r['counts']['success']/r['counts']['generated'])for r in block)
+   s.append(round(np.mean([r['dsr']for r in block]),6))
+   rew=sum(x['success']-.65*x['expired']-.05*x.get('disconnect_events',0)for x in c)/6
+   row=next(r for r in rows(B/'two_stage_reward_curves.csv')if r['arm']==z and int(r['iteration'])==it)
+   assert abs(float(row[f'val_net_reward_p{j}'])-rew)<1e-7
+   if it:
+    v0=next(r['stats']for r in tr if r['iteration']==it and r['arm']==z and r['parent']==j)
+    assert abs(float(row[f'train_shaped_reward_p{j}'])-v0['mean_episode_reward'])<1e-7
+  assert max((s[i],i)for i in range(1,5))[1]==cur['selected'][z][str(j)]['selected_iteration']
+ log(z,'validation/dsr/checkpoint OK','iteration 0, earlier vs current',old['curves'][z][0],cur['curves'][z][0])
+ if z.endswith('finetuned'):log('actor updates',[(r['stats']['actor_steps'],r['stats']['actor_transitions']) for r in tr if r['arm']==z][:5])
+log('validation/training summaries',len(va),len(tr))
+for z in ['joint_rl_finetuned','joint_rl']:
+ x=np.array([float(r['train_shaped_reward_mean']) for r in rows(B/'two_stage_reward_curves.csv')if r['arm']==z and int(r['iteration'])>0])
+ log(z,x,x.mean(),x[1::2].mean())
 fp.close()

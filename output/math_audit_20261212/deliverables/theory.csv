@@ -1,0 +1,261 @@
+﻿源文件,行,PDF,印刷,定位依据,止行,类型,编号,原文,组号,范围主判,范围及结论,关联问题,核验层次
+chap02,55,35,15,邻近估计,57,assumption,假设2.2.1,"\begin{assumption}[旋翼平台额定续航窗口与高低层控制时间尺度分离假设]
+单回合任务运行周期严格处于多旋翼平台单次满电额定安全续航窗口之内，任务级评估聚焦通信、计算与截止期服务指标，不触发低电量退网且不计入推进能耗项。同时，底层飞行控制系统的毫秒级闭环跟踪响应远快于秒级任务规划宏时隙 $\tau=1.0\,\mathrm{s}$，满足双时间尺度分离条件，上层规划器可直接输出限幅水平位移指令而将瞬态加减速过程交由底层飞控闭环执行。
+\end{assumption}",G019,D,假设2.2.1 续航与快慢分离为前提，无平台验证。位移不等于加速度指令。,,按组，关联项见问题清单
+chap02,75,36,16,邻近估计,77,lemma,引理2.2.1,"\begin{lemma}
+当无人机集群位置满足 $\mathbf{q}(t)\in\mathcal{Q}_{\mathrm{joint}}$ 且 $d_{\min}\geq 2R_c$ 时，各无人机的开覆盖圆盘 $\mathcal{D}_u^\circ(t)$ 互不相交，且式~\eqref{eq:ch2-natural-association} 定义的集合族 $\{\mathcal{U}_1(t),\allowbreak\ldots,\allowbreak\mathcal{U}_N(t),\allowbreak\mathcal{U}_{\mathrm{uncov}}(t)\}$ 两两互不相交且并集等于 $\mathcal{I}$（即构成全体地面终端集合 $\mathcal{I}$ 允许空子集的互斥完备划分）。
+\end{lemma}",G022,A,引理2.2.1及无号式81 三角不等式严格排除开盘交，边界按最小编号。精确几何下成立。,,按组，关联项见问题清单
+chap02,79,36,16,邻近估计,85,proof,引理2.2.1证明,"\begin{proof}
+任取两架不同无人机 $u\neq v$。若存在地面点 $\mathbf{w}\in\mathcal{D}_u^\circ(t)\cap\mathcal{D}_v^\circ(t)$，由三角不等式可得：
+\[
+    \|\mathbf{q}_u(t)-\mathbf{q}_v(t)\|_2\leq\|\mathbf{w}-\mathbf{q}_u(t)\|_2+\|\mathbf{w}-\mathbf{q}_v(t)\|_2<2R_c\leq d_{\min}.
+\]
+上式与安全间距约束 $\|\mathbf{q}_u(t)-\mathbf{q}_v(t)\|_2\geq d_{\min}$ 矛盾，故各开覆盖圆盘互不相交。当终端 $m$ 恰好位于两覆盖圆边界交点时，式~\eqref{eq:ch2-natural-association} 按无人机编号最小原则将其唯一归入 $\mathcal{U}_{\min(u,v)}(t)$。结合未覆盖集合 $\mathcal{U}_{\mathrm{uncov}}(t)=\mathcal{I}\setminus\bigcup_{u=1}^N\mathcal{U}_u(t)$ 的定义易知，上述各集合两两互不相交且并集等于 $\mathcal{I}$。至此，引理 2.2.1 证毕。
+\end{proof}",G022,A,引理2.2.1及无号式81 三角不等式严格排除开盘交，边界按最小编号。精确几何下成立。,,按组，关联项见问题清单
+chap02,103,37,17,文段,105,assumption,假设2.2.2,"\begin{assumption}[视距主导传播与频段隔离等时分共享假设]
+在单个结算步内，无线信道视为准静态。由于已接纳终端满足 $\|\mathbf{w}_m(t)-\mathbf{q}_u(t)\|_2\leq R_c=H$，空地接入仰角不低于 $45^\circ$，且机间协作链路与中心高塔宏基站回传链路均处于开阔净空传播条件，故三类无线链路均以自由空间视距分量为主导\cite{zeng2016wireless,mozaffari2019tutorial}。边缘接入带宽 $B^{\mathrm{edge}}$、机间协作带宽 $B^{\mathrm{inter}}$ 与对地回传带宽 $B^{\mathrm{bh}}$ 相互正交隔离；同一频段内 $N_{\mathrm{act}}\ge 1$ 条并发活跃链路采用正交等时分多址方式轮流独占全频段带宽与发射功率 $P^{\mathrm{comm}}$，单链路有效时间平均速率按 $1/N_{\mathrm{act}}$ 等份分摊。
+\end{assumption}",G024,D,假设2.2.2 信道理想化。固定噪声与划分时份兼容，不保证实际覆盖率。,,按组，关联项见问题清单
+chap02,231,43,23,邻近估计,239,lemma,引理2.3.1,"\begin{lemma}
+在同一外生工作负载评估单元 $b$ 下，两策略的端到端截止期满足率配对差值 $d_b=\mathrm{DSR}_b^{(1)}-\mathrm{DSR}_b^{(0)}$ 满足如下对称分解关系：
+\begin{equation}
+    d_b=\frac{S_b^{(1)}-S_b^{(0)}}{G_b}
+    =\bar{\eta}_b\big(\alpha_b^{(1)}-\alpha_b^{(0)}\big)+\bar{\alpha}_b\big(\eta_b^{(1)}-\eta_b^{(0)}\big).
+    \label{eq:ch2-dsr-symmetric-diff}
+\end{equation}
+式中，$\bar{\alpha}_b=(\alpha_b^{(1)}+\alpha_b^{(0)})/2$ 与 $\bar{\eta}_b=(\eta_b^{(1)}+\eta_b^{(0)})/2$ 分别表示两策略在该评估单元上的平均接纳率与平均条件完成率。
+\end{lemma}",G036,A,2-16及无号式243 对称展开两交叉项相抵。原正分母下完整。,,按组，关联项见问题清单
+chap02,241,43,23,邻近估计,249,proof,引理2.3.1证明,"\begin{proof}
+由于外生请求到达序列与所选控制策略无关，两策略在同一评估单元下的生成请求总数相同，即 $G_b^{(1)}=G_b^{(0)}=G_b$。将 $\bar{\alpha}_b$ 与 $\bar{\eta}_b$ 的定义代入式~\eqref{eq:ch2-dsr-symmetric-diff} 右端展开，并消去正负交叉项 $\pm\frac{1}{2}\alpha_b^{(0)}\eta_b^{(1)}$ 与 $\pm\frac{1}{2}\alpha_b^{(1)}\eta_b^{(0)}$，可得：
+\[
+    \bar{\eta}_b\big(\alpha_b^{(1)}-\alpha_b^{(0)}\big)+\bar{\alpha}_b\big(\eta_b^{(1)}-\eta_b^{(0)}\big)
+    =\alpha_b^{(1)}\eta_b^{(1)}-\alpha_b^{(0)}\eta_b^{(0)}
+    =\frac{S_b^{(1)}-S_b^{(0)}}{G_b}=d_b.
+\]
+至此，引理 2.3.1 证毕。
+\end{proof}",G036,A,2-16及无号式243 对称展开两交叉项相抵。原正分母下完整。,,按组，关联项见问题清单
+chap03,119,49,29,邻近估计,121,definition,定义3.2.1,"\begin{definition}
+若存在两个不同的全局状态 $s_t\neq s_t'$，其未覆盖终端集合 $\mathcal{U}_{\mathrm{uncov}}(s_t)$ 与 $\mathcal{U}_{\mathrm{uncov}}(s_t')$ 的空间位置或需求属性不同，但经观测映射后得到的局部观测满足 $\Phi_u(s_t)=\Phi_u(s_t')$，则称观测映射 $\Phi_u$ 在状态对 $(s_t,s_t')$ 上发生预接纳观测混叠。
+\end{definition}",G049,C,定义3.2.1为单步混叠。摊销分母及选择机制见清单。,"Q03,Q19",按组，关联项见问题清单
+chap03,125,50,30,邻近估计,132,theorem,定理3.2.1,"\begin{theorem}
+设原始上层观测算子 $o_{u,t}=\Phi_u^{\mathrm{assoc}}(s_t)$ 仅编码无人机 $u$ 自身状态、感知域内邻机位置及本机当前已关联终端集合 $\mathcal{U}_u(t)$。对任意满足 $\min_{v\in\mathcal{U}}\|\mathbf{w}_m(t)-\mathbf{q}_v(t)\|_2>R_c$ 的未覆盖终端 $m\in\mathcal{U}_{\mathrm{uncov}}(t)$，在保持其余状态不变且微扰后仍位于全体覆盖半径之外的位置微扰 $s_t\to s_t'$ 下，任意正密度参数化分散式策略 $\pi_\theta(\mathbf{z}_u\mid o_{u,t})$ 在对数似然参数梯度存在的参数点 $\theta$（分段线性激活折点采用固定自动微分次梯度约定）上恒满足：
+\begin{equation}
+    \pi_\theta\big(\mathbf{z}_u\mid\Phi_u^{\mathrm{assoc}}(s_t)\big)=\pi_\theta\big(\mathbf{z}_u\mid\Phi_u^{\mathrm{assoc}}(s_t')\big),\qquad
+    \frac{\partial\nabla_\theta\log\pi_\theta\big(\mathbf{z}_u\mid\Phi_u^{\mathrm{assoc}}(s_t)\big)}{\partial\mathbf{w}_m(t)}=\mathbf{0}.
+    \label{eq:ch3-aliasing-theorem}
+\end{equation}
+\end{theorem}",G050,A,3-9 定理3.2.1在固定其余量及动作下得分对位置局部常值，梯度存在或固定计算图约定。,Q20,按组，关联项见问题清单
+chap03,134,50,30,邻近估计,136,proof,定理3.2.1证明,"\begin{proof}
+任取满足 $\min_{v\in\mathcal{U}}\|\mathbf{w}_m(t)-\mathbf{q}_v(t)\|_2>R_c$ 的未覆盖终端 $m\in\mathcal{U}_{\mathrm{uncov}}(t)$。由欧氏距离函数的连续性可知，当终端坐标在 $\mathbf{w}_m(t)$ 的充分小开邻域内微扰至 $\mathbf{w}_m'(t)$ 时，仍有 $\min_{v\in\mathcal{U}}\|\mathbf{w}_m'(t)-\mathbf{q}_v(t)\|_2>R_c$，故该终端不进入任何无人机的关联集合，本机已关联集合保持 $\mathcal{U}_u(t)$ 不变。因此，原始观测 $o_{u,t}=\Phi_u^{\mathrm{assoc}}(s_t)$ 在该开邻域内关于 $\mathbf{w}_m(t)$ 为严格常值映射，即 $\Phi_u^{\mathrm{assoc}}(s_t')=\Phi_u^{\mathrm{assoc}}(s_t)$，代入策略分布立得式~\eqref{eq:ch3-aliasing-theorem} 第一式。进一步地，对给定动作 $\mathbf{z}_u$ 与参数梯度存在的参数点 $\theta$（或固定自动微分次梯度映射下），因输入 $o_{u,t}$ 在 $\mathbf{w}_m(t)$ 的上述开邻域内恒定不变，得分向量 $\nabla_\theta\log\pi_\theta(\mathbf{z}_u\mid o_{u,t})$ 关于 $\mathbf{w}_m(t)$ 局部恒为常值向量，故其关于 $\mathbf{w}_m(t)$ 的偏导矩阵恒为零矩阵，即式~\eqref{eq:ch3-aliasing-theorem} 第二式成立。至此，定理 3.2.1 证毕。
+\end{proof}",G050,A,3-9 定理3.2.1在固定其余量及动作下得分对位置局部常值，梯度存在或固定计算图约定。,Q20,按组，关联项见问题清单
+chap03,212,53,33,邻近估计,214,lemma,引理3.3.1,"\begin{lemma}
+当单机已关联终端数满足 $|\mathcal{U}_u(t)|<K_{\mathrm{slot}}=30$ 时，式~\eqref{eq:ch3-slot-selection} 构造的扩展观测映射 $\Phi_u^{\mathrm{ext}}(s_t)$ 与原始观测 $\Phi_u^{\mathrm{assoc}}(s_t)$ 保持相同的 $295$ 维向量结构且完整保留全部本机已关联终端信息；同时，对任意满足 $\|\mathbf{w}_m(t)-\mathbf{q}_u(t)\|_2<R_s$ 且不处于等距排序切换边界的可见未覆盖终端 $m\in\mathcal{V}_{u,\mathrm{vis}}^{\mathrm{un}}(t)$，扩展观测关于其水平坐标 $\mathbf{w}_m(t)$ 的局部雅可比矩阵满秩，消除了定理 3.2.1 所述的局部位置混叠。
+\end{lemma}",G056,A,引理3.3.1、无号式218 固定排序分片选中行含I₂/700，秩2仅属连续观测映射。,,按组，关联项见问题清单
+chap03,216,53,33,邻近估计,223,proof,引理3.3.1证明,"\begin{proof}
+由式~\eqref{eq:ch3-slot-selection} 的填充规则可知，当 $|\mathcal{U}_u(t)|<K_{\mathrm{slot}}$ 时，本机已关联集合 $\mathcal{U}_u(t)$ 优先无损填入前 $|\mathcal{U}_u(t)|$ 个槽位，补入 $\mathcal{V}_{u,\mathrm{vis}}^{\mathrm{un}}(t)$ 及零填充后的总槽位数固定为 $K_{\mathrm{slot}}=30$，故扩展观测保持 $77+8+30\times 7=295$ 维不变。对于任意满足 $R_c<\min_{v\in\mathcal{U}}\|\mathbf{w}_m(t)-\mathbf{q}_v(t)\|_2$、$\|\mathbf{w}_m(t)-\mathbf{q}_u(t)\|_2<R_s$ 且不处于等距排序切换边界的可见未覆盖终端 $m\in\mathcal{V}_{u,\mathrm{vis}}^{\mathrm{un}}(t)$，在其保持感知域可见性与排序位次不变的充分小开邻域内对式~\eqref{eq:ch3-ue-slot} 前两维相对坐标求偏导，可得：
+\[
+    \frac{\partial\mathbf{x}_{u,m}^{(1:2)}}{\partial\mathbf{w}_m(t)}=\frac{1}{700}\mathbf{I}_2,\qquad
+    \operatorname{rank}\!\left(\frac{\partial\Phi_u^{\mathrm{ext}}(s_t)}{\partial\mathbf{w}_m(t)}\right)=2.
+\]
+至此，引理 3.3.1 证毕。
+\end{proof}",G056,A,引理3.3.1、无号式218 固定排序分片选中行含I₂/700，秩2仅属连续观测映射。,,按组，关联项见问题清单
+chap03,266,55,35,aux,286,algorithm,3.1,"\begin{algorithm}[!htbp]
+ \caption{上层 Attention-MAPPO 的概率与执行一致训练流程}
+ \label{alg:upper-mappo}
+ \KwIn{自然覆盖环境、训练种子、回合数 $E$、当前下层策略}
+ \KwOut{共享 actor 参数 $\theta$ 与集中 critic 参数 $\phi$}
+ 初始化网络、优化器和缓冲区\;
+ \For{$e\leftarrow1$ \KwTo $E$}{
+  重置环境，生成当前请求、接纳关系与观测 $\mathbf o_0$\;
+  \For{$t\leftarrow0$ \KwTo $999$}{
+   从局部观测采样原始动作 $\mathbf z_{u,t}$，保存其对数概率\;
+   用联合观测计算 $V_{\phi,u}$，下层计算当前请求分配\;
+   将 $\operatorname{clip}(\mathbf z_{u,t},-1,1)$ 与分配交给环境\;
+   环境先执行请求，再修复并应用位移，结算奖励并生成下一观测\;
+   保存原始动作、旧值、奖励、终止掩码与观测\;
+  }
+  按广义优势估计计算原始优势与回报目标 $\widehat R_{u,t}$，并将策略优势标准化\;
+  \For{$k\leftarrow1$ \KwTo $8$}{
+   以小批量 $256$ 优化第二章式~\eqref{eq:ch2-ppo-clip} 裁剪策略目标与裁剪价值损失\;
+  }
+ }
+\end{algorithm}",G059,D,算法3.1 同回合采样，多步归因，轨迹控制受下一步影响。固定长度训练无参数收敛结论。,,按组，关联项见问题清单
+chap04,62,68,48,邻近估计,77,lemma,引理4.2.1,"\begin{lemma}
+设固定快照下活跃服务请求数为 $K=|\mathcal{M}|>0$。在当前分配 $\mathbf{a}\in\mathcal{A}$ 下，将单个请求 $m\in\mathcal{M}$ 从源计算节点 $i=d_m(a_m)$ 迁移至新目标节点 $j=d_m(c)\neq i$ 得到新分配 $\mathbf{a}'=\mathbf{a}^{m\to c}$，则系统平均归一化时延增量 $\Delta F_2=F_2(\mathbf{a}')-F_2(\mathbf{a})$ 与超时请求总数增量 $\Delta F_1=F_1(\mathbf{a}')-F_1(\mathbf{a})$ 恒满足如下精确分解关系：
+\begin{equation}
+    \Delta F_2=\frac{1}{K}\left[
+    \frac{\Delta T_m}{D_m}
+    -\mathbb{I}\{i\in\mathcal{U}\}\sum_{k\in\mathcal M_i\setminus\{m\}}\frac{C_k}{F_iD_k}
+    +\mathbb{I}\{j\in\mathcal{U}\}\sum_{\ell\in\mathcal M_j}\frac{C_\ell}{F_jD_\ell}\right],
+    \label{eq:ch4-marginal-normalized-latency}
+\end{equation}
+\begin{equation}
+    \Delta F_1=\sum_{k\in\mathcal H}
+    \Big(\mathbb{I}\{T_k(\mathbf{a})+\Delta T_k>D_k\}-\mathbb{I}\{T_k(\mathbf{a})>D_k\}\Big).
+    \label{eq:ch4-marginal-deadline-count}
+\end{equation}
+式中，$\Delta T_r=T_r(\mathbf{a}')-T_r(\mathbf{a})$ 表示任意请求 $r\in\mathcal{M}$ 在迁移前后的总时延增量，$\mathcal{H}=\{m\}\cup(\mathcal{M}_i\setminus\{m\})\cup\mathcal{M}_j$ 表示受本次单请求迁移影响的请求集合。
+\end{lemma}",G071,A,4-3、4-4及无号式81 引理4.2.1 迁移者重算，两端留驻者增减一份。空节点和宏站单列。,Q27,按组，关联项见问题清单
+chap04,79,69,49,邻近估计,88,proof,引理4.2.1证明,"\begin{proof}
+在固定快照下，各节点的冻结缓存状态与无线链路速率保持不变，故各请求的非计算通信与回源耗时 $T_{r,v}^{\mathrm{comm}}$ 不随分配改变。由于每个请求在 $\mathbf{a}$ 下唯一对应一个执行节点且 $i\neq j$，四个子集 $\{m\}$、$\mathcal{M}_i\setminus\{m\}$、$\mathcal{M}_j$ 与 $\mathcal{M}\setminus\mathcal{H}$ 构成 $\mathcal{M}$ 的互斥完备划分。由式~\eqref{eq:ch4-actual-service-paths} 与第二章式~\eqref{eq:ch2-batch-externality} 可知，子集 $\mathcal{M}\setminus\mathcal{H}$ 内请求的执行节点与并发计数均未改变，故 $\Delta T_r=0$；源节点留存请求 $k\in\mathcal{M}_i\setminus\{m\}$ 因并发分母减一获得时延增量 $\Delta T_k=-\mathbb{I}\{i\in\mathcal{U}\}C_k/F_i$，而目标节点既有请求 $\ell\in\mathcal{M}_j$ 因并发分母加一承受时延增量 $\Delta T_\ell=\mathbb{I}\{j\in\mathcal{U}\}C_\ell/F_j$。将上述分段增量按互斥划分代入定义差值并消去 $\mathcal{M}\setminus\mathcal{H}$ 上的恒零项，可得：
+\[
+    \Delta F_2=\frac{1}{K}\sum_{r\in\mathcal{M}}\frac{\Delta T_r}{D_r}
+    =\frac{1}{K}\left(\frac{\Delta T_m}{D_m}
+    +\sum_{k\in\mathcal{M}_i\setminus\{m\}}\frac{\Delta T_k}{D_k}
+    +\sum_{\ell\in\mathcal{M}_j}\frac{\Delta T_\ell}{D_\ell}\right),
+\]
+代入 $\Delta T_k$ 与 $\Delta T_\ell$ 即得式~\eqref{eq:ch4-marginal-normalized-latency}；同理仅保留受影响集合 $\mathcal{H}$ 上的非零指示函数差值即得式~\eqref{eq:ch4-marginal-deadline-count}。至此，引理 4.2.1 证毕。
+\end{proof}",G071,A,4-3、4-4及无号式81 引理4.2.1 迁移者重算，两端留驻者增减一份。空节点和宏站单列。,Q27,按组，关联项见问题清单
+chap04,125,71,51,邻近估计,132,definition,定义4.3.1,"\begin{definition}
+设固定快照内活跃服务请求集合为 $\mathcal{M}$，请求数为 $K=|\mathcal{M}|$。任意完整分配向量 $\mathbf{a}\in\mathcal{A}$ 的二元评价目标向量定义为：
+\begin{equation}
+    F(\mathbf{a})=\big(F_1(\mathbf{a}),\,F_2(\mathbf{a})\big)=\left(\sum_{m\in\mathcal{M}}\mathbb{I}\{T_m(\mathbf{a})>D_m\},\ \frac{1}{\max(K,1)}\sum_{m\in\mathcal{M}}\frac{T_m(\mathbf{a})}{D_m}\right).
+    \label{eq:chapter4-lex-objective}
+\end{equation}
+式中，第一分量 $F_1(\mathbf{a})\in\mathbb{N}$ 为超时请求总数，第二分量 $F_2(\mathbf{a})\in\mathbb{R}_{\geq 0}$ 为平均归一化时延，空快照 $K=0$ 时约定 $F(\mathbf{a})=(0,0)$。称候选分配 $\mathbf{a}'$ 严格字典序优于 $\mathbf{a}$ 并记作 $F(\mathbf{a}')<_{\mathrm{lex}}F(\mathbf{a})$，当且仅当 $\big(F_1(\mathbf{a}')<F_1(\mathbf{a})\big)\lor\allowbreak\big(F_1(\mathbf{a}')=F_1(\mathbf{a})\land F_2(\mathbf{a}')<F_2(\mathbf{a})\big)$；相应地，记 $F(\mathbf{a}')\leq_{\mathrm{lex}}F(\mathbf{a})$ 表示 $F(\mathbf{a}')<_{\mathrm{lex}}F(\mathbf{a})$ 或 $F(\mathbf{a}')=F(\mathbf{a})$。
+\end{definition}",G073,A,定义4.3.1及4-5 非负整数第一分量保证优先，正截止，空批约定。两个比较例均成立。,,按组，关联项见问题清单
+chap04,184,73,53,aux,205,algorithm,4.1,"\begin{algorithm}[!htbp]
+ \caption{MC-ITR：全批次重评估的最佳单请求迁移搜索}
+ \label{alg:mc-itr}
+ \KwIn{固定快照、候选域 $\{\mathcal C_m\}$、共同贪心初值 $\mathbf a^0$、轮数预算 $R_{\max}=1000$}
+ \KwOut{分配、目标、终止原因与局部最优验证标记}
+ $\mathbf a\leftarrow\mathbf a^0$，$\mathbf v\leftarrow F(\mathbf a)$\;
+ \For{$r\leftarrow1$ \KwTo $R_{\max}$}{
+  $\mathrm{best}\leftarrow\varnothing$\;
+  \ForEach{$m\in\mathcal M,\ c\in\mathcal C_m\setminus\{a_m\}$}{
+   从原快照评价 $\mathbf v'=F(\mathbf a^{m\to c})$\;
+   \If{$\mathbf v'<_{\mathrm{lex}}\mathbf v$}{
+    用键 $(\mathbf v',m,c)$ 更新严格改善中的最优候选\;
+   }
+  }
+  \If{$\mathrm{best}=\varnothing$}{
+   \Return 当前分配，原因“邻域无改善”，验证标记为真\;
+  }
+  重新评价最佳分配，检查元组相同且严格改善\;
+  接受最佳迁移并更新 $\mathbf a,\mathbf v$\;
+ }
+ \Return 当前分配，原因“轮数预算”，验证标记为假\;
+\end{algorithm}",G077,C,算法4.1 完全扫描，确定并列，复核后接受。迭代预算出口无局部证书。,,按组，关联项见问题清单
+chap04,213,74,54,邻近估计,231,theorem,定理4.3.1,"\begin{theorem}
+在固定快照与确定性快照评价器下，设算法~\ref{alg:mc-itr} 从初始分配 $\mathbf{a}^0\in\mathcal{A}$ 出发，记第 $r\geq 0$ 次接受迁移后的分配向量为 $\mathbf{a}^r$，则：
+\begin{enumerate}
+ \item 接受序列沿二元字典序严格单调下降且超时请求总数单调不增：
+ \begin{equation}
+  F(\mathbf a^{r+1})<_{\mathrm{lex}}F(\mathbf a^r),\qquad
+  F(\mathbf a^r)\leq_{\mathrm{lex}}F(\mathbf a^0),\qquad
+  F_1(\mathbf a^{r+1})\leq F_1(\mathbf a^r)\leq F_1(\mathbf a^0);
+  \label{eq:ch4-strict-descent}
+ \end{equation}
+ \item 对任意正整数轮数上限 $R_{\max}$，算法必在至多 $\min(R_{\max},|\mathcal{A}|-1)$ 次迁移接受后有限步终止；
+ \item 若算法由“邻域无改善”出口返回 $\mathbf{a}^*$，则 $\mathbf{a}^*$ 在单请求迁移邻域 $\mathcal{N}_1(\mathbf{a}^*)$ 内达到字典序局部最优：
+ \begin{equation}
+  F(\mathbf a^*)\leq_{\mathrm{lex}}F(\mathbf a'),\qquad
+  \forall\mathbf a'\in\mathcal N_1(\mathbf a^*).
+  \label{eq:ch4-conditional-local-optimum}
+ \end{equation}
+\end{enumerate}
+\end{theorem}","G078,G079",A,4-8 每个被接受迁移字典序严格下降，仅第一分量非增。 4-9及无号式235 定理4.3.1 无重复，停止出口为无改进时成立。核对当前程序tau=0。,Q07,按组，关联项见问题清单
+chap04,233,74,54,邻近估计,239,proof,定理4.3.1证明,"\begin{proof}
+（1）由算法~\ref{alg:mc-itr} 的接受条件可知，仅当候选 $\mathbf{a}^{r+1}\in\mathcal{N}_1(\mathbf{a}^r)$ 满足 $F(\mathbf{a}^{r+1})<_{\mathrm{lex}}F(\mathbf{a}^r)$ 时方被接受。利用严格字典序 $<_{\mathrm{lex}}$ 的传递性对步数 $r\geq 1$ 递推，可得下降链：
+\[
+    F(\mathbf{a}^r)<_{\mathrm{lex}}F(\mathbf{a}^{r-1})<_{\mathrm{lex}}\cdots<_{\mathrm{lex}}F(\mathbf{a}^1)<_{\mathrm{lex}}F(\mathbf{a}^0).
+\]
+再由定义 4.3.1 中 $F(\mathbf{a}')<_{\mathrm{lex}}F(\mathbf{a})$ 蕴含 $F_1(\mathbf{a}')\leq F_1(\mathbf{a})$，立得式~\eqref{eq:ch4-strict-descent}。（2）因每个请求的硬可行集满足 $1\leq|\mathcal{C}_m|\leq N+1$，联合分配空间基数 $|\mathcal{A}|=\prod_{m\in\mathcal{M}}|\mathcal{C}_m|\leq(N+1)^K<\infty$。由评价器确定性及 $<_{\mathrm{lex}}$ 的反自反性与传递性可知，对任意 $0\leq r_1<r_2$ 恒有 $F(\mathbf{a}^{r_2})<_{\mathrm{lex}}F(\mathbf{a}^{r_1})$，故 $\mathbf{a}^{r_2}\neq\mathbf{a}^{r_1}$，接受序列不出现重复分配状态，至多接受 $\min(R_{\max},|\mathcal{A}|-1)$ 步后必定终止。（3）若算法由“邻域无改善”出口返回 $\mathbf{a}^*$，则完整遍历 $\mathcal{N}_1(\mathbf{a}^*)$ 后不存在满足 $F(\mathbf{a}')<_{\mathrm{lex}}F(\mathbf{a}^*)$ 的单迁邻居；由 $\mathbb{N}\times\mathbb{R}$ 上二元字典序 $\leq_{\mathrm{lex}}$ 的全序性，对任意 $\mathbf{a}'\in\mathcal{N}_1(\mathbf{a}^*)$ 必有 $F(\mathbf{a}^*)\leq_{\mathrm{lex}}F(\mathbf{a}')$，即式~\eqref{eq:ch4-conditional-local-optimum} 成立。至此，定理 4.3.1 证毕。
+\end{proof}",G079,A,4-9及无号式235 定理4.3.1 无重复，停止出口为无改进时成立。核对当前程序tau=0。,Q07,按组，关联项见问题清单
+chap05,121,93,73,邻近估计,142,definition,定义5.3.1,"\begin{definition}
+给定公开观察状态 $s$ 与候选联合动作 $(k,m)\in\mathcal{K}(s)\times\mathcal{D}_{\mathrm{mot}}(s)$，记各已接纳任务 $n$ 的来源无人机为 $u_n$、目标执行节点为 $j$、相对截止余量为 $\tilde{d}_n=d_n-t$，释放时间工作守恒串联排队近似算子按 $(d_n,\mathrm{uid}_n)$ 升序依次执行以下两个阶段：
+\begin{enumerate}
+\item 第一阶段通信释放时刻递推：维护各终端上行可用时刻 $\varsigma_{\mathrm{free}}^{\mathrm{up}}(u,\mathrm{ue})$、各无人机上行尾时刻 $\varsigma_{\mathrm{tail}}^{\mathrm{up}}(u)$ 以及共享机间转发与对地回传通道可用时刻 $\varsigma_{\mathrm{free}}^{\mathrm{inter}},\varsigma_{\mathrm{free}}^{\mathrm{bh}}$，初值均置为 $0$。对尚需上传的任务，由上行可用时刻叠加等份带宽上传耗时增量 $\Delta\tilde{\varsigma}_n^{\mathrm{up}}$ 得到预计上传完结时刻 $\tilde{\varsigma}_n^{\mathrm{up}}$，并在 $\tilde{\varsigma}_n^{\mathrm{up}}<\tilde{d}_n$ 时推进对应上行可用时刻与尾时刻；进而根据目标节点类型递推任务在节点 $j$ 上的通信释放相对时刻：
+\begin{equation}
+ \tilde\varsigma_{n,j}^{\mathrm{rel}}(s,k,m)=
+ \begin{cases}
+ \tilde\varsigma_n^{\mathrm{up}}, & j=u_n,\\
+ \max\big(\varsigma^{\mathrm{inter/bh}}_{\mathrm{free}},\,\tilde\varsigma_n^{\mathrm{up}}\big)+\Delta\tilde\varsigma_{n,u_n,j}^{\mathrm{tr}}, & j\neq u_n\text{ 且链路可达},\\
+ T_{\mathrm{lost}}, & j\neq u_n\text{ 且链路不可达},
+ \end{cases}
+ \label{eq:ch5-release-time-stage1}
+\end{equation}
+式中，$\Delta\tilde{\varsigma}_{n,u_n,j}^{\mathrm{tr}}$ 为跨节点转发耗时增量，失联大时延常数取 $T_{\mathrm{lost}}=10.0\,\mathrm{s}$，已在目标 CPU 队列中的任务取 $\tilde{\varsigma}_{n,j}^{\mathrm{rel}}=0$。若 $\tilde{\varsigma}_{n,j}^{\mathrm{rel}}\geq \tilde{d}_n$ 则直接计入通信阶段溢出；否则在 $j\neq u_n$ 且存在跨节点传输时更新 $\varsigma_{\mathrm{free}}^{\mathrm{inter/bh}}\leftarrow\max\big(\varsigma_{\mathrm{free}}^{\mathrm{inter/bh}},\tilde{\varsigma}_{n,j}^{\mathrm{rel}}\big)$，并将任务送入节点 $j$ 的待计算集。为保持单遍递推的低开销，第一阶段对预计在通信完成前即超期（$\tilde{\varsigma}_n^{\mathrm{up}}\geq\tilde{d}_n$ 或 $\tilde{\varsigma}_{n,j}^{\mathrm{rel}}\geq\tilde{d}_n$）的任务作乐观信道简化，不计入其超期前的残余信道占用，而将精确工作守恒推进交由第二阶段与真实离散事件仿真器完成。
+\item 第二阶段目标节点就绪集先占式最早截止期优先计算推进：在每个执行节点 $j$ 上维护相对时刻 $\varsigma\geq 0$ 下已释放且未过期的就绪集 $\tilde{\mathcal{C}}_j(\varsigma)=\{n:\tilde{\varsigma}_{n,j}^{\mathrm{rel}}\leq\varsigma,\ c_n^{\mathrm{rem}}(\varsigma)>0,\ \varsigma<\tilde{d}_n\}$。在由任务完成、过期或新任务释放抢占触发的相邻事件时刻 $\varsigma_e<\varsigma_{e+1}$ 之间，若 $\tilde{\mathcal{C}}_j(\varsigma_e)=\varnothing$ 则节点空闲并直接推进至下一释放或截止事件时刻；若 $\tilde{\mathcal{C}}_j(\varsigma_e)\neq\varnothing$，则令最紧迫就绪任务 $n_j^*(\varsigma_e)=\arg\min_{n\in\tilde{\mathcal{C}}_j(\varsigma_e)}(\tilde{d}_n,\mathrm{uid}_n)$ 以全额算力 $F_j$ 独占推进剩余计算周期：
+\begin{equation}
+ c_n^{\mathrm{rem}}(\varsigma_{e+1})=c_n^{\mathrm{rem}}(\varsigma_e)-F_j(\varsigma_{e+1}-\varsigma_e)\mathbb{I}\{n=n_j^*(\varsigma_e)\},
+ \label{eq:ch5-release-time-stage2}
+\end{equation}
+直至 $c_n^{\mathrm{rem}}$ 归零得到相对完成时刻 $\tilde{\varsigma}_{n,j}^{\mathrm{done}}$，或因 $\varsigma\geq \tilde{d}_n$ 判定为近似超期溢出。汇总全体节点在截止期前完成的任务数与超期任务数，分别输出近似可完成分 $\widehat{C}(s,k,m)$ 与近似溢出分 $\widehat{O}(s,k,m)$。
+\end{enumerate}
+\end{definition}","G099,G100",D/C,5-5 max加传输时间对串行预约成立。通信端可空等，失联和不计超期占用会偏离引擎。 5-6 正剩余量且非空就绪时推进至最早事件，空集跳时，过期移除，给定释放后工作守恒。,,按组，关联项见问题清单
+chap05,180,95,75,邻近估计,186,lemma,引理5.3.1,"\begin{lemma}
+设 $\sigma_K\in\mathcal{S}_K$ 与 $\sigma_{\mathrm{mot}}\in\mathcal{S}_{N_{\mathrm{mot}}}$ 分别为作用在候选分配槽位集 $\mathcal{K}(s)=\{1,\ldots,K\}$ 与候选运动槽位集 $\mathcal{D}_{\mathrm{mot}}(s)=\{1,\ldots,N_{\mathrm{mot}}\}$ 上的任意置换。若候选特征与先验同步按 $(\sigma_K,\sigma_{\mathrm{mot}})$ 重排，即 $\mathbf{a}'_k=\mathbf{a}_{\sigma_K(k)}$、$\mathbf{m}'_{km}=\mathbf{m}_{\sigma_K(k),\sigma_{\mathrm{mot}}(m)}$、$p_a^{\prime 0}(k\mid s)=p_a^0(\sigma_K(k)\mid s)$、$p_m^{\prime 0}(m\mid s,k)=p_m^0(\sigma_{\mathrm{mot}}(m)\mid s,\sigma_K(k))$，则上层期望反馈向量满足 $\mathbf{C}'_{\mathrm{upper}}(s,k)=\mathbf{C}_{\mathrm{upper}}(s,\sigma_K(k))$，且双分支联合输出分布满足槽位置换同变性：
+\begin{equation}
+    \pi'_\theta(k,m\mid s)=\pi_\theta\big(\sigma_K(k),\sigma_{\mathrm{mot}}(m)\mid s\big),\qquad\forall (k,m)\in\mathcal{K}(s)\times\mathcal{D}_{\mathrm{mot}}(s).
+    \label{eq:ch5-permutation-equivariance}
+\end{equation}
+\end{lemma}",G105,A,5-10及无号式190 引理5.3.1 同步双置换及不变上下文，求和换元保分布，不保并列位置。,,按组，关联项见问题清单
+chap05,188,96,76,邻近估计,196,proof,引理5.3.1证明,"\begin{proof}
+记运动分支对数几率为 $\ell_{k,m}(s)=\allowbreak\log p_m^0(m\mid s,k)+\allowbreak g_m([\mathbf{m}_{km},\allowbreak\mathbf{a}_k,\allowbreak\mathbf{c}])$。因打分网络 $g_m$ 在全体候选对 $(k,m)$ 间共享参数，置换后满足 $\ell'_{k,m}(s)=\allowbreak\ell_{\sigma_K(k),\sigma_{\mathrm{mot}}(m)}(s)$；又因双射 $\sigma_{\mathrm{mot}}$ 仅重排式~\eqref{eq:ch5-motion-policy} 归一化分母的有限求和顺序而不改变其和值，故有 $p'_{\theta_m}(m\mid s,k)=\allowbreak p_{\theta_m}\big(\sigma_{\mathrm{mot}}(m)\mid s,\allowbreak\sigma_K(k)\big)$。将其代入式~\eqref{eq:ch5-coupling} 并令 $\tilde{m}=\sigma_{\mathrm{mot}}(m)$ 换元，可得：
+\[
+    \mathbf{C}'_{\mathrm{upper}}(s,k)
+    =\sum_{m=1}^{N_{\mathrm{mot}}}p_{\theta_m}\big(\sigma_{\mathrm{mot}}(m)\mid s,\sigma_K(k)\big)\boldsymbol{\phi}_{\sigma_K(k),\sigma_{\mathrm{mot}}(m)}
+    =\mathbf{C}_{\mathrm{upper}}\big(s,\sigma_K(k)\big).
+\]
+同理，由 $g_a$ 跨候选方案共享参数及双射 $\sigma_K$ 保持分配分支归一化分母不变，可得 $p'_{\theta_a}(k\mid s)=p_{\theta_a}(\sigma_K(k)\mid s)$，与 $p'_{\theta_m}(m\mid s,k)$ 相乘即得式~\eqref{eq:ch5-permutation-equivariance}。至此，引理 5.3.1 证毕。
+\end{proof}",G105,A,5-10及无号式190 引理5.3.1 同步双置换及不变上下文，求和换元保分布，不保并列位置。,,按组，关联项见问题清单
+chap05,287,99,79,邻近估计,303,theorem,定理5.4.1,"\begin{theorem}
+设给定公开排队状态 $s_t$ 及与预测到达随机流 $\xi_t$ 条件独立的非退化候选集实现 $\mathcal{B}_t$（$|\mathcal{B}_t|\geq 2$），任意候选联合动作 $b\in\mathcal{B}_t$ 的三步反事实评分可分解为 $Q_{\mathrm{cf}}(s_t,b;\xi_t)=\mu(s_t,b)+\zeta_{\mathrm{com}}(s_t,\xi_t)+\varepsilon(s_t,b,\xi_t)$。式中，$\zeta_{\mathrm{com}}(s_t,\xi_t)$ 为仅依赖同源到达流 $\xi_t$ 而与候选动作 $b$ 无关的公共到达波动项，给定 $(s_t,\mathcal{B}_t)$ 的条件方差满足 $\sigma_{\mathrm{com}}^2(s_t)=\operatorname{Var}_{\xi_t}[\zeta_{\mathrm{com}}(s_t,\xi_t)\mid s_t,\mathcal{B}_t]>0$；$\varepsilon(s_t,b,\xi_t)$ 为给定 $(s_t,\mathcal{B}_t)$ 下的条件零均值动作交互残差项。在全体 $b\in\mathcal{B}_t$ 共享同一 $\xi_t$ 的共同随机数机制下：
+\begin{enumerate}
+\item 减去组均值 $\overline{Q}_{\mathcal{B}_t}(\xi_t)=|\mathcal{B}_t|^{-1}\sum_{b'\in\mathcal{B}_t}Q_{\mathrm{cf}}(s_t,b';\xi_t)$ 所得的组中心化差分满足 $Q_{\mathrm{cf}}(s_t,b;\xi_t)-\overline{Q}_{\mathcal{B}_t}(\xi_t)=\allowbreak\big(\mu(s_t,b)-\bar{\mu}_{\mathcal{B}_t}\big)+\allowbreak\tilde{\varepsilon}_{\mathcal{B}_t}(s_t,b,\xi_t)$，其中 $\tilde{\varepsilon}_{\mathcal{B}_t}(s_t,b,\xi_t)=\allowbreak\varepsilon(s_t,b,\xi_t)-\bar{\varepsilon}_{\mathcal{B}_t}(\xi_t)$，公共到达波动项 $\zeta_{\mathrm{com}}(s_t,\xi_t)$ 在组中心化差分与组内经验标准差中均严格对消；若给定 $(s_t,\mathcal{B}_t)$ 时 $\zeta_{\mathrm{com}}$ 与各候选残差条件不相关且组内残差互不相关、同方差为 $\sigma_\varepsilon^2(s_t)$，则未缩放中心化评分关于 $\xi_t$ 的条件方差净削减量恒满足：
+\[
+\begin{aligned}
+    &\operatorname{Var}_{\xi_t}\!\big(Q_{\mathrm{cf}}(s_t,b;\xi_t)\mid s_t,\mathcal{B}_t\big) \\
+    &\quad-\operatorname{Var}_{\xi_t}\!\big(Q_{\mathrm{cf}}(s_t,b;\xi_t)-\overline{Q}_{\mathcal{B}_t}(\xi_t)\mid s_t,\mathcal{B}_t\big)
+    =\sigma_{\mathrm{com}}^2(s_t)+\frac{\sigma_\varepsilon^2(s_t)}{|\mathcal{B}_t|}\geq\sigma_{\mathrm{com}}^2(s_t);
+\end{aligned}
+\]
+\item 对任意仅依赖 $(s_t,\xi_t)$ 而与当前采样动作 $b$ 无关的状态基线 $b_{\mathrm{base}}(s_t,\xi_t)$，在策略分布下对数似然梯度乘以该基线的条件期望恒为零：
+\[
+    \mathbb{E}_{b\sim\pi_\theta(\cdot\mid s_t)}\!\Big[b_{\mathrm{base}}(s_t,\xi_t)\nabla_\theta\log\pi_\theta(b\mid s_t)\,\Big|\,s_t,\xi_t\Big]=\mathbf{0}.
+\]
+\end{enumerate}
+\end{theorem}","G115,G116",A,定理5.4.1第一项及无号式291 给定组、加性公共项、二阶正交同方差，则未缩放方差式成立。 无号式299、307 外生基线对全支持策略期望为零。证明不覆盖含采样动作的组均值。,Q11,按组，关联项见问题清单
+chap05,305,100,80,邻近估计,313,proof,定理5.4.1证明,"\begin{proof}
+（1）在共同随机数下，$\zeta_{\mathrm{com}}(s_t,\xi_t)$ 对全部 $b'\in\mathcal{B}_t$ 取同一实现值，故组算术平均满足 $\overline{Q}_{\mathcal{B}_t}(\xi_t)=\bar{\mu}_{\mathcal{B}_t}+\zeta_{\mathrm{com}}(s_t,\xi_t)+\bar{\varepsilon}_{\mathcal{B}_t}(\xi_t)$；用 $Q_{\mathrm{cf}}(s_t,b;\xi_t)$ 减去该组均值后，公共项 $\zeta_{\mathrm{com}}(s_t,\xi_t)$ 在分子中心化差分与式~\eqref{eq:ch5-cf-adv} 分母组内标准差中均精确抵消。给定 $(s_t,\mathcal{B}_t)$ 且残差条件不相关、同方差为 $\sigma_\varepsilon^2(s_t)$ 时，未中心化评分的条件方差为 $\sigma_{\mathrm{com}}^2(s_t)+\sigma_\varepsilon^2(s_t)$；将中心化残差拆分为自身项与其余 $|\mathcal{B}_t|-1$ 项求条件方差可得：
+\[
+    \operatorname{Var}_{\xi_t}\!\big(\tilde{\varepsilon}_{\mathcal{B}_t}(s_t,b,\xi_t)\mid s_t,\mathcal{B}_t\big)
+    =\left[\left(1-\frac{1}{|\mathcal{B}_t|}\right)^2+\frac{|\mathcal{B}_t|-1}{|\mathcal{B}_t|^2}\right]\sigma_\varepsilon^2(s_t)
+    =\frac{|\mathcal{B}_t|-1}{|\mathcal{B}_t|}\sigma_\varepsilon^2(s_t),
+\]
+用未中心化条件方差减去上式即得标准差缩放与裁剪前的净削减量 $\sigma_{\mathrm{com}}^2(s_t)+|\mathcal{B}_t|^{-1}\sigma_\varepsilon^2(s_t)$。（2）因有限候选集上 $\pi_\theta(b\mid s_t)>0$ 且 $b_{\mathrm{base}}(s_t,\xi_t)$ 与求和下标 $b$ 无关，提取公因式并交换有限求和与梯度算子即有 $b_{\mathrm{base}}(s_t,\xi_t)\sum_b\pi_\theta(b\mid s_t)\nabla_\theta\log\pi_\theta(b\mid s_t)=b_{\mathrm{base}}(s_t,\xi_t)\nabla_\theta\sum_b\pi_\theta(b\mid s_t)=\mathbf{0}$。至此，定理 5.4.1 证毕。
+\end{proof}",G116,A,无号式299、307 外生基线对全支持策略期望为零。证明不覆盖含采样动作的组均值。,Q11,按组，关联项见问题清单
+chap05,356,103,83,aux,373,algorithm,5.1,"\begin{algorithm}[!htbp]
+\caption{规划蒸馏与环境交互、反事实辅助 PPO 微调}
+\label{alg:ch5-dynamic-training}
+\KwIn{冻结上游候选提议与评分模型组，训练与验证工作负载，双分支策略结构}
+\KwOut{按独立验证集选择的联合微调策略}
+在先验与探索轨迹上采集状态，按式~\eqref{eq:ch5-teacher-score}--\eqref{eq:ch5-teacher} 计算教师分布，训练第一轮蒸馏学生\;
+由第一轮联合蒸馏学生闭环运行并补充教师标注，聚合两轮数据完成第二轮蒸馏\;
+复制蒸馏 Actor 权重，初始化 Critic $V_\psi$，固定蒸馏学生为静态参考策略 $\pi_{\mathrm{ref}}$\;
+\For{四轮 PPO 更新}{
+  在六个训练工作负载及两个动作流上收集完整真实轨迹\;
+  保留活跃阶段和全部非空队列排空步的状态、动作、概率与奖励\;
+  每四个活跃步构建至多四个候选，以共享预测到达执行三步反事实评分\;
+  用真实轨迹 GAE 目标训练 Critic，重新计算阻尼留一标准化轨迹优势\;
+  合并真实轨迹条目和组相对反事实辅助条目，更新联合 Actor\;
+  在独立验证工作负载上评估当前策略\;
+}
+按各上游模型组的验证集 DSR 从严格正更新轮次中选择检查点，冻结后执行盲测确认评估\;
+\end{algorithm}",G119,D,表5-2 算法5.1 真实轨迹和克隆评分分开，预算终止。验证选模已查，训练日志不完整。,,按组，关联项见问题清单
+chap05,396,104,84,aux,411,algorithm,5.2,"\begin{algorithm}[!htbp]
+\caption{两种在线联合控制方式}
+\label{alg:ch5-dynamic-control}
+\KwIn{当前公开状态 $s$，冻结蒸馏或微调策略 $\pi_\theta$，在线控制模式}
+\KwOut{本步新请求目标分配方案及五机联合位移}
+构建合法分配与运动候选库，计算解析特征张量与联合提议分布 $p(k,m)=\pi_\theta(k,m\mid s)$\;
+\eIf{采用零在线仿真前瞻模式}{
+  按温度 $1.0$ 的联合分布 $p(k,m)$ 采样一个动作\;
+}{
+  按式~\eqref{eq:ch5-entropy-calibration} 执行熵自适应校准，筛选概率最高的至多六个联合候选\;
+  由因果历史到达估计生成两步共享预测到达任务流\;
+  对每个保留候选执行首步动作及两步安全分配、悬停的队列仿真克隆评价\;
+  按式~\eqref{eq:ch5-mpc-score} 计算综合得分并选取本步动作\;
+}
+仅向实际持续排队环境提交本步动作，推进一个宏时隙并接收下一步观察\;
+\end{algorithm}",G122,D,算法5.2 模拟三步执行一步。零前瞻指无克隆推演，仍构造解析预测。,,按组，关联项见问题清单

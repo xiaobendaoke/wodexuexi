@@ -1,0 +1,52 @@
+manifest 5bd2dd7d bfedaba84d2724329fc7c8dfa60246790d12e3da5b78a091e3a55b7766af110e 6c63b8c5384934fac12547587973cdba620004cad1109499ac3f2f45e3bf533c 2026-11-06T09:30:48Z 2026-11-06T11:19:59Z
+source_sha256 ['utils/queued_joint_rl.py']
+model_sha256 []
+parent_checkpoint_sha256 []
+git old source matches old freeze True
+decomposed_composed_rl 0 0 112040 112040 5501.95122763142 5958.0 77.68264205940068
+decomposed_distilled 48 48 120865 120865 4441.68122401461 0.0 70.3346116039902
+decomposed_rl 0 0 111328 111328 4524.652985658497 4879.0 73.8091617450118
+decomposed_rl_finetuned 48 48 122002 122002 4565.279091536999 0.0 71.92517331242561
+distilled_top6_mpc 0 0 123640 123753 6895.588927453384 7085.0 100.82060651667416
+joint_distilled 48 48 121079 121079 4258.80139805004 0.0 75.74855622276664
+joint_no_expectation_distilled 48 48 120473 120473 4981.956023111939 0.0 76.90594179183245
+joint_no_expectation_rl 0 0 111916 111916 4340.772574853152 4647.0 69.7974962927401
+joint_no_expectation_rl_finetuned 48 48 122571 122571 5618.664511108771 0.0 83.42974350601435
+joint_rl 0 0 111514 111514 4906.832331838086 5221.0 68.3727948796004
+joint_rl_finetuned 48 48 122842 122842 5044.941312240437 0.0 71.48348820395768
+joint_rl_mpc 0 0 123259 124280 6999.252383772284 7187.0 99.09654585644603
+lower_only_rl 0 0 110397 110397 10054.846425408497 10982.0 86.13225021585822
+prior_top6_mpc 0 0 115109 114573 6711.496712684631 6900.0 95.80559069663286
+quality_amortized 48 48 122382 122382 15533.393900426105 0.0 227.33296041563153
+uncoordinated_init 48 48 111646 111646 4493.322500849143 0.0 71.91634039394557
+upper_only_rl 0 0 111825 111825 8818.584514163435 9567.0 84.16468695551157
+totals 384 384 1994888 1995486 107692.01804480143 62426.0
+manifest metadata independent check via git diff
+diff --git a/utils/queued_joint_rl.py b/utils/queued_joint_rl.py
+index 3cd412b6..439575d4 100644
+--- a/utils/queued_joint_rl.py
++++ b/utils/queued_joint_rl.py
+@@ -800,3 +800,8 @@ def _run_top6_mpc(obs, bank, adapter, temporal, proposal_prob, f_seed, act_seed)
+     """Evaluate Top-6 candidates selected by `proposal_prob` under identical 3-step rollout rules."""
+-    flat_prob = proposal_prob.ravel()
++    p_clip = np.clip(proposal_prob, 1e-12, 1.0)
++    ent = float(-np.sum(p_clip * np.log(p_clip)))
++    power = min(1.0, max(0.25, ent / 1.85))
++    cal_prob = p_clip ** power
++    cal_prob = cal_prob / np.sum(cal_prob)
++    flat_prob = cal_prob.ravel()
+     top_k = min(6, flat_prob.size)
+@@ -832,3 +837,3 @@ def _run_top6_mpc(obs, bank, adapter, temporal, proposal_prob, f_seed, act_seed)
+             - (0.45 if congested else 0.15) * uncompleted
+-            + 0.20 * math.log(max(float(proposal_prob[pi, mi]), 1e-12))
++            + 0.65 * math.log(max(float(cal_prob[pi, mi]), 1e-12))
+         )
+@@ -837,5 +842,5 @@ def _run_top6_mpc(obs, bank, adapter, temporal, proposal_prob, f_seed, act_seed)
+             best_val = val
+-            best_pairs = [(int(pi), int(mi), float(proposal_prob[pi, mi]))]
++            best_pairs = [(int(pi), int(mi), float(cal_prob[pi, mi]))]
+         elif abs(val - best_val) <= 1e-9:
+-            best_pairs.append((int(pi), int(mi), float(proposal_prob[pi, mi])))
++            best_pairs.append((int(pi), int(mi), float(cal_prob[pi, mi])))
+     weights = np.array([w for _, _, w in best_pairs], dtype=np.float64)
+
