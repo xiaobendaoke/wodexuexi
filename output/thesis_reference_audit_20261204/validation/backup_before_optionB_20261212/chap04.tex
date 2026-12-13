@@ -1,0 +1,454 @@
+% !TeX root = ../main.tex
+\chapter{跨机资源竞争下的无人机集群计算任务分配}
+\label{cha:fixed-offload}
+
+\section{引言}
+\label{sec:ch4-intro}
+\label{sec:fixed-snapshot-problem}
+
+第三章通过扩展需求观测提升了无人机集群的前端空间接纳能力，本章在此基础上进一步研究空地协同节点如何高效分担已接纳的计算任务\cite{yu2020joint,yuan2022computation,you2026soft}。计算请求经关联无人机自然接纳后，其后端执行位置仍可在来源本机、可达协作邻机与地面宏基站之间灵活调配，实现前端空间接入与后端算力分担的解耦\cite{zhou2022twotimescale,wang2026ccah,wang2024joint}。执行节点的选择不仅同时改变服务程序缓存回源开销、跨节点转发时延与机载处理速率\cite{kim2023joint,tang2025collaborative}，而且在协议 I 的批量等份算力共享机制下直接决定同批次任务对机载算力的竞争格局\cite{chen2016efficient,huang2026madr}：单次跨机迁移虽可能缩短被迁请求自身的完成时延，却会稀释迁入节点的分摊算力并导致该节点上多个原有请求越过截止期边界。
+
+在闭环在线运行过程中，轨迹机动、缓存替换与任务卸载相互交织，使得后端分配策略自身的提质空间难以同历史状态差异直接分离。为此，本章引入冻结状态快照下的受控反事实重评估机制：固定无人机与地面终端的空间几何、当步初始二值缓存状态及已接纳服务请求集合，在互不干扰的独立环境副本上完整结算不同候选分配方案的完成时延与按时完成结果。在此条件下，仅依据单请求自身代价改进的贪心或自利迭代策略忽视了对同节点其余任务的算力稀释负外部性，难以有效保障集群整体按时完成质量，亟需面向全批次系统目标设计跨机协同重分配方法。
+
+围绕上述问题，本章针对跨机资源竞争下的无人机集群计算任务分配展开研究。首先，建立固定快照下的分配变量与多路径批量算力共享时延模型，导出单请求跨机迁移对系统平均归一化时延与超时请求总数的精确外部性分解性质，并通过构造算例揭示个体时延改善与系统截止期目标之间的非一致性。其次，建立优先最小化超时请求总数、次级最小化平均归一化时延的严格二元字典序准则，提出基于全批次重评估的多轮协同迭代任务重分配算法 MC-ITR，证明其严格字典序下降、有限步终止与单请求邻域局部最优性质，并分析算法评价次数与计算复杂度。最后，在多组终端规模与算力配置快照集、可穷举多请求竞争子集以及第三章扩展观测确认轨迹桥接快照集上开展配对仿真，定量评估跨机外部性协同带来的超时削减收益与计算开销折中。
+
+\section{批量算力共享与跨机迁移外部性分析}
+\label{sec:ch4-problem-externality}
+\label{sec:offload-execution-model}
+
+\subsection{固定状态快照与任务分配变量定义}
+\label{sec:ch4-variables}
+
+设固定快照内已自然接纳的计算服务请求集合为 $\mathcal{M}$，活跃请求数记为 $K=|\mathcal{M}|$，各请求按地面终端编号升序排列；全系统地面终端总数仍记为 $M$。对于任意请求 $m\in\mathcal{M}$，其关联接入无人机记为 $u_m\in\mathcal{U}$，输入数据字节数为 $L_m$，所属服务镜像字节数为 $B_{s_m}$，总计算周期数为 $C_m=\omega_{s_m}L_m$，相对最大容忍截止时间为 $D_m$。
+
+请求 $m$ 的硬可行候选动作集合记为 $\mathcal{C}_m$，包含来源本机本地执行、地面宏基站回传执行以及感知通信半径 $R_s$ 内的可达协作邻机执行；其中动作编码依次取 $0$ 表示来源本机、$1$ 表示地面宏基站、$2+j$ 表示协作无人机 $j\in\mathcal{N}_{u_m}$，并记动作 $a_m\in\mathcal{C}_m$ 映射的实际执行节点为 $d_m(a_m)\in\mathcal{J}$。整批请求的联合分配空间及其基数定义为：
+\begin{equation}
+    \mathcal A=\prod_{m\in\mathcal M}\mathcal C_m,\qquad
+    |\mathcal A|=\prod_{m\in\mathcal M}|\mathcal C_m|.
+    \label{eq:ch4-assignment-space}
+\end{equation}
+区别于第三章在线策略使用的启发式时延质量掩码，硬可行候选集合 $\mathcal{C}_m$ 仅校验邻机通信可达与非自身中继等物理连通条件：即便协作邻机当前未缓存对应服务镜像，仍可通过回传链路回源获取程序后执行计算；同时候选集不预先剔除单步估计超时的路径，从而完整保留物理可行解空间，避免近似估计误差裁剪真实可行解。
+
+\subsection{多路径传输时延与批量算力共享模型}
+\label{sec:tx-cmp-model}
+\label{sec:ch4-final-load}
+
+沿用第二章式~\eqref{eq:ch2-byte-bit}、式~\eqref{eq:ch2-shared-computation} 与第三章式~\eqref{eq:ch3-service-three-paths} 的移动前几何信道及路径定义，记请求 $m$ 的上行接入上传耗时为 $U_m=8L_m/R^{\mathrm{edge}}_{m,u_m}$，其带宽按来源无人机 $u_m$ 的当步全部关联终端数均分且不随卸载目标改变；服务镜像缺失回源耗时记为 $V_{j,s}=8B_s/R^{\mathrm{bh}}_{j,\mathrm{M}}$，机间输入转发耗时记为 $I_{m,u,v}=8L_m/R^{\mathrm{inter}}_{u,v}$。快照重评估直接读取时隙起点冻结的真实二值缓存状态 $h_{j,s}\in\{0,1\}$，由此可将请求 $m$ 选择目标节点 $v\in\mathcal{J}$ 时的非计算通信与回源总耗时统一记为 $T_{m,v}^{\mathrm{comm}}$：当 $v=u_m$ 时取 $U_m+(1-h_{u_m,s_m})V_{u_m,s_m}$，当 $v\in\mathcal{N}_{u_m}$ 时取 $U_m+I_{m,u_m,v}+(1-h_{v,s_m})V_{v,s_m}$，当 $v=\mathrm{MBS}$ 时取 $U_m+8L_m/R^{\mathrm{bh}}_{u_m,\mathrm{M}}$。给定完整分配向量 $\mathbf{a}\in\mathcal{A}$，对任意可选执行节点 $j\in\mathcal{J}=\mathcal{U}\cup\{\mathrm{MBS}\}$ 汇总分配至该节点的服务任务子集 $\mathcal{M}_j(\mathbf{a})=\{m\in\mathcal{M}:d_m(a_m)=j\}$ 及其并发负载计数 $N_j(\mathbf{a})=|\mathcal{M}_j(\mathbf{a})|$；再结合机载等份共享算力 $F_j/N_j(\mathbf{a})$（$j\in\mathcal{U}$）与宏基站固定算力 $F_{\mathrm{M}}=200\,\mathrm{GHz}$，记请求 $m$ 的目标执行节点为 $j_m=d_m(a_m)$，得到其端到端完成时延：
+\begin{equation}
+    T_m(\mathbf{a})=T_{m,j_m}^{\mathrm{comm}}
+    +\begin{cases}
+    C_m N_{j_m}(\mathbf{a})/F_{j_m}, & j_m\in\mathcal{U},\\
+    C_m/F_{\mathrm{M}}, & j_m=\mathrm{MBS}.
+    \end{cases}
+    \label{eq:ch4-actual-service-paths}
+\end{equation}
+在反事实重评估过程中，每个候选分配均在冻结初始状态的独立私有副本上执行结算：同批次多个缺失同一服务镜像的请求各自计入当步回源下载耗时，私有副本内的缓存访问更新不向后续候选泄漏，故评估结果与候选遍历顺序严格无关；对地回传时延遵循第二章假设 2.2.2 的协议 I 单拍近似，按 $8L_m/R^{\mathrm{bh}}_{u_m,\mathrm{M}}$ 计算而不叠加在线配额惩罚。
+
+\subsection{单请求跨机迁移的算力耦合效应分析}
+\label{sec:sharing-externality}
+\label{sec:ch4-marginal-objective}
+
+由第二章式~\eqref{eq:ch2-shared-computation}～式~\eqref{eq:ch2-batch-externality} 可知，在批量等份算力共享机制下，单个请求的跨节点迁移不仅改变其自身的通信与计算耗时，还会通过改变源节点与目标节点的并发任务分母 $N_j(\mathbf{a})$ 对同批其余任务施加非局部时延外部性。图~\ref{fig:ch4-sharing}(a) 给出了机载算力 $F_u=60\,\mathrm{GHz}$、输入数据量 $L_m=2\times10^6\,\mathrm{B}$、计算密度 $\omega_m=2000\,\mathrm{cycles/B}$、总计算周期 $C_m=4\times10^9$ 且截止时间 $D_m=0.25\,\mathrm{s}$ 下的算力稀释示例：当节点并发任务数由 $2$ 增至 $4$ 时，单请求分得算力由 $30\,\mathrm{GHz}$ 降至 $15\,\mathrm{GHz}$，计算耗时由 $0.133\,\mathrm{s}$ 翻倍至 $0.267\,\mathrm{s}$，归一化计算时延比 $T_m^{\mathrm{cmp}}/D_m$ 相应由 $0.533$ 升至 $1.067$，导致原本按时完成的同节点任务越过截止期边界。
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{../docs/figures/fig4_01_batch_externality.pdf}
+    \bicaption{批量算力均分稀释与自利迁移诱发全局超时恶化的机制示例}{Mechanism example of batch compute-sharing dilution and selfish-migration deadline degradation}
+    \label{fig:ch4-sharing}
+\end{figure}
+
+针对单请求跨节点迁移引起的系统整体时延与超时计数变化，结合第二章式~\eqref{eq:ch2-lexicographic-pair} 定义的超时请求总数 $F_1(\mathbf{a})$ 与平均归一化时延 $F_2(\mathbf{a})$，可导出如下精确分解引理：
+
+\begin{lemma}
+设固定快照下活跃服务请求数为 $K=|\mathcal{M}|>0$。在当前分配 $\mathbf{a}\in\mathcal{A}$ 下，将单个请求 $m\in\mathcal{M}$ 从源计算节点 $i=d_m(a_m)$ 迁移至新目标节点 $j=d_m(c)\neq i$ 得到新分配 $\mathbf{a}'=\mathbf{a}^{m\to c}$，则系统平均归一化时延增量 $\Delta F_2=F_2(\mathbf{a}')-F_2(\mathbf{a})$ 与超时请求总数增量 $\Delta F_1=F_1(\mathbf{a}')-F_1(\mathbf{a})$ 恒满足如下精确分解关系：
+\begin{equation}
+    \Delta F_2=\frac{1}{K}\left[
+    \frac{\Delta T_m}{D_m}
+    -\mathbb{I}\{i\in\mathcal{U}\}\sum_{k\in\mathcal M_i\setminus\{m\}}\frac{C_k}{F_iD_k}
+    +\mathbb{I}\{j\in\mathcal{U}\}\sum_{\ell\in\mathcal M_j}\frac{C_\ell}{F_jD_\ell}\right],
+    \label{eq:ch4-marginal-normalized-latency}
+\end{equation}
+\begin{equation}
+    \Delta F_1=\sum_{k\in\mathcal H}
+    \Big(\mathbb{I}\{T_k(\mathbf{a})+\Delta T_k>D_k\}-\mathbb{I}\{T_k(\mathbf{a})>D_k\}\Big).
+    \label{eq:ch4-marginal-deadline-count}
+\end{equation}
+式中，$\Delta T_r=T_r(\mathbf{a}')-T_r(\mathbf{a})$ 表示任意请求 $r\in\mathcal{M}$ 在迁移前后的总时延增量，$\mathcal{H}=\{m\}\cup(\mathcal{M}_i\setminus\{m\})\cup\mathcal{M}_j$ 表示受本次单请求迁移影响的请求集合。
+\end{lemma}
+
+\begin{proof}
+在固定快照下，各节点的冻结缓存状态与无线链路速率保持不变，故各请求的非计算通信与回源耗时 $T_{r,v}^{\mathrm{comm}}$ 不随分配改变。由于每个请求在 $\mathbf{a}$ 下唯一对应一个执行节点且 $i\neq j$，四个子集 $\{m\}$、$\mathcal{M}_i\setminus\{m\}$、$\mathcal{M}_j$ 与 $\mathcal{M}\setminus\mathcal{H}$ 构成 $\mathcal{M}$ 的互斥完备划分。由式~\eqref{eq:ch4-actual-service-paths} 与第二章式~\eqref{eq:ch2-batch-externality} 可知，子集 $\mathcal{M}\setminus\mathcal{H}$ 内请求的执行节点与并发计数均未改变，故 $\Delta T_r=0$；源节点留存请求 $k\in\mathcal{M}_i\setminus\{m\}$ 因并发分母减一获得时延增量 $\Delta T_k=-\mathbb{I}\{i\in\mathcal{U}\}C_k/F_i$，而目标节点既有请求 $\ell\in\mathcal{M}_j$ 因并发分母加一承受时延增量 $\Delta T_\ell=\mathbb{I}\{j\in\mathcal{U}\}C_\ell/F_j$。将上述分段增量按互斥划分代入定义差值并消去 $\mathcal{M}\setminus\mathcal{H}$ 上的恒零项，可得：
+\[
+    \Delta F_2=\frac{1}{K}\sum_{r\in\mathcal{M}}\frac{\Delta T_r}{D_r}
+    =\frac{1}{K}\left(\frac{\Delta T_m}{D_m}
+    +\sum_{k\in\mathcal{M}_i\setminus\{m\}}\frac{\Delta T_k}{D_k}
+    +\sum_{\ell\in\mathcal{M}_j}\frac{\Delta T_\ell}{D_\ell}\right),
+\]
+代入 $\Delta T_k$ 与 $\Delta T_\ell$ 即得式~\eqref{eq:ch4-marginal-normalized-latency}；同理仅保留受影响集合 $\mathcal{H}$ 上的非零指示函数差值即得式~\eqref{eq:ch4-marginal-deadline-count}。至此，引理 4.2.1 证毕。
+\end{proof}
+
+由引理 4.2.1 可知，单次跨节点迁移对系统的净影响由被迁请求自身变化项、源节点释放正外部性项以及目标节点稀释负外部性项三部分耦合构成：即便迁移使 $\Delta T_m<0$ 甚至挽回了请求 $m$ 自身的超时，只要目标节点 $\mathcal{M}_j$ 中存在接近截止期阈值的临界请求，正向增量 $C_\ell/F_j$ 仍可能触发多项新增超时而令 $\Delta F_1>0$。
+
+\subsection{个体改进与系统目标非一致性分析}
+\label{sec:ch4-externality-example}
+
+为具体展示个体时延改进与系统截止期目标之间的非一致性，考虑两架缓存均命中的无人机，机载算力均取 $40\,\mathrm{GHz}$，每个服务请求的输入数据量为 $4\times10^6\,\mathrm{B}$、计算密度为 $2000\,\mathrm{cycles/B}$，对应总计算周期 $C_m=8\times10^9$；设单请求上行接入上传耗时为 $0.30\,\mathrm{s}$，机间协作转发耗时为 $0.12\,\mathrm{s}$。迁移前源无人机承载 $5$ 个请求，目标无人机承载 $3$ 个请求，其中待迁请求的截止时间为 $1.25\,\mathrm{s}$，源节点其余 $4$ 个请求为 $1.70\,\mathrm{s}$，目标节点既有 $3$ 个请求为 $1.00\,\mathrm{s}$。
+
+迁移前，源节点各请求总时延为 $0.30+5\times0.20=1.30\,\mathrm{s}$，目标节点各请求总时延为 $0.30+3\times0.20=0.90\,\mathrm{s}$，此时仅待迁请求超时，其余 $7$ 个请求均按时完成。将该待迁请求迁往目标无人机后，两节点并发负载均变为 $4$ 个请求：待迁请求虽额外支付机间转发耗时，但其总时延降为 $0.30+0.12+4\times0.20=1.22\,\mathrm{s}\leq 1.25\,\mathrm{s}$，由超时转为按时完成；源节点其余 $4$ 个请求时延降至 $1.10\,\mathrm{s}$，继续保持成功；然而目标节点既有 $3$ 个请求的总时延同步升至 $1.10\,\mathrm{s}>1.00\,\mathrm{s}$，全部越过各自截止时间。表~\ref{tab:ch4-externality-example} 与图~\ref{fig:ch4-sharing}(b) 汇总了这一迁移前后变化。
+
+\begin{table}[!htbp]
+ \centering
+ \bicaption{自身改善与系统超时变化的构造例}{Constructed example of own-request improvement and system deadline misses}
+ \label{tab:ch4-externality-example}
+ \begin{tabular}{lcccc}
+ \toprule
+ 请求组 & 数量 & 截止时间 ($\mathrm{s}$) & 迁移前时延 ($\mathrm{s}$) & 迁移后时延 ($\mathrm{s}$)\\
+ \midrule
+ 待迁请求 & $1$ & 1.25 & $1.30$（超时） & $1.22$（成功）\\
+ 来源其余请求 & $4$ & 1.70 & $1.30$ & $1.10$\\
+ 目标既有请求 & $3$ & 1.00 & $0.90$ & $1.10$（超时）\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+在该算例中，单请求迁移使被迁请求自身的超时指示由 $1$ 降为 $0$，却导致全系统超时请求总数由 $1$ 恶化至 $3$。仅依据被迁请求自身代价改进的贪心或自利迭代判据会接受该迁移，而基于全批次系统目标的重评估准则则能识别并拒绝此类负外部性迁移，这直接说明了在跨机任务分配中引入全批次整体重评估的必要性。
+
+\section{基于全批次重评估的 MC-ITR 任务分配算法设计}
+\label{sec:mcitr-method}
+
+\subsection{二元字典序系统目标与评价准则}
+\label{sec:lex-objective}
+\label{sec:four-methods}
+
+在带硬截止期约束的边缘计算服务中，请求是否按时完成构成离散的服务成败边界，而进一步缩短已达标请求的响应时间属于连续的次级体验改善。若将超时请求计数与平均时延简单合并为固定线性加权和，优化过程可能以压缩若干已达标请求的时延去抵消新增超时，且最优解偏好易随权重标定尺度漂移\cite{marler2004survey}。为此，本章采用零标量化权重的严格二元字典序准则，将减少超时请求总数置于第一优先级，仅在超时数相等时比较平均归一化时延。
+
+\begin{definition}
+设固定快照内活跃服务请求集合为 $\mathcal{M}$，请求数为 $K=|\mathcal{M}|$。任意完整分配向量 $\mathbf{a}\in\mathcal{A}$ 的二元评价目标向量定义为：
+\begin{equation}
+    F(\mathbf{a})=\big(F_1(\mathbf{a}),\,F_2(\mathbf{a})\big)=\left(\sum_{m\in\mathcal{M}}\mathbb{I}\{T_m(\mathbf{a})>D_m\},\ \frac{1}{\max(K,1)}\sum_{m\in\mathcal{M}}\frac{T_m(\mathbf{a})}{D_m}\right).
+    \label{eq:chapter4-lex-objective}
+\end{equation}
+式中，第一分量 $F_1(\mathbf{a})\in\mathbb{N}$ 为超时请求总数，第二分量 $F_2(\mathbf{a})\in\mathbb{R}_{\geq 0}$ 为平均归一化时延，空快照 $K=0$ 时约定 $F(\mathbf{a})=(0,0)$。称候选分配 $\mathbf{a}'$ 严格字典序优于 $\mathbf{a}$ 并记作 $F(\mathbf{a}')<_{\mathrm{lex}}F(\mathbf{a})$，当且仅当 $\big(F_1(\mathbf{a}')<F_1(\mathbf{a})\big)\lor\allowbreak\big(F_1(\mathbf{a}')=F_1(\mathbf{a})\land F_2(\mathbf{a}')<F_2(\mathbf{a})\big)$；相应地，记 $F(\mathbf{a}')\leq_{\mathrm{lex}}F(\mathbf{a})$ 表示 $F(\mathbf{a}')<_{\mathrm{lex}}F(\mathbf{a})$ 或 $F(\mathbf{a}')=F(\mathbf{a})$。
+\end{definition}
+
+依据定义 4.3.1，目标元组 $(2,0.91)$ 因减少一个超时请求而严格优于 $(3,0.70)$；当超时请求数同为 $2$ 时，$(2,0.89)$ 因平均归一化时延更低而严格优于 $(2,0.91)$。第二分量采用相对截止期归一化的比值 $T_m(\mathbf{a})/D_m$，能够均衡反映不同紧迫度任务所承受的时延压力。
+
+围绕同一硬可行候选空间 $\mathcal{A}$ 与同一冻结快照结算器，本章构建四种递进对照分配方法，其结构差异汇总于表~\ref{tab:ch4-methods}。其中，Heuristic-Control 按环境单步估计时延最小化规则独立构造各请求执行目标：设目标解析前无人机 $u$ 的初始关联服务请求数为 $N_u^{(0)}$，本地路径与宏基站路径分别按初始负载 $\max(N_{u_m}^{(0)},1)$ 和固定频率 $F_{\mathrm{M}}$ 估计完成耗时，可达协作邻机 $v\in\mathcal{N}_{u_m}$ 则结合第三章式~\eqref{eq:ch3-cache-belief} 的缓存命中概率信念 $\widehat{h}_{v,s_m}$ 与边际并发数 $N_v^{(0)}+1$ 估计完成耗时，从中选取估计耗时最小的节点并在并列时按本地、宏基站、协作邻机顺序打破平局；整批目标选定后，统一由式~\eqref{eq:ch4-actual-service-paths} 按冻结真实缓存与最终批量负载结算实际结果。该方法既用于生成标准快照实验的参考轨迹，也作为固定快照上的无迭代启发式基线。
+
+\begin{table}[!htbp]
+    \centering
+    \bicaption{四种卸载方法的差异}{Differences among the four offloading methods}
+    \label{tab:ch4-methods}
+    \begin{sysutabular}[4pt]{llll}
+        \toprule
+        方法 & 初值 & 改进依据 & 终止与验证 \\
+        \midrule
+        Heuristic-Control & 自身即初值 & 原启发式规则，不迭代 & 单次构造 \\
+        Greedy-Single-Pass & Heuristic-Control & 逐请求自身字典序代价 & 单轮顺序扫描 \\
+        Iterative-Base & Greedy-Single-Pass & 被迁移请求自身代价 & 自身无改善/守卫/预算 \\
+        MC-ITR & Greedy-Single-Pass & 系统整体字典序目标 & 邻域无改善/预算退出 \\
+        \bottomrule
+    \end{sysutabular}
+\end{table}
+
+Greedy-Single-Pass 以 Heuristic-Control 输出为初值，按地面终端编号升序对各请求执行单轮候选扫描。定义请求 $m$ 的个体二元字典序代价为：
+\begin{equation}
+    f_m(\mathbf{a})=\left(\mathbb{I}\{T_m(\mathbf{a})>D_m\},\ \frac{T_m(\mathbf{a})}{D_m}\right).
+    \label{eq:ch4-own-cost}
+\end{equation}
+扫描至请求 $m$ 时，算法基于完整批量结算评估各候选动作下的 $f_m$，仅在存在使 $f_m$ 严格下降的目标节点时更新选择，平局保持原动作，单轮扫描完毕后不再回看前序请求。
+
+Iterative-Base 从 Greedy-Single-Pass 的输出分配出发，多轮重复枚举单请求迁移，筛选使被迁请求自身代价 $f_m$ 严格改善的候选动作，并按个体代价改善幅度、请求编号与目标编号择优更新。在固定快照与确定性结算条件下，因个体代价满足 $f_m(\mathbf{a}')<_{\mathrm{lex}}f_m(\mathbf{a})\iff T_m(\mathbf{a}')<T_m(\mathbf{a})$ 且 $C_m>0$，可构造加权精确势函数\cite{monderer1996potential,chen2016efficient}：
+\[
+    \Psi(\mathbf{a})=\sum_{m\in\mathcal{M}}\frac{T_{m,d_m(a_m)}^{\mathrm{comm}}}{C_m}
+    +\sum_{u\in\mathcal{U}}\frac{N_u(\mathbf{a})\big(N_u(\mathbf{a})+1\big)}{2F_u}
+    +\frac{N_{\mathrm{MBS}}(\mathbf{a})}{F_{\mathrm{M}}},
+\]
+使得任意单请求严格自利迁移均满足 $\Psi(\mathbf{a}')-\Psi(\mathbf{a})=\big(T_m(\mathbf{a}')-T_m(\mathbf{a})\big)/C_m<0$。因此，精确算术下的严格自利更新在有限分配空间中单调降低 $\Psi(\mathbf{a})$ 而不会形成状态环路（实现中保留已访问状态集合作为浮点容差异常守卫及轮数预算保护）；然而在本章异构截止时间与批量等份算力共享耦合下，个体势函数 $\Psi(\mathbf{a})$ 与系统全局字典序目标 $F(\mathbf{a})$ 并不一致：如表~\ref{tab:ch4-externality-example} 所示，使 $\Delta\Psi<0$ 的个体自利改进仍可能因算力稀释外部性引发系统超时总数 $F_1$ 上升并停滞于劣质纳什均衡。
+
+MC-ITR 同样以 Greedy-Single-Pass 输出作为共享初值，但将接受判据替换为系统全批次字典序目标 $F(\mathbf{a})$ 的严格改善。令 Iterative-Base 与 MC-ITR 共享完全相同的贪心起点、候选集合与快照结算器，可将两者的性能差异严格归因于“个体自利判据”与“全批次协同判据”之间的机制区别。
+
+\subsection{单请求迁移邻域与协同迭代搜索设计}
+\label{sec:ch4-neighborhood}
+
+给定当前分配向量 $\mathbf{a}\in\mathcal{A}$，定义仅改变单个请求执行目标的单请求迁移邻域为：
+\begin{equation}
+    \mathcal N_1(\mathbf a)=
+    \{\mathbf a^{m\to c}:m\in\mathcal M,\ c\in\mathcal C_m\setminus\{a_m\}\},
+    \label{eq:ch4-one-move-neighborhood}
+\end{equation}
+式中，$\mathbf{a}^{m\to c}$ 表示仅将 $\mathbf{a}$ 的第 $m$ 个分量替换为 $c$、其余分量保持不变所得的新分配向量。如算法~\ref{alg:mc-itr} 所示，MC-ITR 采用最佳改善搜索策略：每轮完整遍历单请求迁移邻域 $\mathcal{N}_1(\mathbf{a})$，在所有满足 $F(\mathbf{a}^{m\to c})<_{\mathrm{lex}}F(\mathbf{a})$ 的严格改善候选中选取系统二元目标最小的一项，若目标元组相等则按请求编号与目标动作编号升序唯一打破平局。
+
+在候选评估与更新环节，每次邻域评价均从冻结快照的独立私有副本启动，避免跨候选残留缓存或状态变更；选定当轮最佳迁移后，算法在新的独立副本上复核该分配的目标元组，确认复核值与扫描值一致且严格优于当前分配后方才执行状态更新，若整个邻域不存在严格改善候选则立即终止并输出单请求邻域局部最优标记。
+
+\begin{algorithm}[!htbp]
+ \caption{MC-ITR：全批次重评估的最佳单请求迁移搜索}
+ \label{alg:mc-itr}
+ \KwIn{固定快照、候选域 $\{\mathcal C_m\}$、共同贪心初值 $\mathbf a^0$、轮数预算 $R_{\max}=1000$}
+ \KwOut{分配、目标、终止原因与局部最优验证标记}
+ $\mathbf a\leftarrow\mathbf a^0$，$\mathbf v\leftarrow F(\mathbf a)$\;
+ \For{$r\leftarrow1$ \KwTo $R_{\max}$}{
+  $\mathrm{best}\leftarrow\varnothing$\;
+  \ForEach{$m\in\mathcal M,\ c\in\mathcal C_m\setminus\{a_m\}$}{
+   从原快照评价 $\mathbf v'=F(\mathbf a^{m\to c})$\;
+   \If{$\mathbf v'<_{\mathrm{lex}}\mathbf v$}{
+    用键 $(\mathbf v',m,c)$ 更新严格改善中的最优候选\;
+   }
+  }
+  \If{$\mathrm{best}=\varnothing$}{
+   \Return 当前分配，原因“邻域无改善”，验证标记为真\;
+  }
+  重新评价最佳分配，检查元组相同且严格改善\;
+  接受最佳迁移并更新 $\mathbf a,\mathbf v$\;
+ }
+ \Return 当前分配，原因“轮数预算”，验证标记为假\;
+\end{algorithm}
+
+\subsection{算法收敛性与邻域局部最优性证明}
+\label{sec:mcitr-properties}
+\label{sec:ch4-local-global-gap}
+
+基于定义 4.3.1 的二元字典序结构与算法~\ref{alg:mc-itr} 的邻域搜索机制，MC-ITR 算法的单调下降性、有限步终止性与局部最优性质可归纳为如下定理：
+
+\begin{theorem}
+在固定快照与确定性快照评价器下，设算法~\ref{alg:mc-itr} 从初始分配 $\mathbf{a}^0\in\mathcal{A}$ 出发，记第 $r\geq 0$ 次接受迁移后的分配向量为 $\mathbf{a}^r$，则：
+\begin{enumerate}
+ \item 接受序列沿二元字典序严格单调下降且超时请求总数单调不增：
+ \begin{equation}
+  F(\mathbf a^{r+1})<_{\mathrm{lex}}F(\mathbf a^r),\qquad
+  F(\mathbf a^r)\leq_{\mathrm{lex}}F(\mathbf a^0),\qquad
+  F_1(\mathbf a^{r+1})\leq F_1(\mathbf a^r)\leq F_1(\mathbf a^0);
+  \label{eq:ch4-strict-descent}
+ \end{equation}
+ \item 对任意正整数轮数上限 $R_{\max}$，算法必在至多 $\min(R_{\max},|\mathcal{A}|-1)$ 次迁移接受后有限步终止；
+ \item 若算法由“邻域无改善”出口返回 $\mathbf{a}^*$，则 $\mathbf{a}^*$ 在单请求迁移邻域 $\mathcal{N}_1(\mathbf{a}^*)$ 内达到字典序局部最优：
+ \begin{equation}
+  F(\mathbf a^*)\leq_{\mathrm{lex}}F(\mathbf a'),\qquad
+  \forall\mathbf a'\in\mathcal N_1(\mathbf a^*).
+  \label{eq:ch4-conditional-local-optimum}
+ \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+（1）由算法~\ref{alg:mc-itr} 的接受条件可知，仅当候选 $\mathbf{a}^{r+1}\in\mathcal{N}_1(\mathbf{a}^r)$ 满足 $F(\mathbf{a}^{r+1})<_{\mathrm{lex}}F(\mathbf{a}^r)$ 时方被接受。利用严格字典序 $<_{\mathrm{lex}}$ 的传递性对步数 $r\geq 1$ 递推，可得下降链：
+\[
+    F(\mathbf{a}^r)<_{\mathrm{lex}}F(\mathbf{a}^{r-1})<_{\mathrm{lex}}\cdots<_{\mathrm{lex}}F(\mathbf{a}^1)<_{\mathrm{lex}}F(\mathbf{a}^0).
+\]
+再由定义 4.3.1 中 $F(\mathbf{a}')<_{\mathrm{lex}}F(\mathbf{a})$ 蕴含 $F_1(\mathbf{a}')\leq F_1(\mathbf{a})$，立得式~\eqref{eq:ch4-strict-descent}。（2）因每个请求的硬可行集满足 $1\leq|\mathcal{C}_m|\leq N+1$，联合分配空间基数 $|\mathcal{A}|=\prod_{m\in\mathcal{M}}|\mathcal{C}_m|\leq(N+1)^K<\infty$。由评价器确定性及 $<_{\mathrm{lex}}$ 的反自反性与传递性可知，对任意 $0\leq r_1<r_2$ 恒有 $F(\mathbf{a}^{r_2})<_{\mathrm{lex}}F(\mathbf{a}^{r_1})$，故 $\mathbf{a}^{r_2}\neq\mathbf{a}^{r_1}$，接受序列不出现重复分配状态，至多接受 $\min(R_{\max},|\mathcal{A}|-1)$ 步后必定终止。（3）若算法由“邻域无改善”出口返回 $\mathbf{a}^*$，则完整遍历 $\mathcal{N}_1(\mathbf{a}^*)$ 后不存在满足 $F(\mathbf{a}')<_{\mathrm{lex}}F(\mathbf{a}^*)$ 的单迁邻居；由 $\mathbb{N}\times\mathbb{R}$ 上二元字典序 $\leq_{\mathrm{lex}}$ 的全序性，对任意 $\mathbf{a}'\in\mathcal{N}_1(\mathbf{a}^*)$ 必有 $F(\mathbf{a}^*)\leq_{\mathrm{lex}}F(\mathbf{a}')$，即式~\eqref{eq:ch4-conditional-local-optimum} 成立。至此，定理 4.3.1 证毕。
+\end{proof}
+
+由定理 4.3.1 可知，MC-ITR 在任意冻结快照上严格保证输出解不劣于共享贪心初值 $\mathbf{a}^0$，且在未触及轮数上限时严格认证单请求邻域局部最优。与此同时，在缓存耦合与批量算力共享并存的非凸离散空间中，单请求邻域局部最优并不必然等价于全局最优：考虑表~\ref{tab:ch4-local-counterexample} 所示的双请求双无人机物理算例，设请求 $1,2$ 分别关联无人机 $0,1$，截止期均为 $D_1=D_2=1.20\,\mathrm{s}$，单任务独享计算耗时均为 $C_m/F_u=0.60\,\mathrm{s}$（同机双任务共享时为 $1.20\,\mathrm{s}$），上行上传耗时 $U_m=0.20\,\mathrm{s}$、机间转发耗时 $I=0.10\,\mathrm{s}$、缺失镜像回源耗时 $V=0.60\,\mathrm{s}$，且两机呈交叉缓存命中（$h_{0,s_1}=0,h_{1,s_1}=1$ 及 $h_{1,s_2}=0,h_{0,s_2}=1$），故各自留本地通信回源总耗时为 $0.80\,\mathrm{s}$、交叉协作通信总耗时为 $0.30\,\mathrm{s}$。在初始分配 $(0,1)$ 处，两请求时延均为 $1.40\,\mathrm{s}$、系统目标为 $(2,1.167)$；任意单请求迁移邻居 $(0,0)$ 或 $(1,1)$ 均因目标机双任务算力均分使两请求时延升至 $(2.00,1.50)\,\mathrm{s}$ 或 $(1.50,2.00)\,\mathrm{s}$、目标恶化为 $(2,1.458)$，从而在 $(0,1)$ 处构成单请求邻域局部最优不动点；唯有两请求同步交叉交换至 $(1,0)$，方能同时利用邻机缓存命中与单机独享算力将两请求时延均降至 $0.90\,\mathrm{s}$，抵达全局最优 $(0,0.750)$。因此，针对多请求同步交换耦合引发的局部与全局间隙，本章将在 4.4.2 节通过精确穷举基准予以定量核验。
+
+\begin{table}[!htbp]
+ \centering
+ \bicaption{交叉缓存命中与算力共享下单请求局部最优不蕴含全局最优的构造例}{Constructed example separating one-request local and global optima under cross-cache hits and compute sharing}
+ \label{tab:ch4-local-counterexample}
+ \begin{tabular}{lcccc}
+ \toprule
+ 执行节点分配 $(d_1,d_2)$ & $(0,1)$ 初值 & $(0,0)$ 单迁 & $(1,1)$ 单迁 & $(1,0)$ 联合交换\\
+ \midrule
+ 请求 $1,2$ 完成时延 ($\mathrm{s}$) & $(1.40,\,1.40)$ & $(2.00,\,1.50)$ & $(1.50,\,2.00)$ & $(0.90,\,0.90)$\\
+ 系统二元字典序目标 $(F_1,F_2)$ & $(2,\,1.167)$ & $(2,\,1.458)$ & $(2,\,1.458)$ & $(0,\,0.750)$\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+\subsection{算法评价次数与计算复杂度分析}
+\label{sec:ch4-complexity}
+
+对满足 $K=|\mathcal{M}|>0$ 的非空快照，记单请求平均硬可行候选数为 $\bar{c}=K^{-1}\sum_{m\in\mathcal{M}}|\mathcal{C}_m|$，空快照 $K=0$ 时记 $\bar{c}=0,\ N_{\mathrm{nbr}}=0$，则单轮完整邻域扫描包含的候选迁移数为：
+\begin{equation}
+ N_{\mathrm{nbr}}=\sum_{m\in\mathcal{M}}(|\mathcal C_m|-1)=K(\bar c-1),\qquad K>0.
+ \label{eq:ch4-neighbor-count}
+\end{equation}
+在五无人机一宏基站的主配置下，单个请求至多具备本地、宏基站及 $4$ 架协作邻机共 $6$ 个硬可行候选动作，故单轮邻域规模满足 $N_{\mathrm{nbr}}\leq 5K$。若算法在终止前共执行 $R$ 轮邻域扫描并接受 $r_{\mathrm{acc}}$ 次单请求迁移，计入初值评估与每次接受迁移后的独立复核，搜索阶段调用快照评价器的总次数为：
+\begin{equation}
+ Q_{\mathrm{eval}}=1+RN_{\mathrm{nbr}}+r_{\mathrm{acc}},\qquad
+ 0\leq r_{\mathrm{acc}}\leq R\leq R_{\max}.
+ \label{eq:ch4-evaluation-count}
+\end{equation}
+
+记单次完整快照结算的计算开销为 $C_{\mathrm{eval}}$，则搜索阶段的时间复杂度为 $O(RK(\bar{c}-1)C_{\mathrm{eval}})$，空间开销仅需存储当前快照、候选集合与当前最优分配而无需显式展开整个指数级解空间 $\mathcal{A}$。在实验计时口径上，后文表~\ref{tab:chapter4-main} 分别报告各算法自身搜索阶段的核耗时以及计入共享 Heuristic-Control 初值 $0.121\,\mathrm{s}$ 与 Greedy-Single-Pass 单轮扫描 $1.083\,\mathrm{s}$ 后的全路径耗时，其中 Iterative-Base 与 MC-ITR 在主配置下的全路径单快照耗时分别为 $3.551\,\mathrm{s}$ 与 $4.084\,\mathrm{s}$。需要指出的是，MC-ITR 主配置 $2.880\,\mathrm{s}$ 的搜索核耗时主要源于每次候选评价均克隆私有环境对象并执行完整单步生产结算，以确保离线诊断基准与生产仿真器严格一致；若面向在线工程部署预先计算单快照内不变的通信耗时表 $T_{m,j}^{\mathrm{comm}}$，并依据引理 4.2.1 的式~\eqref{eq:ch4-marginal-normalized-latency}～式~\eqref{eq:ch4-marginal-deadline-count} 仅对受影响集合 $\mathcal{H}$ 执行增量负载更新，则单次迁移评价仅需 $O(N_i(\mathbf{a})+N_j(\mathbf{a}))$ 次浮点运算即可省去环境克隆开销。
+
+图~\ref{fig:ch4-flowchart}(a) 概括了 MC-ITR 的全批次重评估搜索流程，图~\ref{fig:ch4-flowchart}(b)--(c) 则对比了主配置评估集中两个代表性真实冻结快照上 Iterative-Base 与 MC-ITR 从同一贪心初值 $r=0$ 出发的确定性迭代轨迹。
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{../docs/figures/fig4_02_mc_itr_mechanism_trace.pdf}
+    \bicaption{MC-ITR 全批次重评估搜索流程与真实冻结快照二元字典序迭代轨迹}{MC-ITR full-batch re-evaluation search flow and deterministic lexicographic iteration traces on frozen snapshots}
+    \label{fig:ch4-flowchart}
+\end{figure}
+
+由图~\ref{fig:ch4-flowchart}(b) 可见，在对应工作负载种子 $126$、时隙 $200$、活跃服务请求数 $K=9$ 的快照 A 中，Heuristic-Control 参考目标为 $(6,0.947)$，Iterative-Base 在贪心初值 $(6,0.947)$ 处因不存在降低单请求自身代价的迁移而在 $r=0$ 直接停滞；MC-ITR 则连续接受两步跨机协同迁移，推动全批次超时数 $F_1$ 按 $6\to 5\to 3$ 严格单调下降，并在第一层超时数显著改善的前提下容许第二层平均归一化时延 $F_2$ 由 $0.947$ 微升至 $1.084$。由图~\ref{fig:ch4-flowchart}(c) 可见，在对应工作负载种子 $168$、时隙 $100$、活跃服务请求数 $K=21$ 且 Heuristic-Control 参考目标为 $(17,2.502)$ 的快照 B 中，Iterative-Base 虽将 $F_2$ 由 $1.134$ 压低至 $1.102$，但因忽视目标节点算力稀释外部性而在第 $2$ 步令全局超时数由 $10$ 反弹恶化至 $11$；MC-ITR 则严格保持 $F_1$ 按 $10\to 9\to 9\to 9$ 单调不增，并在 $F_1=9$ 的等值平台上继续将 $F_2$ 从 $1.131$ 依次优化至 $1.108$ 与 $1.106$ 直至抵达邻域局部最优。
+
+\section{仿真案例与结果分析}
+\label{sec:ch4-experiments}
+\label{sec:fixed-snapshot-protocol}
+\label{sec:ch4-validation}
+\label{sec:ch4-snapshot-contract}
+\label{sec:ch4-verification-contract}
+\label{sec:ch4-protocol}
+
+为定量检验 MC-ITR 算法在批量算力竞争下削减超时请求的性能，本节在冻结环境状态快照上开展配对数值仿真。每个固定快照完整记录无人机与地面终端几何位置、初始二值服务缓存状态、当步已接纳服务请求集合及硬可行候选空间；各候选分配均在独立克隆的私有环境副本上完成单步结算，不同候选之间不存在状态串扰。在 4.4.1～4.4.2 节的标准与敏感性配置中，为消除特定策略轨迹偏置并覆盖均匀空间几何，参考历史轨迹由五架无人机按相位均匀错开的开环圆周巡航动作 $\mathbf{a}_u^{\mathrm{ref}}(t)=0.4[\cos\theta_u(t),\,\sin\theta_u(t)]^\top$ 生成，其中相位角取 $\theta_u(t)=2\pi\big(t/1000+(u-1)/N\big)$，对应水平巡航速率 $6\,\mathrm{m/s}$ 与运动周期 $1000$ 步，并配合环境默认 Heuristic-Control 卸载与动态缓存演化推进；主配置 $600$ 个等距采样快照上每快照平均活跃服务请求数为 $\bar{K}=5.807$，空快照占比为 $10.67\%$。本章固定快照实验参数汇总于表~\ref{tab:ch4-sim-config}。
+
+\begin{table}[!htbp]
+    \centering
+    \bicaption{固定快照重评估实验参数与配置汇总}{Summary of parameters and configurations for fixed-snapshot re-evaluation experiments}
+    \label{tab:ch4-sim-config}
+    \begin{sysufulltabular}[3pt]{lcllcl}
+        \toprule
+        配置项/参数 & 参数取值 & 量纲 & 配置项/参数 & 参数取值 & 量纲 \\
+        \midrule
+        主配置无人机数 $N$ & $5$ & 架 & 主配置地面终端数 $M$ & $100$ & 个 \\
+        敏感性终端规模 & $\{60,80,120,140\}$ & 个 & 算力缩放倍率 & $\{0.6,0.8,1.2,1.4\}$ & 倍 \\
+        小规模精确基准规模 & $3$ & 个 & 穷举最大分配预算 & $10^5$ & 个 \\
+        工作负载种子数 & $10$ & 个 & 每种子采样回合数 & $6$ & 回合 \\
+        每回合等距采样时隙 & $\{0,100,\ldots,900\}$ & 步 & 每配置快照总数 & $600$ & 个 \\
+        最大迭代轮数 $R_{\max}$ & $1000$ & 轮 & 扩展轨迹桥接快照数 & $400$ & 个 \\
+        \bottomrule
+    \end{sysufulltabular}
+\end{table}
+
+在实验规模与统计推断设计上，含 $1$ 个主配置、$4$ 个终端规模配置与 $4$ 个算力倍率配置在内的 $9$ 组正常规模配置各评估 $4$ 种算法，构成 $360$ 个评估单元；Exact-Small 配置纳入最大解空间预算为 $10^5$ 的全局穷举算法共评估 $5$ 种方法，构成 $50$ 个评估单元，全套实验合计 $410$ 个评估单元、$6000$ 个固定快照。对每个独立工作负载种子 $w\in\{1,\ldots,10\}$，先聚合该种子下 $60$ 个采样快照计算候选方法 $c$ 相对参照方法 $b$ 的平均指标差值 $d_w$，再跨 $10$ 个独立工作负载种子求取总平均差 $\bar{d}$，并通过 $5000$ 次配对 Bootstrap 重抽样构造 $95\%$ 置信区间：
+\begin{equation}
+ d_w=\frac{1}{60}\sum_{h=1}^{60}
+ \left(Y_{c,w,h}-Y_{b,w,h}\right),\qquad
+ \bar d=\frac{1}{10}\sum_{w=1}^{10}d_w.
+ \label{eq:ch4-workload-pairing}
+\end{equation}
+下面依次从主配置性能与耗时折中、多维参数敏感性与精确全局间隙验证以及第三章扩展观测确认轨迹快照桥接三个方面展开分析。
+
+\subsection{标准快照任务分配性能对比仿真}
+\label{sec:ch4-main-results}
+\label{sec:ch4-quality-latency-tradeoff}
+\label{sec:ch4-main-timing}
+\label{sec:ch4-search-behavior}
+
+表~\ref{tab:chapter4-main} 与图~\ref{fig:ch4-comparison}(a)、(c) 给出了 $M=100$ 主配置下四种分配算法的每快照平均超时请求数 $F_1$、平均归一化时延 $F_2$ 以及共享初值构造与算法搜索核耗时的堆叠分解，图~\ref{fig:ch4-comparison}(b) 则给出了 MC-ITR 相对三种基线方法的配对超时数差值 $\Delta F_1$ 及其 $95\%$ Bootstrap 置信区间。
+
+\begin{table}[!htbp]
+    \centering
+    \bicaption{固定快照主配置的卸载方法比较}{Offloading methods on the fixed-snapshot main setting}
+    \label{tab:chapter4-main}
+    \begin{tabular}{lccc}
+        \toprule
+        方法 & 每快照平均超时数 $\downarrow$ & 平均归一化时延 $F_2$ & 搜索核耗时 ($\mathrm{s}$) \\
+        \midrule
+        Heuristic-Control & $2.888$ & $0.886$ & $0.121$ \\
+        Greedy-Single-Pass & $2.227$ & $0.677$ & $1.083$ \\
+        Iterative-Base & $2.215$ & $0.674$ & $2.347$ \\
+        MC-ITR & $2.045$ & $0.673$ & $2.880$ \\
+        \bottomrule
+    \end{tabular}
+    \sysutabnote{搜索核耗时为各算法自身搜索阶段的实测单快照均值；Iterative-Base 与 MC-ITR 共享 Heuristic-Control 初值（$0.121\,\mathrm{s}$）与 Greedy-Single-Pass 单轮扫描（$1.083\,\mathrm{s}$），计入共享初值后的完整路径耗时分别为 $3.551\,\mathrm{s}$ 与 $4.084\,\mathrm{s}$。}
+\end{table}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{../docs/figures/fig4_03_main_lexicographic_gains.pdf}
+    \bicaption{固定快照主配置下四种方法的平均超时数、MC-ITR 配对超时差值与全路径耗时分解}{Mean deadline misses, MC-ITR paired differences against baselines, and full-pipeline solver time on the main setting}
+    \label{fig:ch4-comparison}
+\end{figure}
+
+由表~\ref{tab:chapter4-main} 与图~\ref{fig:ch4-comparison} 可知，在第一优先级指标每快照平均超时请求数 $F_1$ 上，MC-ITR 降至 $2.045$，显著低于 Iterative-Base 的 $2.215$，配对差值为 $-0.170$，相对降幅约 $7.7\%$，$95\%$ Bootstrap 置信区间为 $[-0.222,\allowbreak -0.122]$ 且 $10$ 个工作负载种子差值全部为负；同时亦显著低于 Greedy-Single-Pass 的 $2.227$ 与 Heuristic-Control 的 $2.888$，配对差值分别为 $-0.182$ 与 $-0.843$，对应 $95\%$ 置信区间分别为 $[-0.228,\allowbreak -0.133]$ 与 $[-1.065,\allowbreak -0.628]$。在第二优先级指标平均归一化时延 $F_2$ 上，MC-ITR 取得 $0.6734$，较 Heuristic-Control 的 $0.8858$ 和 Greedy-Single-Pass 的 $0.6770$ 分别降低 $0.2124$ 与 $0.0036$，对应 $95\%$ 置信区间分别为 $[-0.2493,\allowbreak -0.1743]$ 与 $[-0.0051,\allowbreak -0.0019]$；与 Iterative-Base 的 $0.6736$ 相比差值为 $-0.0002$，置信区间为 $[-0.0014,\allowbreak +0.0011]$，两者基本持平。这一结果与定义 4.3.1 的二元字典序机制高度吻合：MC-ITR 优先通过跨机算力协调挽救临界超时任务，并在维持最低超时数的前提下压低整体归一化时延。在求解终止与耗时方面，全部 $10$ 组实验配置中 MC-ITR 均 $100\%$ 由“邻域无改善”出口返回并认证单请求邻域局部最优，验证了定理 4.3.1；主配置下单快照搜索核耗时为 $2.880\,\mathrm{s}$，计入共享贪心初值构造后的全路径耗时为 $4.084\,\mathrm{s}$。
+
+\subsection{参数敏感性与全局最优间隙验证仿真}
+\label{sec:ch4-sensitivity}
+\label{sec:exact-small-def}
+\label{sec:exact-small}
+
+为检验不同资源竞争强度下的方法鲁棒性，图~\ref{fig:ch4-sens-ue}(a) 与图~\ref{fig:ch4-sens-ue}(b) 分别给出了地面终端规模 $M\in\{60,\allowbreak 80,\allowbreak 100,\allowbreak 120,\allowbreak 140\}$ 与机载算力缩放倍率 $\{0.6,\allowbreak 0.8,\allowbreak 1.0,\allowbreak 1.2,\allowbreak 1.4\}$ 下四种算法的每快照平均超时数变化曲线，图~\ref{fig:ch4-sens-ue}(c) 与表~\ref{tab:chapter4-sensitivity} 汇总了全部 $9$ 组正常规模配置中 MC-ITR 相对 Iterative-Base 的配对超时数差值及 $95\%$ Bootstrap 置信区间。
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{../docs/figures/fig4_04_scale_compute_sensitivity.pdf}
+    \bicaption{终端规模与机载算力倍率敏感性曲线及九组配置配对超时削减森林图}{Sensitivity across UE counts and UAV compute scales with paired deadline-miss reduction forest plot}
+    \label{fig:ch4-sens-ue}
+\end{figure}
+
+\begin{table}[!htbp]
+    \centering
+    \bicaption{各变体配置中 MC-ITR 相对 Iterative-Base 的每快照超时数差值}{Paired deadline-miss difference (MC-ITR minus Iterative-Base) across variants}
+    \label{tab:chapter4-sensitivity}
+    \begin{tabular}{lcc}
+        \toprule
+        变体 & 超时数差值 [$95\%$ 区间] & MC-ITR 搜索核耗时 ($\mathrm{s}$) \\
+        \midrule
+        主配置（$100$ UE，标准算力） & $-0.170$ $[{-0.222},{-0.122}]$ & $2.880$ \\
+        UE $60$ & $-0.060$ $[{-0.078},{-0.042}]$ & $0.836$ \\
+        UE $80$ & $-0.088$ $[{-0.120},{-0.062}]$ & $1.625$ \\
+        UE $120$ & $-0.197$ $[{-0.242},{-0.148}]$ & $4.595$ \\
+        UE $140$ & $-0.223$ $[{-0.263},{-0.177}]$ & $6.598$ \\
+        算力 $0.6$ 倍 & $-0.237$ $[{-0.308},{-0.165}]$ & $2.784$ \\
+        算力 $0.8$ 倍 & $-0.212$ $[{-0.273},{-0.153}]$ & $2.754$ \\
+        算力 $1.2$ 倍 & $-0.143$ $[{-0.188},{-0.103}]$ & $2.804$ \\
+        算力 $1.4$ 倍 & $-0.133$ $[{-0.173},{-0.093}]$ & $2.704$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+在全部 $9$ 组正常规模配置中，MC-ITR 相对 Iterative-Base 的配对超时数差值 $95\%$ 置信区间均严格位于零以下：当地面终端规模从 $60$ 增至 $140$ 时，每快照超时削减量由 $-0.060$ 单调扩大至 $-0.223$，对应平均归一化时延由 $0.472$ 升至 $0.874$；当机载算力倍率从 $1.4$ 倍收紧至 $0.6$ 倍时，超时削减量由 $-0.133$ 扩大至 $-0.237$，对应平均归一化时延由 $0.636$ 升至 $0.768$。这一趋势印证了引理 4.2.1 的理论分析：并发任务越密集、机载算力越受限，跨机迁移引发的单步算力外部性 $C_k/F_i$ 越突出，全批次协同重评估相较于个体自利迭代的超时削减优势越显著。
+
+为进一步核验算法输出相对于完整解空间穷举全局最优解：
+\begin{equation}
+ \mathbf a^{\mathrm{ex}}\in\underset{\mathbf a\in\mathcal A}{\arg\min}_{\mathrm{lex}}
+ F(\mathbf a)
+ \label{eq:ch4-exact-global}
+\end{equation}
+的实现一致性与真实竞争条件下的最优性间隙，本文分两层开展精确穷举对照。第一层在 $M=3$ 的 Exact-Small 配置上执行边界与评价一致性检验：在包含 $511$ 个空快照、$82$ 个单请求快照与 $7$ 个双请求快照的全部 $600$ 个快照上，MC-ITR 与穷举精确解的二元目标逐快照严格一致，平均超时数同为 $0.025$，平均归一化时延同为 $0.06080$。第二层从 $M=100$ 主配置参考历史的 $600$ 个网格快照中，完整筛选出满足活跃请求数 $K\geq 2$ 且解空间基数 $|\mathcal{A}|\leq 50{,}000$ 的可穷举多请求竞争子集：该子集共含 $354$ 个快照，覆盖 $K\in[2,10]$，平均解空间规模为 $3{,}881.8$、最大枚举规模为 $49{,}152$，其中 $321$ 个快照即 $90.7\%$ 的样本存在同源无人机多请求直接竞争，且每快照穷举最优解均经原始快照评价器逐一复核，其请求规模分布、平均超时数及全局最优命中率如图~\ref{fig:ch4-exact} 所示。
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{../docs/figures/fig4_05_exact_competitive_gap.pdf}
+    \bicaption{主配置多请求可穷举竞争快照子集的请求分布、平均超时与全局最优命中率}{Request distribution, mean deadline misses, and global-optimum hit rates on tractable multi-request competitive snapshots}
+    \label{fig:ch4-exact}
+\end{figure}
+
+由图~\ref{fig:ch4-exact} 可见，在该 $354$ 个真实多请求竞争快照上，Heuristic-Control、Greedy-Single-Pass、Iterative-Base、MC-ITR 与全局穷举精确解的每快照平均超时数 $F_1$ 依次为 $1.520$、$1.113$、$1.113$、$0.963$ 与 $0.890$，平均归一化时延 $F_2$ 依次为 $0.7661$、$0.6255$、$0.6236$、$0.6243$ 与 $0.6317$。其中，Iterative-Base 相对单轮贪心的净超时削减为零，两者的 $F_1$ 全局最少超时命中率同为 $81.4\%$，对应 $354$ 个快照中的 $288$ 个；MC-ITR 则将 $F_1$ 全局最少超时命中率大幅提升至 $92.9\%$，命中 $329$ 个快照，并将完整二元字典序全局最优命中率由 Iterative-Base 的 $38.4\%$ 即 $136$ 个快照推升至 $58.5\%$ 即 $207$ 个快照，消除了自利迭代与全局整数最优之间 $67.1\%$ 的剩余超时差距。其余 $7.1\%$ 即 $25$ 个未命中 $F_1$ 全局下界的快照恰对应表~\ref{tab:ch4-local-counterexample} 所示的多请求同步交换耦合情形，残余平均超时间隙仅为每快照 $0.073$ 个请求，全局精确解正是为在其中额外挽回临界超时请求而使 $F_2$ 微升至 $0.6317$，从实证层面清晰刻画了单请求邻域搜索的高命中率优势与局部性边界。
+
+\subsection{候选轨迹快照桥接重评估仿真}
+\label{sec:ch4-historical-bridge}
+\label{sec:ch4-shared-trajectories}
+\label{sec:ch4-bridge-results}
+
+为进一步检验第三章扩展需求观测轨迹在接纳更多热点请求后后端任务分配的提质空间，并定量剥离“解除在线回传配额约束与个体自利重评估”同“跨机外部性协同搜索”各自的贡献，本节从第三章独立确认阶段的 $10$ 个扩展观测训练种子 $\{7013,\allowbreak 7283,\allowbreak 7541,\allowbreak 7823,\allowbreak 8089,\allowbreak 8353,\allowbreak 8627,\allowbreak 8887,\allowbreak 9151,\allowbreak 9419\}$ 与 $5$ 个桥接工作负载种子 $\{3001,\allowbreak 3037,\allowbreak 3061,\allowbreak 3097,\allowbreak 3121\}$ 组成的 $50$ 个评估单元中均匀抽取 $400$ 个冻结快照，在同一快照集上配对评估第三章在线无注意力下层策略 Online-Lower 与本章四种离线分配方法，结果汇总于表~\ref{tab:chapter4-bridge} 与图~\ref{fig:ch4-bridge}。
+
+\begin{table}[!htbp]
+    \centering
+    \bicaption{第三章扩展观测确认轨迹 400 个冻结快照上的五类方法完整桥接对比}{Full five-method bridge comparison on 400 frozen snapshots from Chapter 3 extended-observation trajectories}
+    \label{tab:chapter4-bridge}
+    \begin{sysufulltabular}[3.5pt]{lcccc}
+        \toprule
+        分配方法 & 平均超时 $F_1\downarrow$ & 较在线差值 & 归一化时延 $F_2$ & 核耗时/$\mathrm{s}$ \\
+        \midrule
+        Online-Lower（在线无注意力下层） & $9.238$ & 基准 $0.000$ & $1.258$ & $0.0056$ \\
+        Heuristic-Control（独立估计启发式） & $11.983$ & $+2.745$ & $1.598$ & $0.114$ \\
+        Greedy-Single-Pass（单轮自身贪心） & $7.658$ & $-1.580$ & $0.989$ & $4.191$ \\
+        Iterative-Base（多轮自身自利迭代） & $7.478$ & $-1.760$ & $0.980$ & $14.578$ \\
+        MC-ITR（全批次重评估协同搜索） & $6.605$ & $-2.633$ & $0.980$ & $17.571$ \\
+        \bottomrule
+    \end{sysufulltabular}
+    \sysutabnote{统计单位为 $10$ 个独立上层训练种子均值（每训练种子聚合 $5$ 个桥接工作负载共 $40$ 个快照）。Online-Lower 在第三章在线训练时受式~\eqref{eq:ch3-lower-reward-lagrange} 中 MBS $3\%$ 卸载配额惩罚约束，而四种离线快照方法均在相同无配额惩罚的硬可行候选集 $\mathcal{A}$ 上评价；MC-ITR 计入共享初值（$0.114+4.191=4.305\,\mathrm{s}$）后的全路径单快照平均耗时为 $21.876\,\mathrm{s}$。}
+\end{table}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{../docs/figures/fig4_06_bridge_attribution.pdf}
+    \bicaption{第三章扩展观测确认轨迹 400 个冻结快照上的五方法桥接对比与协同净增益分解}{Five-method bridge comparison and cooperative gain attribution on 400 frozen snapshots from Chapter 3 trajectories}
+    \label{fig:ch4-bridge}
+\end{figure}
+
+结合表~\ref{tab:chapter4-bridge} 与图~\ref{fig:ch4-bridge}(a)--(b) 的两阶段阶梯归因分解，高接纳密度快照上的分配性能演化可归纳为以下三点机制：
+\begin{enumerate}
+\item 无协调估计启发式的并发涌入恶化效应：在高接纳负载的扩展观测轨迹快照上，独立按初始边际负载 $N_v^{(0)}+1$ 估计邻机耗时的 Heuristic-Control 使每快照平均超时数升至 $11.983$，较 Online-Lower 恶化 $+2.745$，原因在于多架热点无人机上的请求同时将同一高算力或高缓存信念邻机误判为低时延目标并并发迁入，直观暴露了忽略并发迁移耦合的弊端。
+\item 解除在线配额惩罚与个体自利重评估的基础增益：在第三章在线确认实验中，扩展观测策略受式~\eqref{eq:ch3-lower-reward-lagrange} 中 $\eta_{\mathrm{MBS}}^{\max}=0.03$ 软配额与质量掩码双重约束，其在线宏基站卸载占比均值为 $4.73\%$，基线策略为 $5.33\%$，3.4.1 节 $50$ 个诊断快照上在线策略与质量掩码搜索的宏基站卸载占比同为 $30/658=4.56\%$。相比受该配额与单次前向推理限制、平均超时数为 $9.238$ 且平均归一化时延为 $1.2585$ 的 Online-Lower，在协议 I 单拍回传模型下解除配额惩罚并引入真实批量负载重评估后，Greedy-Single-Pass 与 Iterative-Base 分别将每快照平均超时数降至 $7.658$ 与 $7.478$，较 Online-Lower 分别削减 $1.580$ 与 $1.760$ 个超时请求，占 MC-ITR 总超时削减量 $2.633$ 的 $66.9\%$；该部分基础增益同时包含局部个体自利重分配与无配额回传分流两项因素。
+\item 全批次外部性协同搜索相对自利迭代的纯增量收益：在四种离线方法共享完全相同的无配额硬可行空间 $\mathcal{A}$ 与同一协议 I 快照结算器、且与 Iterative-Base 进一步共享同一贪心初值的受控条件下，MC-ITR 将每快照平均超时数由 Iterative-Base 的 $7.478$ 进一步压低至 $6.605$，实现纯外部性协同净削减 $-0.873$，以 $10$ 个训练种子为统计单位的配对 $t$ 检验 $95\%$ 置信区间为 $[-0.959,\allowbreak -0.786]$ 且 $10$ 个种子全部为负，占总超时削减量的 $33.1\%$，相对 Iterative-Base 进一步降低 $11.7\%$；相对 Online-Lower 的总超时削减量达 $-2.633$，配对 $t$ 检验 $95\%$ 置信区间为 $[-2.925,\allowbreak -2.340]$，平均归一化时延同步由 $1.258$ 降至 $0.980$，净降 $0.278$，对应 $95\%$ 置信区间为 $[-0.304,\allowbreak -0.253]$。值得注意的是，桥接快照上 MC-ITR 相对 Iterative-Base 的纯协同净收益 $-0.873$ 超过主配置开环圆周轨迹快照 $-0.170$ 的 $5$ 倍，证实第三章主动热点覆盖带来的高并发接纳显著放大了跨机算力外部性协同的价值。
+\end{enumerate}
+
+与此同时，图~\ref{fig:ch4-bridge}(c) 在平均超时数与对数全路径耗时平面上揭示了离线重评估搜索的计算开销边界：在高负载桥接快照上，含共享初值构造的完整 MC-ITR 单快照平均耗时达 $21.876\,\mathrm{s}$，其中搜索核耗时为 $17.571\,\mathrm{s}$，远高于在线策略单次前向推理的 $0.0056\,\mathrm{s}$。这一质量与耗时折中同时说明，协议 I 的单拍独立回传未计入窄带跨时隙串行积压，且直接在线运行多轮完整环境步进搜索难以满足亚秒级实时决策约束，从而自然引出第五章在跨时隙持续串联排队协议下结合离线规划知识蒸馏、共同随机数反事实微调与小规模神经引导模型预测控制的协同方法设计。
+
+\section{本章小结}
+\label{sec:ch4-summary}
+
+本章在冻结历史状态快照下研究了跨机批量算力竞争中的无人机集群计算任务分配方法。首先，建立了单时隙批量等份算力共享下的多路径完成时延模型，导出了单请求跨机迁移对系统平均归一化时延与超时请求总数的精确外部性分解引理，并通过构造算例阐明了个体时延改进与系统整体按时完成目标之间的非一致性。其次，围绕截止期优先的严格二元字典序准则，提出了基于全批次重评估的最佳单请求迁移迭代算法 MC-ITR，严格证明了其字典序单调下降、有限步终止与单请求邻域局部最优性质，并给出了算法评价次数与复杂度界。最后，跨 $410$ 个评估单元与 $6000$ 个固定快照的配对仿真表明：主配置下 MC-ITR 将每快照平均超时请求数降至 $2.045$，显著优于自利迭代基线 Iterative-Base 的 $2.215$，配对差值为 $-0.170$，$95\%$ 置信区间为 $[-0.222,-0.122]$，并在全部 $9$ 组终端规模与算力敏感性配置中保持一致统计显著性；在 $354$ 个可穷举多请求竞争快照上实现 $92.9\%$ 的最少超时全局下界命中率，消除了自利迭代与全局精确解之间 $67.1\%$ 的剩余超时差距；在第三章扩展观测确认轨迹的 $400$ 个桥接快照上将平均超时数由在线下层的 $9.238$ 降至 $6.605$，分离出相对自利迭代 $-0.873$ 的纯跨机外部性协同收益，同时以单快照 $21.876\,\mathrm{s}$ 的离线搜索开销确立了第五章面向跨时隙持续排队开展规划蒸馏与轻量在线前瞻优化的演进动机。
