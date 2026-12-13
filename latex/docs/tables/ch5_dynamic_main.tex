@@ -1,6 +1,6 @@
 \begin{table}[!htbp]
 \centering
-\bicaption{动态排队盲测确认集上全部十七种控制方案的服务性能对比}{Service performance of all seventeen control schemes on the dynamic-queue confirmation set}
+\bicaption{动态排队独立测试集上全部十七种控制方案的服务性能对比}{Service performance of all seventeen control schemes on the dynamic-queue independent test set}
 \label{tab:ch5-dynamic-main}
 \begin{tabular}{lrrrr}
 \toprule
@@ -25,5 +25,5 @@
 微调 Top-6 MPC & $124,280$ & $49.31$ & $51.38$ & $95.98$ \\
 \bottomrule
 \end{tabular}
-\sysutabnote{每种方案均在三组固定上游预训练模型、八个盲测工作负载与两条动作流构成的 $48$ 个配对回合（累计生成请求 $G=252{,}024$）上评估；表内百分比由全集累计请求计数计算，满足 $\mathrm{DSR}=(A/G)\cdot(S/A)=\alpha\eta$。}
+\sysutabnote{每种方案均在三组固定上游预训练模型、八个与训练及验证集严格互斥的独立测试工作负载与两条动作流构成的 $48$ 个配对回合（累计生成请求 $G=252{,}024$）上评估；表内百分比由全集累计请求计数计算，满足 $\mathrm{DSR}=(A/G)\cdot(S/A)=\alpha\eta$。}
 \end{table}

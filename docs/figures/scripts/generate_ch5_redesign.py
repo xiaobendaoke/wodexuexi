@@ -995,7 +995,7 @@ def build_fig5_04_main_confirmation_effects() -> dict[str, object]:
     ax_a.set_xlim(x_base, 51.45)
     ax_a.set_ylim(16.65, -0.65)
     ax_a.set_xticks([44, 46, 48, 50])
-    ax_a.set_xlabel("盲测确认集 DSR (%)")
+    ax_a.set_xlabel("独立测试集 DSR (%)")
 
     # Panel (b): (alpha, eta) 2D frontier
     style_redesign_axis(ax_b, grid="none", box=True)
@@ -1123,12 +1123,14 @@ def build_fig5_05_training_counterfactual_coupling() -> dict[str, object]:
         ax_b.scatter([idx], [v1], s=30, color=P["hero"] if idx == 2 else P["distilled"], edgecolor=P["ink"], linewidth=0.5, zorder=4, label="反事实 ($w_{\\mathrm{cf}}=1.25$)" if idx == 0 else None)
         ax_b.text(idx, v1 + 0.10, f"+{dv:.2f}", fontsize=7.2, fontweight="bold" if idx == 2 else "normal", color=P["hero"] if idx == 2 else P["ink"], ha="center", va="bottom")
     ax_b.legend(loc="lower center", bbox_to_anchor=(0.60, 1.01), ncol=1, fontsize=7.2, frameon=False, labelspacing=0.40, handletextpad=0.25)
+    v0_all = [float(cf_rows[a]["cf0_dsr"]) * 100.0 for a, _ in cf_order]
+    v1_all = [float(cf_rows[a]["cf035_dsr"]) * 100.0 for a, _ in cf_order]
     ax_b.set_xlim(-0.55, 2.55)
-    ax_b.set_ylim(47.65, 49.18)
+    ax_b.set_ylim(min(47.65, min(v0_all) - 0.18), max(49.18, max(v1_all) + 0.44))
     ax_b.set_xticks(xb)
     ax_b.set_xticklabels([item[1] for item in cf_order], fontsize=7.2)
     ax_b.set_yticks([47.8, 48.4, 49.0])
-    ax_b.set_ylabel("盲测确认集 DSR (%)")
+    ax_b.set_ylabel("独立测试集 DSR (%)")
 
     # Panel (c): Plan-dependence L_1 audit (exact 0.0 on uncoupled vs ~0.95 on joint)
     style_redesign_axis(ax_c, grid="none")
@@ -1279,7 +1281,32 @@ def build_fig5_07_decision_cost_pareto() -> dict[str, object]:
     # Panel (a): Empirical DSR vs Mean Decision Time Pareto frontier
     style_redesign_axis(ax_a, grid="none", box=True)
     add_panel_tag(ax_a, "(a)", y_offset_pt=24.0)
-    pareto_arms = ["joint_distilled", "joint_rl_finetuned", "distilled_top6_mpc", "joint_rl_mpc"]
+    displayed_arms = [
+        "uncoordinated_init",
+        "prior_top6_mpc",
+        "joint_distilled",
+        "joint_rl_finetuned",
+        "distilled_top6_mpc",
+        "joint_rl_mpc",
+        "quality_amortized",
+    ]
+    pareto_arms = sorted(
+        [
+            a
+            for a in displayed_arms
+            if not any(
+                b != a
+                and float(sum_rows[b]["decision_mean_s"]) <= float(sum_rows[a]["decision_mean_s"])
+                and float(sum_rows[b]["dsr"]) >= float(sum_rows[a]["dsr"])
+                and (
+                    float(sum_rows[b]["decision_mean_s"]) < float(sum_rows[a]["decision_mean_s"])
+                    or float(sum_rows[b]["dsr"]) > float(sum_rows[a]["dsr"])
+                )
+                for b in displayed_arms
+            )
+        ],
+        key=lambda a: float(sum_rows[a]["decision_mean_s"]),
+    )
     px = [float(sum_rows[a]["decision_mean_s"]) for a in pareto_arms]
     py = [float(sum_rows[a]["dsr"]) * 100.0 for a in pareto_arms]
     ax_a.plot(px, py, color=P["hero"], lw=1.35, zorder=2)
@@ -1288,24 +1315,24 @@ def build_fig5_07_decision_cost_pareto() -> dict[str, object]:
         ("uncoordinated_init", "初始先验", P["muted"], "o", (6.0, -1.0), "left"),
         ("prior_top6_mpc", "先验MPC", P["muted"], "s", (6.0, -1.0), "left"),
         ("joint_distilled", "联合蒸馏", P["distilled"], "o", (6.0, -7.5), "left"),
-        ("joint_rl_finetuned", "联合微调", P["hero"], "o", (-11.0, 18.0), "left"),
-        ("distilled_top6_mpc", "蒸馏MPC", P["ablation"], "s", (7.0, -5.5), "left"),
-        ("joint_rl_mpc", "微调MPC", P["success"], "D", (8.0, 3.0), "left"),
-        ("quality_amortized", "在线规划", P["comparator"], "^", (-6.0, -7.0), "right"),
+        ("joint_rl_finetuned", "联合微调", P["hero"], "o", (-6.0, 18.5), "left"),
+        ("distilled_top6_mpc", "蒸馏MPC", P["ablation"], "s", (6.0, -4.5), "left"),
+        ("joint_rl_mpc", "微调MPC", P["success"], "D", (24.0, 10.5), "left"),
+        ("quality_amortized", "在线规划", P["comparator"], "^", (0.0, -9.5), "center"),
     ]
     for arm, lbl, col, mk, off, ha in pts:
         tx = float(sum_rows[arm]["decision_mean_s"])
         ty = float(sum_rows[arm]["dsr"]) * 100.0
         fw = "bold" if arm in ("joint_rl_finetuned", "joint_rl_mpc") else "normal"
         ax_a.scatter([tx], [ty], marker=mk, s=24, color=col, edgecolor=P["ink"], linewidth=0.45, zorder=4)
-        ap = dict(arrowstyle="-", color=col, lw=0.65, shrinkA=1.0, shrinkB=3.5) if arm == "joint_rl_finetuned" else None
+        ap = dict(arrowstyle="-", color=col, lw=0.65, shrinkA=2.2, shrinkB=3.5) if arm in ("joint_rl_finetuned", "joint_rl_mpc") else None
         ax_a.annotate(lbl, xy=(tx, ty), xytext=off, textcoords="offset points", fontsize=7.2, fontweight=fw, color=col if fw == "bold" else P["ink"], ha=ha, va="center", arrowprops=ap, zorder=5)
     ax_a.set_xlim(0.28, 1.82)
     ax_a.set_ylim(43.6, 51.45)
     ax_a.set_xticks([0.5, 1.0, 1.5])
     ax_a.set_yticks([44, 46, 48, 50])
     ax_a.set_xlabel("单步平均决策耗时 ($\\mathrm{s}$)")
-    ax_a.set_ylabel("盲测确认集 DSR (%)")
+    ax_a.set_ylabel("独立测试集 DSR (%)")
 
     # Panel (b): Operating stage decision cost (pre, peak, post)
     style_redesign_axis(ax_b, grid="none")

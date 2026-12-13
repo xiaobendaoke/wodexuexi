@@ -281,7 +281,7 @@ def load_and_export():
         parent_checkpoint_scope="3 scorer files locally available; 3 proposer .pt files absent",
         training_replay_scope="Existing audit records only; original rl_rollouts absent locally",
         selected_display_scope="All 17 control schemes in main table/DSR figure; focused secondary displays explicitly identified",
-        cf0_ablation_provenance="Table 5-7 w_cf=0 row archived from git commit 97b34d7 (queued_joint_rl_20261106 pre-v2 run on identical 816-episode confirmation workloads 955000-955007)",
+        cf0_ablation_provenance="Table 5-6 w_cf=0 row executed under identical frozen queued_joint_rl_v2_20261106 source hashes and shared Iteration-0 distilled checkpoints on the identical 48 paired test episodes per arm (955000-955007), alongside an 8-epoch equal-update-budget control",
         sources={str(path.relative_to(REPO_ROOT)).replace("\\", "/"): digest(path) for path in source_files},
         supplemental_data_sha256={
             str(path.relative_to(REPO_ROOT)).replace("\\", "/"): digest(path) for path in supplemental_files
@@ -310,9 +310,9 @@ def export_tables(analysis):
         c = summary[arm]["all"]
         rows.append([LABELS[arm], f"${c['success']:,}$", f"${100*c['dsr']:.2f}$",
                      f"${100*c['admission']:.2f}$", f"${100*c['conditional']:.2f}$"])
-    text = table("动态排队盲测确认集上全部十七种控制方案的服务性能对比", "Service performance of all seventeen control schemes on the dynamic-queue confirmation set",
+    text = table("动态排队独立测试集上全部十七种控制方案的服务性能对比", "Service performance of all seventeen control schemes on the dynamic-queue independent test set",
                  "tab:ch5-dynamic-main", "lrrrr", r"控制方案 & 按时完成数 $S$ & DSR/\% & 接纳率 $\alpha$/\% & 条件完成率 $\eta$/\%", rows,
-                 r"每种控制方案均在三组固定上游预训练模型、八个盲测工作负载和两个动作流（共 $48$ 回合、全集累计生成 $G=252{,}024$ 个请求）上配对评估。表内数值为全集累计请求计数比率（满足精确计数恒等式 $\mathrm{DSR}=\alpha\eta=(A/G)\times(S/A)$，例如联合微调 $122{,}842/252{,}024 = (132{,}524/252{,}024)\times(122{,}842/132{,}524) = 48.7422\%$，两位小数显示下 $52.58\%\times 92.69\%=48.736\%$ 的千分位尾差仅来自四舍五入显示）；单条请求与回合不作为独立训练重复样本。")
+                 r"每种方案均在三组固定上游预训练模型、八个与训练及验证集严格互斥的独立测试工作负载与两条动作流构成的 $48$ 个配对回合（累计生成请求 $G=252{,}024$）上评估；表内百分比由全集累计请求计数计算，满足 $\mathrm{DSR}=(A/G)\cdot(S/A)=\alpha\eta$。")
     (TABLES / "ch5_dynamic_main.tex").write_text(text, encoding="utf-8")
     pairs = [
         ("joint_rl_finetuned--joint_distilled", "联合微调相对联合蒸馏"),
@@ -330,14 +330,14 @@ def export_tables(analysis):
         rows.append([label, "主" if comp["is_primary_family"] else "补", f"${value['mean']*100:+.2f}$", interval("ci95"), interval("bonferroni_all_comparisons95")])
     text = table("关键比较的全程 DSR 配对差与置信区间", "Paired full-horizon DSR differences and confidence intervals",
                  "tab:ch5-dynamic-effects", "lcrrr", r"比较对象 & 检验族 & 差值 & 单比较 $95\%$ 区间 & $N_{\mathrm{comp}}=31$ 区间", rows,
-                 r"单位均为百分点（pp）。“主”表示预设八项主比较族之一，“补”表示补充机制比较；最后一列采用全部 $N_{\mathrm{comp}}=31$ 项 DSR 比较的 Bonferroni 同时置信区间。置信区间由 $10{,}000$ 次以工作负载为聚类单位的分块 Bootstrap 重采样计算，条件于三组固定上游预训练模型。")
+                 r"单位均为百分点（pp）。“主”表示预设八项主比较族之一，“补”表示补充机制比较；最后一列采用全部 $N_{\mathrm{comp}}=31$ 项 DSR 比较的 Bonferroni 同时置信区间。置信区间由 $10{,}000$ 次外层 $8$ 个独立测试工作负载 $\times$ 内层 $2$ 条动作流嵌套分块 Bootstrap 重采样计算，条件于三组固定上游预训练模型。")
     (TABLES / "ch5_dynamic_effects.tex").write_text(text, encoding="utf-8")
     arms = ["uncoordinated_init", "joint_distilled", "joint_rl_finetuned", "prior_top6_mpc", "distilled_top6_mpc", "joint_rl_mpc", "quality_amortized"]
     rows = [[LABELS[a], f"${summary[a]['decision_mean']:.3f}$", f"${summary[a]['decision_p95']:.3f}$", f"${100*summary[a]['over_second']:.1f}$",
              f"${summary[a]['deterministic_engine_steps']:,}$", f"${summary[a]['forecast_calls']:,}$"] for a in arms]
     text = table("主要控制方案的平均决策耗时、尾延迟与在线前瞻计数", "Mean decision time, tail latency and online lookahead counters",
                  "tab:ch5-dynamic-cost", "lrrrrr", r"控制方案 & 均值/$\mathrm{s}$ & $\mathrm{P95}/\mathrm{s}$ & $>1\,\mathrm{s}$/\% & 确定性步数 & 预测分支数", rows,
-                 r"计时记录自单线程 CPU 限制下的多进程评估回合，非独立实时操作系统硬件基准。Top-6 MPC 的预测分支同样调用离散事件队列仿真器克隆推进，但单独记录于“预测分支数”列，故“确定性步数”为零不代表未执行在线仿真推演。物理队列推进未叠加决策计算等待时延。")
+                 r"计时采集自固定单线程数值计算库的多进程独立测试评估环境（物理队列推进未叠加决策计算等待时延）；“确定性步数”统计在线规划基线调用的无未来到达队列仿真步数，“预测分支数”统计 Top-6 MPC 调用的三步共享预测到达队列克隆分支数。")
     (TABLES / "ch5_dynamic_cost.tex").write_text(text, encoding="utf-8")
 
 
@@ -503,7 +503,29 @@ def render(analysis, curves, parents, stage_times, alignment, skill_scripts: Pat
         axes_style(ax, "both")
     save(fig, "ch5_dynamic_05_service_outcomes", alignment, skill_scripts)
 
-    pareto_arms = ["joint_distilled", "joint_rl_finetuned", "distilled_top6_mpc", "joint_rl_mpc"]
+    displayed_arms = [
+        "uncoordinated_init",
+        "prior_top6_mpc",
+        "joint_distilled",
+        "joint_rl_finetuned",
+        "distilled_top6_mpc",
+        "joint_rl_mpc",
+        "quality_amortized",
+    ]
+    pareto_arms = sorted(
+        [
+            a
+            for a in displayed_arms
+            if not any(
+                b != a
+                and s[b]["decision_mean"] <= s[a]["decision_mean"]
+                and s[b]["all"]["dsr"] >= s[a]["all"]["dsr"]
+                and (s[b]["decision_mean"] < s[a]["decision_mean"] or s[b]["all"]["dsr"] > s[a]["all"]["dsr"])
+                for b in displayed_arms
+            )
+        ],
+        key=lambda a: s[a]["decision_mean"],
+    )
     fig, axes = plt.subplots(1, 2, figsize=(7.4, 3.55))
     fig.subplots_adjust(left=.09, right=.98, bottom=.21, top=.78, wspace=.28)
 
@@ -515,13 +537,13 @@ def render(analysis, curves, parents, stage_times, alignment, skill_scripts: Pat
     ax0.plot(px, py, color=BLUE, lw=1.25, ls="-", zorder=2)
 
     point_specs = [
-        ("uncoordinated_init", "o", GRAY, 26, (0.50, 44.30), "left", "center", "初始先验"),
-        ("prior_top6_mpc", "s", GRAY, 26, (0.65, 45.46), "right", "center", "先验 Top-6 MPC"),
-        ("joint_distilled", "o", ORANGE, 34, (0.47, 47.74), "left", "top", "联合蒸馏"),
-        ("joint_rl_finetuned", "o", BLUE, 38, (0.54, 48.46), "left", "top", "联合微调"),
-        ("distilled_top6_mpc", "s", "#4B8C82", 32, (0.97, 48.78), "right", "top", "蒸馏 Top-6 MPC"),
-        ("joint_rl_mpc", "D", PURPLE, 42, (0.97, 49.58), "right", "bottom", "微调 Top-6 MPC"),
-        ("quality_amortized", "^", "#B5524C", 36, (1.55, 48.56), "right", "center", "在线规划基线"),
+        ("uncoordinated_init", "o", GRAY, 26, (s["uncoordinated_init"]["decision_mean"] + 0.04, 44.30), "left", "center", "初始先验"),
+        ("prior_top6_mpc", "s", GRAY, 26, (s["prior_top6_mpc"]["decision_mean"], 45.76), "center", "bottom", "先验 Top-6 MPC"),
+        ("joint_distilled", "o", ORANGE, 34, (s["joint_distilled"]["decision_mean"] + 0.04, 47.78), "left", "top", "联合蒸馏"),
+        ("joint_rl_finetuned", "o", BLUE, 38, (s["joint_rl_finetuned"]["decision_mean"] - 0.03, 49.55), "left", "bottom", "联合微调"),
+        ("distilled_top6_mpc", "s", "#4B8C82", 32, (s["distilled_top6_mpc"]["decision_mean"], 48.80), "center", "top", "蒸馏 Top-6 MPC"),
+        ("joint_rl_mpc", "D", PURPLE, 42, (s["joint_rl_mpc"]["decision_mean"] + 0.04, 49.55), "left", "bottom", "微调 Top-6 MPC"),
+        ("quality_amortized", "^", "#B5524C", 36, (s["quality_amortized"]["decision_mean"], 48.24), "center", "top", "在线规划基线"),
     ]
     for arm, marker, col, sz, (tx, ty), ha, va, lbl in point_specs:
         x_val = s[arm]["decision_mean"]
