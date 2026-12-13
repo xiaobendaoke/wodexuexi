@@ -1,0 +1,54 @@
+{
+  "record_type": "chapter5_single_freeze_clean_rerun_and_controlled_cf0_provenance",
+  "recorded_at_utc": "2026-12-12T11:26:00Z",
+  "purpose": "Resolve math_audit_20261212 Q01 (mixed two-freeze episode timestamps in confirmation/) and Q14 (cross-revision w_cf=0 ablation) under Scheme B1 without modifying any of the 15 frozen RL_SOURCE_FILES or 51 evaluated model checkpoints.",
+  "historical_archive_on_remote": {
+    "host": "100.69.44.85 (tailscale-server)",
+    "backup_root": "/home/PengYanghan/Lunwen/backups_20261212_pre_b1/",
+    "previous_freeze_manifest_sha256": "6c63b8c528cf1f582a23d5eb81d5c452ab7168db5cc300370671e773e62f391e",
+    "previous_frozen_at_utc": "2026-11-06T11:19:59Z",
+    "note": "The Nov 6 confirmation directory mixed 384 episode payloads reused from freeze 5bd2dd7d (2026-11-05) with re-stamped timestamps and 432 episodes evaluated after the Top-6 MPC update."
+  },
+  "clean_single_freeze_rerun": {
+    "freeze_manifest_sha256": "c5cb9dceaa5e805647319a5de8fb2c3368445e1d6ff5873ea610eefa346affa6",
+    "frozen_at_utc": "2026-12-12T11:12:54Z",
+    "sources_unchanged_count": 15,
+    "parent_checkpoints_unchanged_count": 6,
+    "models_unchanged_count": 51,
+    "episodes_evaluated_from_scratch": 816,
+    "workloads": [
+      955000,
+      955001,
+      955002,
+      955003,
+      955004,
+      955005,
+      955006,
+      955007
+    ],
+    "manuscript_terminology": "Independent held-out test workloads (strictly disjoint from training 940000-940011, validation 941000-941002, and pilot/dev 951000-951003; not claimed as first-time blind confirmation because the same 8 test seeds were used on Nov 5-6).",
+    "verification": {
+      "all_17_arms_G_A_S_bit_for_bit_identical": true,
+      "all_816_started_at_ge_frozen_at": true,
+      "all_816_wall_clock_covers_decision_seconds_sum": true
+    }
+  },
+  "controlled_cf0_ablation": {
+    "revision": "queued_cf0_controlled_ablation_20261212",
+    "ablation_freeze_manifest_sha256": "d77526f497281a42b21ba7151a2d3665bb2a11c6c4e9e5c2f9cdafad2e49bb82",
+    "ablation_frozen_at_utc": "2026-12-12T11:41:03Z",
+    "linked_main_freeze_manifest_sha256": "c5cb9dceaa5e805647319a5de8fb2c3368445e1d6ff5873ea610eefa346affa6",
+    "shared_iter0_checkpoints_count": 9,
+    "log_ratio_saturation_audit": {
+      "available": true,
+      "checked_transitions": 339878,
+      "max_abs_log_ratio_post_iter": 21.378391970931148,
+      "clamp_20_triggers": 2,
+      "old_logp_1e12_floor_triggers": 1121
+    },
+    "joint_rl_finetuned_cf0_ep4_dsr": 0.48051772847030444,
+    "joint_rl_finetuned_cf0_ep8_dsr": 0.48078754404342444,
+    "joint_rl_finetuned_net_switch_ep4_pp": 0.6904104371012261,
+    "joint_rl_finetuned_net_switch_ep8_pp": 0.6634288797892258
+  }
+}

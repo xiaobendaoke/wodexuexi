@@ -1,0 +1,1289 @@
+{
+  "status": "PASS",
+  "revision": "queued_cf0_controlled_ablation_20261212",
+  "linked_main_revision": "queued_joint_rl_v2_20261106",
+  "linked_main_freeze_manifest_sha256": "c5cb9dceaa5e805647319a5de8fb2c3368445e1d6ff5873ea610eefa346affa6",
+  "ablation_freeze_manifest_sha256": "d77526f497281a42b21ba7151a2d3665bb2a11c6c4e9e5c2f9cdafad2e49bb82",
+  "ablation_frozen_at_utc": "2026-12-12T11:41:03Z",
+  "source_sha256": {
+    "environment/queued_service.py": "2ecb8b37105c7bb53a2afe0e44e74e2ca4f71e375547b28d1422996f9c3504cb",
+    "utils/queued_closed_loop.py": "40856690df789dcae126becbd1ea57e6db43e65128ffd5c699de3ed5fd436c79",
+    "utils/queued_taskset_closed_loop.py": "4a9732cb8791f9cc9642965cc69c5fb06309bb2b234699d90e7f2e2d9d75c3ad",
+    "utils/queued_service_controllers.py": "e3f05d6f2509a37ee32a60d3c25ab4b25894e6fa623f10f73afbf2b3849e6676",
+    "utils/queued_service_learning.py": "b645151f409ade1a5b5eda0c14225aefe8b9e81edbe1cc5af66e1adce528d4cd",
+    "utils/queued_arrival_adaptation.py": "bebe5d3e41f36601a8e53965a1c6a4e937305335c2e63b520ae93102c8517ffc",
+    "utils/queued_waiting_rescue.py": "a2aafb5b72e3e1e9291c49e5c67cb4c29f44bff6bf68a38d71249c63ec75b1f2",
+    "utils/queued_planner_distillation.py": "b71c179761edcd6f3949589c97d5933326c6c1603c255ac5e8e39730eb630585",
+    "utils/queued_quality_amortization.py": "b62093b47074d1867e35f52e648a77b0dda0bd5e0c55dc53ed64e9d232a130dc",
+    "utils/queued_joint_training.py": "dbd85c8c4aca8830c89c77d394582f833d05070f044cf0b1546017b600035f13",
+    "marl_models/queued_joint_training.py": "59c0fe1ca5e5670e16f02f9d319f0d54b11b48554212e6115852cdb5b4a5d41b",
+    "marl_models/queued_joint_rl.py": "c00f048960a528c4519bc410d91b17c8dcf2fd13e58a329f91b55e4b90bf2053",
+    "utils/queued_joint_rl.py": "f9f6438ae01964b73e37a798b5073b1fb9a86bae8f6cfd808262880af16671fc",
+    "scripts/analysis/queued_joint_rl_experiment.py": "898588eb57ffd00660cde72cb04b20c352e18e20bf381853ee50e8018cf7d452",
+    "scripts/analysis/review_queued_joint_rl.py": "b13032d74c65a36dd4a7b3048ecfa7bcff325eca69487314a24edd8f620f61e5"
+  },
+  "shared_iter0_checkpoint_sha256": {
+    "decomposed_rl_finetuned/0": "32b52e08b315deba3b3fd0d66bae14a2f885e23f18149afb97144bc4bf809fe6",
+    "decomposed_rl_finetuned/1": "90a91382597f9cea44d2b2255350c51df30fc8ec069b41145e5dca6896d3cff0",
+    "decomposed_rl_finetuned/2": "808a41c8d5bff41bd96f06459d631018cee8ffb81d93e06707b8a3a45a383afd",
+    "joint_no_expectation_rl_finetuned/0": "b499395cb94b652cb7b5185ed4a403e35ca16c95ba052a5beadf3e9f9022b759",
+    "joint_no_expectation_rl_finetuned/1": "742efcd45540801d977c538ba6f5f299db2df6b02a1afb308da8bb070a4a2108",
+    "joint_no_expectation_rl_finetuned/2": "0a4fa1cc0f357884ffad891c5d8c51212bc297df8287449fa38ce58ed4d03917",
+    "joint_rl_finetuned/0": "9c37f3b41d611877e1636b7f87c2c6e172b8dc10f9fb67dc6a201e2355c4e28c",
+    "joint_rl_finetuned/1": "25c5784e880e0d28190b38cc668ac7c52e5ab1344e11293cbc92fe77dc242f08",
+    "joint_rl_finetuned/2": "53043070082dd161fb4c1245942387e8036c2071b43c4a4dae46e3d707e1e0dc"
+  },
+  "workloads": [
+    955000,
+    955001,
+    955002,
+    955003,
+    955004,
+    955005,
+    955006,
+    955007
+  ],
+  "replicas": 2,
+  "episodes_per_arm": 48,
+  "training": {
+    "cf0_ep4": {
+      "selected": {
+        "decomposed_rl_finetuned": {
+          "0": {
+            "selected_iteration": 1,
+            "val_dsr": 0.478488
+          },
+          "1": {
+            "selected_iteration": 1,
+            "val_dsr": 0.480747
+          },
+          "2": {
+            "selected_iteration": 2,
+            "val_dsr": 0.475599
+          }
+        },
+        "joint_no_expectation_rl_finetuned": {
+          "0": {
+            "selected_iteration": 2,
+            "val_dsr": 0.485191
+          },
+          "1": {
+            "selected_iteration": 3,
+            "val_dsr": 0.475088
+          },
+          "2": {
+            "selected_iteration": 4,
+            "val_dsr": 0.474025
+          }
+        },
+        "joint_rl_finetuned": {
+          "0": {
+            "selected_iteration": 3,
+            "val_dsr": 0.484979
+          },
+          "1": {
+            "selected_iteration": 3,
+            "val_dsr": 0.478865
+          },
+          "2": {
+            "selected_iteration": 2,
+            "val_dsr": 0.478423
+          }
+        }
+      },
+      "curves": {
+        "decomposed_rl_finetuned": [
+          {
+            "iteration": 0,
+            "validation_dsr": 0.4739110702397505
+          },
+          {
+            "iteration": 1,
+            "validation_dsr": 0.47707259288115783,
+            "actor_steps_mean": 152.0,
+            "actor_transitions_mean": 2424.0
+          },
+          {
+            "iteration": 2,
+            "validation_dsr": 0.4774432829997173,
+            "actor_steps_mean": 152.0,
+            "actor_transitions_mean": 2424.0
+          },
+          {
+            "iteration": 3,
+            "validation_dsr": 0.4738937903274324,
+            "actor_steps_mean": 152.0,
+            "actor_transitions_mean": 2424.0
+          },
+          {
+            "iteration": 4,
+            "validation_dsr": 0.4745894781481312,
+            "actor_steps_mean": 152.0,
+            "actor_transitions_mean": 2424.0
+          }
+        ],
+        "joint_no_expectation_rl_finetuned": [
+          {
+            "iteration": 0,
+            "validation_dsr": 0.47565866586635036
+          },
+          {
+            "iteration": 1,
+            "validation_dsr": 0.47376637693110385,
+            "actor_steps_mean": 152.0,
+            "actor_transitions_mean": 2424.0
+          },
+          {
+            "iteration": 2,
+            "validation_dsr": 0.47609813042893695,
+            "actor_steps_mean": 152.0,
+            "actor_transitions_mean": 2424.0
+          },
+          {
+            "iteration": 3,
+            "validation_dsr": 0.47641729454847276,
+            "actor_steps_mean": 152.0,
+            "actor_transitions_mean": 2424.0
+          },
+          {
+            "iteration": 4,
+            "validation_dsr": 0.47499973222780373,
+            "actor_steps_mean": 152.0,
+            "actor_transitions_mean": 2424.0
+          }
+        ],
+        "joint_rl_finetuned": [
+          {
+            "iteration": 0,
+            "validation_dsr": 0.4763018118605699
+          },
+          {
+            "iteration": 1,
+            "validation_dsr": 0.47673038815424984,
+            "actor_steps_mean": 152.0,
+            "actor_transitions_mean": 2424.0
+          },
+          {
+            "iteration": 2,
+            "validation_dsr": 0.4765143386511928,
+            "actor_steps_mean": 152.0,
+            "actor_transitions_mean": 2424.0
+          },
+          {
+            "iteration": 3,
+            "validation_dsr": 0.4800736653205971,
+            "actor_steps_mean": 152.0,
+            "actor_transitions_mean": 2424.0
+          },
+          {
+            "iteration": 4,
+            "validation_dsr": 0.47621983863987766,
+            "actor_steps_mean": 152.0,
+            "actor_transitions_mean": 2424.0
+          }
+        ]
+      }
+    },
+    "cf0_ep8": {
+      "selected": {
+        "decomposed_rl_finetuned": {
+          "0": {
+            "selected_iteration": 4,
+            "val_dsr": 0.478405
+          },
+          "1": {
+            "selected_iteration": 1,
+            "val_dsr": 0.482204
+          },
+          "2": {
+            "selected_iteration": 1,
+            "val_dsr": 0.476201
+          }
+        },
+        "joint_no_expectation_rl_finetuned": {
+          "0": {
+            "selected_iteration": 2,
+            "val_dsr": 0.491284
+          },
+          "1": {
+            "selected_iteration": 4,
+            "val_dsr": 0.478783
+          },
+          "2": {
+            "selected_iteration": 2,
+            "val_dsr": 0.47498
+          }
+        },
+        "joint_rl_finetuned": {
+          "0": {
+            "selected_iteration": 3,
+            "val_dsr": 0.484747
+          },
+          "1": {
+            "selected_iteration": 4,
+            "val_dsr": 0.47735
+          },
+          "2": {
+            "selected_iteration": 1,
+            "val_dsr": 0.479113
+          }
+        }
+      },
+      "curves": {
+        "decomposed_rl_finetuned": [
+          {
+            "iteration": 0,
+            "validation_dsr": 0.4739110702397505
+          },
+          {
+            "iteration": 1,
+            "validation_dsr": 0.4775005924709512,
+            "actor_steps_mean": 304.0,
+            "actor_transitions_mean": 2424.0
+          },
+          {
+            "iteration": 2,
+            "validation_dsr": 0.4766930043221762,
+            "actor_steps_mean": 304.0,
+            "actor_transitions_mean": 2424.0
+          },
+          {
+            "iteration": 3,
+            "validation_dsr": 0.47633621047116176,
+            "actor_steps_mean": 304.0,
+            "actor_transitions_mean": 2424.0
+          },
+          {
+            "iteration": 4,
+            "validation_dsr": 0.4775617879171675,
+            "actor_steps_mean": 304.0,
+            "actor_transitions_mean": 2424.0
+          }
+        ],
+        "joint_no_expectation_rl_finetuned": [
+          {
+            "iteration": 0,
+            "validation_dsr": 0.47565866586635036
+          },
+          {
+            "iteration": 1,
+            "validation_dsr": 0.4756748127198184,
+            "actor_steps_mean": 304.0,
+            "actor_transitions_mean": 2424.0
+          },
+          {
+            "iteration": 2,
+            "validation_dsr": 0.48079237659414953,
+            "actor_steps_mean": 304.0,
+            "actor_transitions_mean": 2424.0
+          },
+          {
+            "iteration": 3,
+            "validation_dsr": 0.4763729406596082,
+            "actor_steps_mean": 304.0,
+            "actor_transitions_mean": 2424.0
+          },
+          {
+            "iteration": 4,
+            "validation_dsr": 0.47550542612847274,
+            "actor_steps_mean": 304.0,
+            "actor_transitions_mean": 2424.0
+          }
+        ],
+        "joint_rl_finetuned": [
+          {
+            "iteration": 0,
+            "validation_dsr": 0.4763018118605699
+          },
+          {
+            "iteration": 1,
+            "validation_dsr": 0.4770333069175374,
+            "actor_steps_mean": 304.0,
+            "actor_transitions_mean": 2424.0
+          },
+          {
+            "iteration": 2,
+            "validation_dsr": 0.4757094339548502,
+            "actor_steps_mean": 304.0,
+            "actor_transitions_mean": 2424.0
+          },
+          {
+            "iteration": 3,
+            "validation_dsr": 0.478972371218877,
+            "actor_steps_mean": 304.0,
+            "actor_transitions_mean": 2424.0
+          },
+          {
+            "iteration": 4,
+            "validation_dsr": 0.47708192341827055,
+            "actor_steps_mean": 304.0,
+            "actor_transitions_mean": 2424.0
+          }
+        ]
+      }
+    }
+  },
+  "log_ratio_saturation_audit": {
+    "available": true,
+    "checked_transitions": 339878,
+    "max_abs_log_ratio_post_iter": 21.378391970931148,
+    "clamp_20_triggers": 2,
+    "old_logp_1e12_floor_triggers": 1121
+  },
+  "variants": {
+    "cf0_ep4": {
+      "config": {
+        "ppo_epochs": 4,
+        "cf_stride": 0,
+        "cf_weight": 0.0,
+        "description": "Strict single-variable switch off (4 actor epochs)"
+      },
+      "summary": {
+        "decomposed_rl_finetuned": {
+          "all": {
+            "generated": 252024,
+            "admitted": 134315,
+            "success": 120414,
+            "dsr": 0.4777878297305019,
+            "admission": 0.5329452750531696,
+            "conditional": 0.8965044857238581
+          },
+          "pre": {
+            "generated": 35586,
+            "admitted": 18807,
+            "success": 18520,
+            "dsr": 0.5204293823413702,
+            "admission": 0.5284943517113472,
+            "conditional": 0.9847397245706386
+          },
+          "peak": {
+            "generated": 144186,
+            "admitted": 71597,
+            "success": 58479,
+            "dsr": 0.4055802921226749,
+            "admission": 0.4965599988903222,
+            "conditional": 0.8167800326829336
+          },
+          "post": {
+            "generated": 72252,
+            "admitted": 43911,
+            "success": 43415,
+            "dsr": 0.6008830205392238,
+            "admission": 0.6077478824115595,
+            "conditional": 0.9887044248593746
+          },
+          "nonpeak": {
+            "generated": 107838,
+            "admitted": 62718,
+            "success": 61935,
+            "dsr": 0.5743337228064319,
+            "admission": 0.5815946141434374,
+            "conditional": 0.9875155457763322
+          },
+          "episodes": 48,
+          "added_decision_fraction": 0.9273927392739274,
+          "selected_new_fraction": 0.4023308580858086,
+          "selected_safe_plan_fraction": 0.7701113861386139,
+          "decision_mean": 0.5152419518026994,
+          "decision_p95": 1.4712312296032906,
+          "over_second": 0.20492986798679869,
+          "flight_m_per_episode": 5699.16166347512,
+          "deterministic_engine_steps": 0,
+          "forecast_calls": 0
+        },
+        "joint_no_expectation_rl_finetuned": {
+          "all": {
+            "generated": 252024,
+            "admitted": 134727,
+            "success": 121605,
+            "dsr": 0.4825135701361775,
+            "admission": 0.5345800399961909,
+            "conditional": 0.9026030417065621
+          },
+          "pre": {
+            "generated": 35586,
+            "admitted": 18819,
+            "success": 18497,
+            "dsr": 0.5197830607542292,
+            "admission": 0.5288315629742033,
+            "conditional": 0.9828896328178968
+          },
+          "peak": {
+            "generated": 144186,
+            "admitted": 71433,
+            "success": 59178,
+            "dsr": 0.4104281969123216,
+            "admission": 0.4954225791685739,
+            "conditional": 0.8284406366805258
+          },
+          "post": {
+            "generated": 72252,
+            "admitted": 44475,
+            "success": 43930,
+            "dsr": 0.6080108509107014,
+            "admission": 0.6155538947018767,
+            "conditional": 0.9877459246767847
+          },
+          "nonpeak": {
+            "generated": 107838,
+            "admitted": 63294,
+            "success": 62427,
+            "dsr": 0.5788961219607188,
+            "admission": 0.5869359594947977,
+            "conditional": 0.9863020191487345
+          },
+          "episodes": 48,
+          "added_decision_fraction": 0.9353341584158416,
+          "selected_new_fraction": 0.4168729372937294,
+          "selected_safe_plan_fraction": 0.7986798679867987,
+          "decision_mean": 0.5057768547202832,
+          "decision_p95": 1.4198476998135448,
+          "over_second": 0.1987417491749175,
+          "flight_m_per_episode": 5829.638381070712,
+          "deterministic_engine_steps": 0,
+          "forecast_calls": 0
+        },
+        "joint_rl_finetuned": {
+          "all": {
+            "generated": 252024,
+            "admitted": 133250,
+            "success": 121102,
+            "dsr": 0.48051772847030444,
+            "admission": 0.528719487032981,
+            "conditional": 0.9088330206378987
+          },
+          "pre": {
+            "generated": 35586,
+            "admitted": 18548,
+            "success": 18261,
+            "dsr": 0.513151239251391,
+            "admission": 0.521216208621368,
+            "conditional": 0.9845266335993099
+          },
+          "peak": {
+            "generated": 144186,
+            "admitted": 70904,
+            "success": 59558,
+            "dsr": 0.4130636816334457,
+            "admission": 0.49175370701732485,
+            "conditional": 0.8399808191357329
+          },
+          "post": {
+            "generated": 72252,
+            "admitted": 43798,
+            "success": 43283,
+            "dsr": 0.5990560814925538,
+            "admission": 0.6061839118640314,
+            "conditional": 0.988241472213343
+          },
+          "nonpeak": {
+            "generated": 107838,
+            "admitted": 62346,
+            "success": 61544,
+            "dsr": 0.5707079137224355,
+            "admission": 0.5781449952706837,
+            "conditional": 0.987136303852693
+          },
+          "episodes": 48,
+          "added_decision_fraction": 0.9261551155115512,
+          "selected_new_fraction": 0.40552805280528054,
+          "selected_safe_plan_fraction": 0.7799092409240924,
+          "decision_mean": 0.5031432970159951,
+          "decision_p95": 1.411600073799491,
+          "over_second": 0.19853547854785478,
+          "flight_m_per_episode": 5615.783210318404,
+          "deterministic_engine_steps": 0,
+          "forecast_calls": 0
+        }
+      },
+      "comparisons": {
+        "decomposed_rl_finetuned": {
+          "distilled_start_arm": "decomposed_distilled",
+          "cf0_vs_distilled_start": {
+            "mean": -0.0017895121099577953,
+            "by_parent": [
+              -0.0034639558137320448,
+              0.0012974954766212798,
+              -0.0032020759927626208
+            ],
+            "draws": 10000,
+            "ci90": [
+              -0.004574503731328219,
+              0.0012075297868622608
+            ],
+            "ci95": [
+              -0.005022848629810183,
+              0.0018179299798423256
+            ],
+            "bonferroni_family95": [
+              -0.006153865751940856,
+              0.003474313872488734
+            ],
+            "bonferroni_all_comparisons95": [
+              -0.006706501151117016,
+              0.004594636966377794
+            ],
+            "tost_equivalent_0_50pp": true,
+            "tost_equivalent_0_75pp": true,
+            "noninferior_0_50pp_ci95": false,
+            "noninferior_0_75pp_ci95": true,
+            "scope": "Conditional on 3 fixed parent lineages, paired block bootstrap over 8 exogenous workloads x 2 action streams (B=10000, Primary Bonferroni M=8, All-Pairs Bonferroni M=31)."
+          },
+          "cf125_vs_distilled_start": {
+            "mean": 0.004511475097609759,
+            "by_parent": [
+              0.005309018188743908,
+              0.00621369393391108,
+              0.0020117131701742896
+            ],
+            "draws": 10000,
+            "ci90": [
+              0.0005684141886762876,
+              0.008541099724439684
+            ],
+            "ci95": [
+              -0.00023413516613428274,
+              0.009341118997037857
+            ],
+            "bonferroni_family95": [
+              -0.00196824459072682,
+              0.011600135789052205
+            ],
+            "bonferroni_all_comparisons95": [
+              -0.0029326271121294374,
+              0.013166789349363163
+            ],
+            "tost_equivalent_0_50pp": false,
+            "tost_equivalent_0_75pp": false,
+            "noninferior_0_50pp_ci95": true,
+            "noninferior_0_75pp_ci95": true,
+            "scope": "Conditional on 3 fixed parent lineages, paired block bootstrap over 8 exogenous workloads x 2 action streams (B=10000, Primary Bonferroni M=8, All-Pairs Bonferroni M=31)."
+          },
+          "cf125_minus_cf0_net_switch": {
+            "mean": 0.006300987207567554,
+            "by_parent": [
+              0.008772974002475953,
+              0.0049161984572898,
+              0.00521378916293691
+            ],
+            "draws": 10000,
+            "ci90": [
+              0.0032287029908544956,
+              0.008938441191037559
+            ],
+            "ci95": [
+              0.0025441626672249393,
+              0.009333288297340151
+            ],
+            "bonferroni_family95": [
+              0.0009364807521273085,
+              0.010323856520657615
+            ],
+            "bonferroni_all_comparisons95": [
+              -0.0005105133966798589,
+              0.0108790625372242
+            ],
+            "tost_equivalent_0_50pp": false,
+            "tost_equivalent_0_75pp": false,
+            "noninferior_0_50pp_ci95": true,
+            "noninferior_0_75pp_ci95": true,
+            "scope": "Conditional on 3 fixed parent lineages, paired block bootstrap over 8 exogenous workloads x 2 action streams (B=10000, Primary Bonferroni M=8, All-Pairs Bonferroni M=31)."
+          }
+        },
+        "joint_no_expectation_rl_finetuned": {
+          "distilled_start_arm": "joint_distilled",
+          "cf0_vs_distilled_start": {
+            "mean": 0.00208710281560485,
+            "by_parent": [
+              0.006927911627464034,
+              0.0025949909532425597,
+              -0.003261594133892043
+            ],
+            "draws": 10000,
+            "ci90": [
+              0.00017833571050031053,
+              0.0038690843545600407
+            ],
+            "ci95": [
+              -0.00021878112126877937,
+              0.0041771989853883916
+            ],
+            "bonferroni_family95": [
+              -0.001176625610568691,
+              0.0048833781495674555
+            ],
+            "bonferroni_all_comparisons95": [
+              -0.0015573734398851796,
+              0.005301143314238256
+            ],
+            "tost_equivalent_0_50pp": true,
+            "tost_equivalent_0_75pp": true,
+            "noninferior_0_50pp_ci95": true,
+            "noninferior_0_75pp_ci95": true,
+            "scope": "Conditional on 3 fixed parent lineages, paired block bootstrap over 8 exogenous workloads x 2 action streams (B=10000, Primary Bonferroni M=8, All-Pairs Bonferroni M=31)."
+          },
+          "cf125_vs_distilled_start": {
+            "mean": 0.005920071104339249,
+            "by_parent": [
+              0.010094276735548968,
+              0.0034044376726026226,
+              0.004261498904866157
+            ],
+            "draws": 10000,
+            "ci90": [
+              0.003921970108067419,
+              0.007676435576524548
+            ],
+            "ci95": [
+              0.0035233492037106545,
+              0.007951054487877748
+            ],
+            "bonferroni_family95": [
+              0.002519617645653868,
+              0.008632633699088775
+            ],
+            "bonferroni_all_comparisons95": [
+              0.0020068530018630014,
+              0.008947844033847335
+            ],
+            "tost_equivalent_0_50pp": false,
+            "tost_equivalent_0_75pp": false,
+            "noninferior_0_50pp_ci95": true,
+            "noninferior_0_75pp_ci95": true,
+            "scope": "Conditional on 3 fixed parent lineages, paired block bootstrap over 8 exogenous workloads x 2 action streams (B=10000, Primary Bonferroni M=8, All-Pairs Bonferroni M=31)."
+          },
+          "cf125_minus_cf0_net_switch": {
+            "mean": 0.0038329682887343988,
+            "by_parent": [
+              0.003166365108084934,
+              0.000809446719360063,
+              0.0075230930387582
+            ],
+            "draws": 10000,
+            "ci90": [
+              0.0011545860065204474,
+              0.0062402764874253
+            ],
+            "ci95": [
+              0.0006316156136214802,
+              0.00662658918026205
+            ],
+            "bonferroni_family95": [
+              -0.0007133145758494836,
+              0.007550209792628405
+            ],
+            "bonferroni_all_comparisons95": [
+              -0.0017602267937128916,
+              0.007953535521889396
+            ],
+            "tost_equivalent_0_50pp": false,
+            "tost_equivalent_0_75pp": true,
+            "noninferior_0_50pp_ci95": true,
+            "noninferior_0_75pp_ci95": true,
+            "scope": "Conditional on 3 fixed parent lineages, paired block bootstrap over 8 exogenous workloads x 2 action streams (B=10000, Primary Bonferroni M=8, All-Pairs Bonferroni M=31)."
+          }
+        },
+        "joint_rl_finetuned": {
+          "distilled_start_arm": "joint_distilled",
+          "cf0_vs_distilled_start": {
+            "mean": 9.126114973179167e-05,
+            "by_parent": [
+              0.004749547662127429,
+              -0.0004404342443576348,
+              -0.004035329968574419
+            ],
+            "draws": 10000,
+            "ci90": [
+              -0.0024831195882399006,
+              0.002143202364257246
+            ],
+            "ci95": [
+              -0.00306379408110967,
+              0.002438726789629175
+            ],
+            "bonferroni_family95": [
+              -0.004857258296135571,
+              0.0031457779055470343
+            ],
+            "bonferroni_all_comparisons95": [
+              -0.005513006501931612,
+              0.003399124596946251
+            ],
+            "tost_equivalent_0_50pp": true,
+            "tost_equivalent_0_75pp": true,
+            "noninferior_0_50pp_ci95": true,
+            "noninferior_0_75pp_ci95": true,
+            "scope": "Conditional on 3 fixed parent lineages, paired block bootstrap over 8 exogenous workloads x 2 action streams (B=10000, Primary Bonferroni M=8, All-Pairs Bonferroni M=31)."
+          },
+          "cf125_vs_distilled_start": {
+            "mean": 0.006995365520744053,
+            "by_parent": [
+              0.006987429768593456,
+              0.007618322064565308,
+              0.006380344729073395
+            ],
+            "draws": 10000,
+            "ci90": [
+              0.005440548057049015,
+              0.008503905567555826
+            ],
+            "ci95": [
+              0.005142107990691718,
+              0.008778891437258768
+            ],
+            "bonferroni_family95": [
+              0.004306996706428118,
+              0.009561240610974827
+            ],
+            "bonferroni_all_comparisons95": [
+              0.003904835693330101,
+              0.009834615621133573
+            ],
+            "tost_equivalent_0_50pp": false,
+            "tost_equivalent_0_75pp": false,
+            "noninferior_0_50pp_ci95": true,
+            "noninferior_0_75pp_ci95": true,
+            "scope": "Conditional on 3 fixed parent lineages, paired block bootstrap over 8 exogenous workloads x 2 action streams (B=10000, Primary Bonferroni M=8, All-Pairs Bonferroni M=31)."
+          },
+          "cf125_minus_cf0_net_switch": {
+            "mean": 0.006904104371012261,
+            "by_parent": [
+              0.002237882106466027,
+              0.008058756308922943,
+              0.010415674697647814
+            ],
+            "draws": 10000,
+            "ci90": [
+              0.004676278133390286,
+              0.009157548819946936
+            ],
+            "ci95": [
+              0.004181135664619316,
+              0.009657907778093102
+            ],
+            "bonferroni_family95": [
+              0.003208206574097991,
+              0.010944238814058281
+            ],
+            "bonferroni_all_comparisons95": [
+              0.0027023421640794934,
+              0.011727054516024819
+            ],
+            "tost_equivalent_0_50pp": false,
+            "tost_equivalent_0_75pp": false,
+            "noninferior_0_50pp_ci95": true,
+            "noninferior_0_75pp_ci95": true,
+            "scope": "Conditional on 3 fixed parent lineages, paired block bootstrap over 8 exogenous workloads x 2 action streams (B=10000, Primary Bonferroni M=8, All-Pairs Bonferroni M=31)."
+          },
+          "cf0_vs_scratch_joint_rl": {
+            "mean": 0.03804399580992288,
+            "by_parent": [
+              0.04770974192934008,
+              0.031413674888105925,
+              0.035008570612322654
+            ],
+            "draws": 10000,
+            "ci90": [
+              0.03390404700690896,
+              0.04178930640421344
+            ],
+            "ci95": [
+              0.03295964936620409,
+              0.042352676164477944
+            ],
+            "bonferroni_family95": [
+              0.03075790465903571,
+              0.04352638863905807
+            ],
+            "bonferroni_all_comparisons95": [
+              0.02989029841738658,
+              0.04436804393676475
+            ],
+            "tost_equivalent_0_50pp": false,
+            "tost_equivalent_0_75pp": false,
+            "noninferior_0_50pp_ci95": true,
+            "noninferior_0_75pp_ci95": true,
+            "scope": "Conditional on 3 fixed parent lineages, paired block bootstrap over 8 exogenous workloads x 2 action streams (B=10000, Primary Bonferroni M=8, All-Pairs Bonferroni M=31)."
+          }
+        }
+      }
+    },
+    "cf0_ep8": {
+      "config": {
+        "ppo_epochs": 8,
+        "cf_stride": 0,
+        "cf_weight": 0.0,
+        "description": "Equal actor update-step budget control (8 actor epochs)"
+      },
+      "summary": {
+        "decomposed_rl_finetuned": {
+          "all": {
+            "generated": 252024,
+            "admitted": 133524,
+            "success": 120929,
+            "dsr": 0.4798312859092785,
+            "admission": 0.5298066850776116,
+            "conditional": 0.9056723884844672
+          },
+          "pre": {
+            "generated": 35586,
+            "admitted": 18574,
+            "success": 18264,
+            "dsr": 0.5132355420671051,
+            "admission": 0.521946833024223,
+            "conditional": 0.9833100032303219
+          },
+          "peak": {
+            "generated": 144186,
+            "admitted": 70960,
+            "success": 59164,
+            "dsr": 0.4103311001068065,
+            "admission": 0.49214209423938526,
+            "conditional": 0.8337655016910935
+          },
+          "post": {
+            "generated": 72252,
+            "admitted": 43990,
+            "success": 43501,
+            "dsr": 0.602073299009024,
+            "admission": 0.6088412777500969,
+            "conditional": 0.9888838372357354
+          },
+          "nonpeak": {
+            "generated": 107838,
+            "admitted": 62564,
+            "success": 61765,
+            "dsr": 0.5727572840742595,
+            "admission": 0.5801665461154695,
+            "conditional": 0.9872290774247171
+          },
+          "episodes": 48,
+          "added_decision_fraction": 0.932549504950495,
+          "selected_new_fraction": 0.4070750825082508,
+          "selected_safe_plan_fraction": 0.7808374587458746,
+          "decision_mean": 0.5065515225737052,
+          "decision_p95": 1.4127980768680573,
+          "over_second": 0.19863861386138615,
+          "flight_m_per_episode": 5636.391664630745,
+          "deterministic_engine_steps": 0,
+          "forecast_calls": 0
+        },
+        "joint_no_expectation_rl_finetuned": {
+          "all": {
+            "generated": 252024,
+            "admitted": 134120,
+            "success": 121135,
+            "dsr": 0.4806486683807891,
+            "admission": 0.5321715392184871,
+            "conditional": 0.9031837160751566
+          },
+          "pre": {
+            "generated": 35586,
+            "admitted": 18823,
+            "success": 18503,
+            "dsr": 0.5199516663856573,
+            "admission": 0.5289439667284888,
+            "conditional": 0.9829995218615524
+          },
+          "peak": {
+            "generated": 144186,
+            "admitted": 71371,
+            "success": 59207,
+            "dsr": 0.41062932600946,
+            "admission": 0.4949925790298642,
+            "conditional": 0.8295666307043477
+          },
+          "post": {
+            "generated": 72252,
+            "admitted": 43926,
+            "success": 43425,
+            "dsr": 0.6010214250124564,
+            "admission": 0.6079554891214084,
+            "conditional": 0.9885944543095205
+          },
+          "nonpeak": {
+            "generated": 107838,
+            "admitted": 62749,
+            "success": 61928,
+            "dsr": 0.5742688106233425,
+            "admission": 0.5818820823828335,
+            "conditional": 0.9869161261534048
+          },
+          "episodes": 48,
+          "added_decision_fraction": 0.9292491749174917,
+          "selected_new_fraction": 0.41800742574257427,
+          "selected_safe_plan_fraction": 0.800226897689769,
+          "decision_mean": 0.5059324630546512,
+          "decision_p95": 1.4183566835708916,
+          "over_second": 0.2007013201320132,
+          "flight_m_per_episode": 5787.780446531028,
+          "deterministic_engine_steps": 0,
+          "forecast_calls": 0
+        },
+        "joint_rl_finetuned": {
+          "all": {
+            "generated": 252024,
+            "admitted": 134470,
+            "success": 121170,
+            "dsr": 0.48078754404342444,
+            "admission": 0.5335602958448402,
+            "conditional": 0.9010931806350859
+          },
+          "pre": {
+            "generated": 35586,
+            "admitted": 18808,
+            "success": 18507,
+            "dsr": 0.5200640701399427,
+            "admission": 0.5285224526499185,
+            "conditional": 0.9839961718417695
+          },
+          "peak": {
+            "generated": 144186,
+            "admitted": 71656,
+            "success": 59144,
+            "dsr": 0.41019239038464206,
+            "admission": 0.49696919257070726,
+            "conditional": 0.8253879647203305
+          },
+          "post": {
+            "generated": 72252,
+            "admitted": 44006,
+            "success": 43519,
+            "dsr": 0.6023224270608426,
+            "admission": 0.609062724907269,
+            "conditional": 0.9889333272735537
+          },
+          "nonpeak": {
+            "generated": 107838,
+            "admitted": 62814,
+            "success": 62026,
+            "dsr": 0.5751775811865947,
+            "admission": 0.5824848383686642,
+            "conditional": 0.9874550259496291
+          },
+          "episodes": 48,
+          "added_decision_fraction": 0.92378300330033,
+          "selected_new_fraction": 0.4121287128712871,
+          "selected_safe_plan_fraction": 0.76371699669967,
+          "decision_mean": 0.3665260570294765,
+          "decision_p95": 1.1893159379251301,
+          "over_second": 0.08498349834983498,
+          "flight_m_per_episode": 5550.170764040003,
+          "deterministic_engine_steps": 0,
+          "forecast_calls": 0
+        }
+      },
+      "comparisons": {
+        "decomposed_rl_finetuned": {
+          "distilled_start_arm": "decomposed_distilled",
+          "cf0_vs_distilled_start": {
+            "mean": 0.00025394406881884546,
+            "by_parent": [
+              0.0017260260927530746,
+              0.001357013617750702,
+              -0.00232120750404724
+            ],
+            "draws": 10000,
+            "ci90": [
+              -0.003115769740172548,
+              0.0036317898138695
+            ],
+            "ci95": [
+              -0.003695132946584167,
+              0.004332169245077735
+            ],
+            "bonferroni_family95": [
+              -0.005186482537292038,
+              0.006168208536660523
+            ],
+            "bonferroni_all_comparisons95": [
+              -0.0058227166778471754,
+              0.006826584999948548
+            ],
+            "tost_equivalent_0_50pp": true,
+            "tost_equivalent_0_75pp": true,
+            "noninferior_0_50pp_ci95": true,
+            "noninferior_0_75pp_ci95": true,
+            "scope": "Conditional on 3 fixed parent lineages, paired block bootstrap over 8 exogenous workloads x 2 action streams (B=10000, Primary Bonferroni M=8, All-Pairs Bonferroni M=31)."
+          },
+          "cf125_vs_distilled_start": {
+            "mean": 0.004511475097609759,
+            "by_parent": [
+              0.005309018188743908,
+              0.00621369393391108,
+              0.0020117131701742896
+            ],
+            "draws": 10000,
+            "ci90": [
+              0.0005684141886762876,
+              0.008541099724439684
+            ],
+            "ci95": [
+              -0.00023413516613428274,
+              0.009341118997037857
+            ],
+            "bonferroni_family95": [
+              -0.00196824459072682,
+              0.011600135789052205
+            ],
+            "bonferroni_all_comparisons95": [
+              -0.0029326271121294374,
+              0.013166789349363163
+            ],
+            "tost_equivalent_0_50pp": false,
+            "tost_equivalent_0_75pp": false,
+            "noninferior_0_50pp_ci95": true,
+            "noninferior_0_75pp_ci95": true,
+            "scope": "Conditional on 3 fixed parent lineages, paired block bootstrap over 8 exogenous workloads x 2 action streams (B=10000, Primary Bonferroni M=8, All-Pairs Bonferroni M=31)."
+          },
+          "cf125_minus_cf0_net_switch": {
+            "mean": 0.004257531028790913,
+            "by_parent": [
+              0.0035829920959908335,
+              0.004856680316160378,
+              0.00433292067422153
+            ],
+            "draws": 10000,
+            "ci90": [
+              0.0016144716007768596,
+              0.006675268134494304
+            ],
+            "ci95": [
+              0.0010214500681867658,
+              0.0070842902911867674
+            ],
+            "bonferroni_family95": [
+              -0.000477353846997655,
+              0.008142882589973916
+            ],
+            "bonferroni_all_comparisons95": [
+              -0.0014524184335634822,
+              0.008732796552381468
+            ],
+            "tost_equivalent_0_50pp": false,
+            "tost_equivalent_0_75pp": true,
+            "noninferior_0_50pp_ci95": true,
+            "noninferior_0_75pp_ci95": true,
+            "scope": "Conditional on 3 fixed parent lineages, paired block bootstrap over 8 exogenous workloads x 2 action streams (B=10000, Primary Bonferroni M=8, All-Pairs Bonferroni M=31)."
+          }
+        },
+        "joint_no_expectation_rl_finetuned": {
+          "distilled_start_arm": "joint_distilled",
+          "cf0_vs_distilled_start": {
+            "mean": 0.0002222010602164944,
+            "by_parent": [
+              0.0034401485572802537,
+              0.0008927721169412761,
+              -0.0036663174935720466
+            ],
+            "draws": 10000,
+            "ci90": [
+              -0.0021554156043895887,
+              0.0024148411789647224
+            ],
+            "ci95": [
+              -0.0026212692121076165,
+              0.002810778655637596
+            ],
+            "bonferroni_family95": [
+              -0.0037525532377502527,
+              0.0037072064095441805
+            ],
+            "bonferroni_all_comparisons95": [
+              -0.004684976893854261,
+              0.004029096996639979
+            ],
+            "tost_equivalent_0_50pp": true,
+            "tost_equivalent_0_75pp": true,
+            "noninferior_0_50pp_ci95": true,
+            "noninferior_0_75pp_ci95": true,
+            "scope": "Conditional on 3 fixed parent lineages, paired block bootstrap over 8 exogenous workloads x 2 action streams (B=10000, Primary Bonferroni M=8, All-Pairs Bonferroni M=31)."
+          },
+          "cf125_vs_distilled_start": {
+            "mean": 0.005920071104339249,
+            "by_parent": [
+              0.010094276735548968,
+              0.0034044376726026226,
+              0.004261498904866157
+            ],
+            "draws": 10000,
+            "ci90": [
+              0.003921970108067419,
+              0.007676435576524548
+            ],
+            "ci95": [
+              0.0035233492037106545,
+              0.007951054487877748
+            ],
+            "bonferroni_family95": [
+              0.002519617645653868,
+              0.008632633699088775
+            ],
+            "bonferroni_all_comparisons95": [
+              0.0020068530018630014,
+              0.008947844033847335
+            ],
+            "tost_equivalent_0_50pp": false,
+            "tost_equivalent_0_75pp": false,
+            "noninferior_0_50pp_ci95": true,
+            "noninferior_0_75pp_ci95": true,
+            "scope": "Conditional on 3 fixed parent lineages, paired block bootstrap over 8 exogenous workloads x 2 action streams (B=10000, Primary Bonferroni M=8, All-Pairs Bonferroni M=31)."
+          },
+          "cf125_minus_cf0_net_switch": {
+            "mean": 0.005697870044122755,
+            "by_parent": [
+              0.0066541281782687145,
+              0.0025116655556613465,
+              0.007927816398438203
+            ],
+            "draws": 10000,
+            "ci90": [
+              0.003765521677131336,
+              0.007803302664500056
+            ],
+            "ci95": [
+              0.0033924210502214148,
+              0.008231427968439483
+            ],
+            "bonferroni_family95": [
+              0.0026804711374092175,
+              0.009327304911656962
+            ],
+            "bonferroni_all_comparisons95": [
+              0.002176854647304172,
+              0.009775581390372828
+            ],
+            "tost_equivalent_0_50pp": false,
+            "tost_equivalent_0_75pp": false,
+            "noninferior_0_50pp_ci95": true,
+            "noninferior_0_75pp_ci95": true,
+            "scope": "Conditional on 3 fixed parent lineages, paired block bootstrap over 8 exogenous workloads x 2 action streams (B=10000, Primary Bonferroni M=8, All-Pairs Bonferroni M=31)."
+          }
+        },
+        "joint_rl_finetuned": {
+          "distilled_start_arm": "joint_distilled",
+          "cf0_vs_distilled_start": {
+            "mean": 0.00036107672285179415,
+            "by_parent": [
+              -0.0002737834491953195,
+              0.001440339015331915,
+              -8.332539758121316e-05
+            ],
+            "draws": 10000,
+            "ci90": [
+              -0.0041048717185301654,
+              0.0038759781438287948
+            ],
+            "ci95": [
+              -0.0050177127620932935,
+              0.004278741975351627
+            ],
+            "bonferroni_family95": [
+              -0.007549754759765959,
+              0.00516119290422773
+            ],
+            "bonferroni_all_comparisons95": [
+              -0.009287996042403008,
+              0.005465140243735066
+            ],
+            "tost_equivalent_0_50pp": true,
+            "tost_equivalent_0_75pp": true,
+            "noninferior_0_50pp_ci95": false,
+            "noninferior_0_75pp_ci95": true,
+            "scope": "Conditional on 3 fixed parent lineages, paired block bootstrap over 8 exogenous workloads x 2 action streams (B=10000, Primary Bonferroni M=8, All-Pairs Bonferroni M=31)."
+          },
+          "cf125_vs_distilled_start": {
+            "mean": 0.006995365520744053,
+            "by_parent": [
+              0.006987429768593456,
+              0.007618322064565308,
+              0.006380344729073395
+            ],
+            "draws": 10000,
+            "ci90": [
+              0.005440548057049015,
+              0.008503905567555826
+            ],
+            "ci95": [
+              0.005142107990691718,
+              0.008778891437258768
+            ],
+            "bonferroni_family95": [
+              0.004306996706428118,
+              0.009561240610974827
+            ],
+            "bonferroni_all_comparisons95": [
+              0.003904835693330101,
+              0.009834615621133573
+            ],
+            "tost_equivalent_0_50pp": false,
+            "tost_equivalent_0_75pp": false,
+            "noninferior_0_50pp_ci95": true,
+            "noninferior_0_75pp_ci95": true,
+            "scope": "Conditional on 3 fixed parent lineages, paired block bootstrap over 8 exogenous workloads x 2 action streams (B=10000, Primary Bonferroni M=8, All-Pairs Bonferroni M=31)."
+          },
+          "cf125_minus_cf0_net_switch": {
+            "mean": 0.006634288797892259,
+            "by_parent": [
+              0.007261213217788776,
+              0.006177983049233393,
+              0.006463670126654608
+            ],
+            "draws": 10000,
+            "ci90": [
+              0.002887475653476716,
+              0.010809720794550701
+            ],
+            "ci95": [
+              0.002321333818038862,
+              0.01164804665763217
+            ],
+            "bonferroni_family95": [
+              0.0008710724031553014,
+              0.01399978669806294
+            ],
+            "bonferroni_all_comparisons95": [
+              0.00018932782011464263,
+              0.015143563295503261
+            ],
+            "tost_equivalent_0_50pp": false,
+            "tost_equivalent_0_75pp": false,
+            "noninferior_0_50pp_ci95": true,
+            "noninferior_0_75pp_ci95": true,
+            "scope": "Conditional on 3 fixed parent lineages, paired block bootstrap over 8 exogenous workloads x 2 action streams (B=10000, Primary Bonferroni M=8, All-Pairs Bonferroni M=31)."
+          },
+          "cf0_vs_scratch_joint_rl": {
+            "mean": 0.038313811383042885,
+            "by_parent": [
+              0.04268641081801733,
+              0.033294448147795475,
+              0.03896057518331586
+            ],
+            "draws": 10000,
+            "ci90": [
+              0.034390509636249594,
+              0.0420362725953572
+            ],
+            "ci95": [
+              0.033597825751028536,
+              0.042713498610205354
+            ],
+            "bonferroni_family95": [
+              0.03193630530531952,
+              0.04428398924392941
+            ],
+            "bonferroni_all_comparisons95": [
+              0.030679802485408848,
+              0.04488880211758157
+            ],
+            "tost_equivalent_0_50pp": false,
+            "tost_equivalent_0_75pp": false,
+            "noninferior_0_50pp_ci95": true,
+            "noninferior_0_75pp_ci95": true,
+            "scope": "Conditional on 3 fixed parent lineages, paired block bootstrap over 8 exogenous workloads x 2 action streams (B=10000, Primary Bonferroni M=8, All-Pairs Bonferroni M=31)."
+          }
+        }
+      }
+    }
+  }
+}

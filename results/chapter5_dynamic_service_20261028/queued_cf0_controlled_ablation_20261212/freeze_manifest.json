@@ -1,0 +1,67 @@
+{
+  "revision": "queued_cf0_controlled_ablation_20261212",
+  "linked_main_revision": "queued_joint_rl_v2_20261106",
+  "frozen_at_utc": "2026-12-12T11:41:03Z",
+  "confirmation_workloads": [
+    955000,
+    955001,
+    955002,
+    955003,
+    955004,
+    955005,
+    955006,
+    955007
+  ],
+  "variants": {
+    "cf0_ep4": {
+      "ppo_epochs": 4,
+      "cf_stride": 0,
+      "cf_weight": 0.0,
+      "description": "Strict single-variable switch off (4 actor epochs)"
+    },
+    "cf0_ep8": {
+      "ppo_epochs": 8,
+      "cf_stride": 0,
+      "cf_weight": 0.0,
+      "description": "Equal actor update-step budget control (8 actor epochs)"
+    }
+  },
+  "source_sha256": {
+    "environment/queued_service.py": "2ecb8b37105c7bb53a2afe0e44e74e2ca4f71e375547b28d1422996f9c3504cb",
+    "utils/queued_closed_loop.py": "40856690df789dcae126becbd1ea57e6db43e65128ffd5c699de3ed5fd436c79",
+    "utils/queued_taskset_closed_loop.py": "4a9732cb8791f9cc9642965cc69c5fb06309bb2b234699d90e7f2e2d9d75c3ad",
+    "utils/queued_service_controllers.py": "e3f05d6f2509a37ee32a60d3c25ab4b25894e6fa623f10f73afbf2b3849e6676",
+    "utils/queued_service_learning.py": "b645151f409ade1a5b5eda0c14225aefe8b9e81edbe1cc5af66e1adce528d4cd",
+    "utils/queued_arrival_adaptation.py": "bebe5d3e41f36601a8e53965a1c6a4e937305335c2e63b520ae93102c8517ffc",
+    "utils/queued_waiting_rescue.py": "a2aafb5b72e3e1e9291c49e5c67cb4c29f44bff6bf68a38d71249c63ec75b1f2",
+    "utils/queued_planner_distillation.py": "b71c179761edcd6f3949589c97d5933326c6c1603c255ac5e8e39730eb630585",
+    "utils/queued_quality_amortization.py": "b62093b47074d1867e35f52e648a77b0dda0bd5e0c55dc53ed64e9d232a130dc",
+    "utils/queued_joint_training.py": "dbd85c8c4aca8830c89c77d394582f833d05070f044cf0b1546017b600035f13",
+    "marl_models/queued_joint_training.py": "59c0fe1ca5e5670e16f02f9d319f0d54b11b48554212e6115852cdb5b4a5d41b",
+    "marl_models/queued_joint_rl.py": "c00f048960a528c4519bc410d91b17c8dcf2fd13e58a329f91b55e4b90bf2053",
+    "utils/queued_joint_rl.py": "f9f6438ae01964b73e37a798b5073b1fb9a86bae8f6cfd808262880af16671fc",
+    "scripts/analysis/queued_joint_rl_experiment.py": "898588eb57ffd00660cde72cb04b20c352e18e20bf381853ee50e8018cf7d452",
+    "scripts/analysis/review_queued_joint_rl.py": "b13032d74c65a36dd4a7b3048ecfa7bcff325eca69487314a24edd8f620f61e5"
+  },
+  "ablation_runner_sha256": "da973e7d0c6db8856a1ed041b4c85b6ac8c666842db29c5bdfbe449f1f5fb317",
+  "model_sha256": {
+    "models/cf0_ep4/decomposed_rl_finetuned/0.pkl.gz": "0493a291e240a5c5ac6f2f79a58ab138848f187ff8d0332f3ecf93fef181ee04",
+    "models/cf0_ep4/decomposed_rl_finetuned/1.pkl.gz": "34229cf54bc6935e589d2b7159049505de6c36a25157dde4cbdf81d928ad3b82",
+    "models/cf0_ep4/decomposed_rl_finetuned/2.pkl.gz": "2f1ad20e90b3b4d4332b7b8e6ed623cf1857233521f8c55f153d359cc02412bf",
+    "models/cf0_ep4/joint_no_expectation_rl_finetuned/0.pkl.gz": "edb5d7d0f823fff342ab9e3444b3cadc4eacf106db83eb6a29450bc2fca32a39",
+    "models/cf0_ep4/joint_no_expectation_rl_finetuned/1.pkl.gz": "ec01e95563d03b0f2ed3a8f13c30ad072a61c678ede55b45bdf2c6e69ea44a45",
+    "models/cf0_ep4/joint_no_expectation_rl_finetuned/2.pkl.gz": "ae154ef04f0cb3e4cdcf7f0814485bf7aa75eb088ae9d7b2de655e560114886f",
+    "models/cf0_ep4/joint_rl_finetuned/0.pkl.gz": "611483a286caafef75bdacb02715b14cc443c44aeb44e79fd8cdd71d3418d574",
+    "models/cf0_ep4/joint_rl_finetuned/1.pkl.gz": "020ce71a6c19d48ee00600682f8fec6ca7266fef27a8582c1f4f800f58146351",
+    "models/cf0_ep4/joint_rl_finetuned/2.pkl.gz": "058a859155557de59f9d52505cc85edacefe034f1e3c6507c6077d6badc0feca",
+    "models/cf0_ep8/decomposed_rl_finetuned/0.pkl.gz": "6fb1972949d219a86b830021c37b8a42eb25795cfb5246d40212124585cae643",
+    "models/cf0_ep8/decomposed_rl_finetuned/1.pkl.gz": "5bf19ba4c45a74830cc7a95358c7408ccecbe522d75d890b4d5218d10fab08f5",
+    "models/cf0_ep8/decomposed_rl_finetuned/2.pkl.gz": "a5a2b7092c66b22fbd96b7c0eaddf955518bcae6d086463fb4f516f966ade36d",
+    "models/cf0_ep8/joint_no_expectation_rl_finetuned/0.pkl.gz": "deba839846e6a0c65db92e31e4f25318e8859b505704d6141c57d508ddf97b3c",
+    "models/cf0_ep8/joint_no_expectation_rl_finetuned/1.pkl.gz": "c3814013bd100cb1d152804905254ac8b5f2e0d2c265aa99eaf5f7b7d016902c",
+    "models/cf0_ep8/joint_no_expectation_rl_finetuned/2.pkl.gz": "b97064076c0e6f2dd01494323f110111b3aad1ed079c3204257e38c12fad6e12",
+    "models/cf0_ep8/joint_rl_finetuned/0.pkl.gz": "bb8833dee94ac6547b01a66241642d6dd7fd8feb9e05f7741aee771468b93767",
+    "models/cf0_ep8/joint_rl_finetuned/1.pkl.gz": "2b4be67b67df55d9c49cf62b7d0064d49dbcf8b868faccfa62410b336f1dcd16",
+    "models/cf0_ep8/joint_rl_finetuned/2.pkl.gz": "bb62ee2f099c4e6f167ef5bdb01b8b0a7156cd339dde3fd4847874b17641b90a"
+  }
+}
