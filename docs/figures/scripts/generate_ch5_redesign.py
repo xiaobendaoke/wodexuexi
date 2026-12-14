@@ -182,11 +182,10 @@ def _draw_mlp_icon(
 
 
 def build_fig5_00_system_closed_loop_workflow() -> dict[str, object]:
-    """图 5-1（新增）：空地协同跨时隙闭环工作流、三维三频段空间架构与时隙内安全间距修复机理。"""
-    c = SchematicCanvas(height_mm=154.0)
+    """图 5-1：跨时隙持续排队空地协同边缘计算系统的闭环运行流程。"""
+    c = SchematicCanvas(height_mm=91.0)
 
-    # ==================== Panel (a): Cross-slot closed-loop workflow ====================
-    c.panel_tag(4.0, 4.0, "(a)")
+    # ==================== Cross-slot closed-loop workflow (single panel) ====================
     c.pill(
         60.0,
         4.0,
@@ -385,154 +384,6 @@ def build_fig5_00_system_closed_loop_workflow() -> dict[str, object]:
         bold=True,
         fontsize=7.4,
         lw=0.90,
-    )
-
-    # ==================== Panel (b): 3D spatial architecture & orthogonal 3-band links ====================
-    c.panel_tag(4.0, 260.0, "(b)")
-
-    # Compact two-row semantic legend for Panel (b)
-    ly1, ly2 = 266.0, 279.0
-    c.ax.add_patch(Circle((27.0, ly1), radius=2.2, facecolor=P["success"], edgecolor="none", zorder=4.0))
-    c.text(32.0, ly1, "已覆盖终端", fontsize=7.2, ha="left")
-    c.ax.add_patch(Circle((86.0, ly1), radius=2.2, facecolor="#FFFFFF", edgecolor=P["comparator"], lw=0.9, zorder=4.0))
-    c.text(91.0, ly1, "等待终端", fontsize=7.2, ha="left")
-    c.line((136.0, ly1), (150.0, ly1), color=P["hero"], lw=1.35, ls="-")
-    c.text(153.0, ly1, "上行 $B^{\\mathrm{edge}}$", fontsize=7.2, ha="left")
-
-    c.line((25.0, ly2), (39.0, ly2), color=P["distilled"], lw=1.30, ls="--")
-    c.text(42.0, ly2, "机间 $B^{\\mathrm{inter}}$", fontsize=7.2, ha="left")
-    c.line((112.0, ly2), (126.0, ly2), color="#B8621B", lw=1.30, ls="-.")
-    c.text(129.0, ly2, "回传 $B^{\\mathrm{bh}}$", fontsize=7.2, ha="left")
-
-    # Oblique 3D ground plane P(u, v) = P00 + u*(136, 0) + v*(-40, 48)
-    p00 = np.array([56.0, 368.0])
-    vec_u = np.array([136.0, 0.0])
-    vec_v = np.array([-40.0, 48.0])
-
-    def gnd_pt(u: float, v: float) -> tuple[float, float]:
-        pt = p00 + u * vec_u + v * vec_v
-        return float(pt[0]), float(pt[1])
-
-    outer_quad = [gnd_pt(0, 0), gnd_pt(1, 0), gnd_pt(1, 1), gnd_pt(0, 1)]
-    c.ax.add_patch(Polygon(outer_quad, closed=True, facecolor="#F8FAFC", edgecolor=P["ink"], lw=0.95, zorder=1.2))
-
-    inner_quad = [gnd_pt(0.10, 0.10), gnd_pt(0.90, 0.10), gnd_pt(0.90, 0.90), gnd_pt(0.10, 0.90)]
-    c.ax.add_patch(Polygon(inner_quad, closed=True, facecolor="none", edgecolor=P["prior"], lw=0.80, ls="--", zorder=1.5))
-    c.text(154.0, 378.0, "$\\mathcal{Q}$", fontsize=7.4, color=P["prior"], bold=True)
-
-    # 3D X, Y, Z axes
-    c.arrow((56.0, 368.0), (56.0, 302.0), color=P["ink"], lw=0.95, head_len=4.6, head_half_w=2.0)
-    c.text(56.0, 294.5, "$Z$", fontsize=7.5, bold=True)
-    c.arrow((192.0, 368.0), (208.0, 368.0), color=P["ink"], lw=0.95, head_len=4.6, head_half_w=2.0)
-    c.text(213.5, 368.0, "$X$", fontsize=7.5, bold=True)
-    c.arrow((16.0, 416.0), (8.5, 425.0), color=P["ink"], lw=0.95, head_len=4.6, head_half_w=2.0)
-    c.text(4.5, 429.0, "$Y$", fontsize=7.5, bold=True)
-    c.text(86.0, 425.5, "$L_{\\mathrm{area}}$", fontsize=7.4)
-
-    # Coverage ellipses on ground plane
-    g1x, g1y = gnd_pt(0.28, 0.62)  # (69.3, 397.8)
-    g3x, g3y = gnd_pt(0.76, 0.66)  # (133.0, 399.7)
-    c.ax.add_patch(Ellipse((g1x, g1y), width=44.0, height=16.5, facecolor=P["hero_light"], edgecolor=P["hero"], lw=0.85, alpha=0.72, zorder=1.8))
-    c.ax.add_patch(Ellipse((g3x, g3y), width=42.0, height=16.0, facecolor=P["hero_light"], edgecolor=P["hero"], lw=0.85, alpha=0.72, zorder=1.8))
-    c.line((g3x + 20.5, g3y + 1.0), (173.0, 401.0), color=P["hero"], lw=0.65, ls=":")
-    c.text(175.5, 401.0, "$R_c$", fontsize=7.3, color=P["hero"], bold=True, ha="left")
-
-    # Light coverage cone under UAV 1
-    u1x, u1y = 69.3, 336.0
-    u2x, u2y = 123.0, 321.0
-    u3x, u3y = 141.0, 338.0
-    c.ax.add_patch(
-        Polygon([(u1x, u1y + 2.0), (g1x - 21.5, g1y), (g1x + 21.5, g1y)], closed=True, facecolor=P["hero_light"], edgecolor="none", alpha=0.35, zorder=1.6)
-    )
-
-    # Altitude dimension H on left of UAV 1 (label placed above y=368 so clear of ground fill bbox)
-    c.line((34.0, u1y), (44.0, u1y), color=P["prior"], lw=0.65, ls=":")
-    c.line((34.0, g1y), (46.0, g1y), color=P["prior"], lw=0.65, ls=":")
-    c.arrow((37.0, g1y - 1.0), (37.0, u1y + 1.0), color=P["prior"], lw=0.80, head_len=4.0, head_half_w=1.7)
-    c.arrow((37.0, u1y + 1.0), (37.0, g1y - 1.0), color=P["prior"], lw=0.80, head_len=4.0, head_half_w=1.7)
-    c.text(28.0, 354.0, "$H$", fontsize=7.4, color=P["ink"])
-
-    # Central MBS lattice tower
-    gmx, gmy = gnd_pt(0.51, 0.54)  # (103.8, 393.9)
-    c.ax.add_patch(
-        Polygon([(gmx - 5.2, gmy), (gmx + 5.2, gmy), (gmx + 1.6, gmy - 18.0), (gmx - 1.6, gmy - 18.0)], closed=True, facecolor="#E2E8F0", edgecolor=P["ink"], lw=0.85, zorder=3.0)
-    )
-    c.ax.add_patch(Circle((gmx, gmy - 19.5), radius=2.1, facecolor="#D97706", edgecolor=P["ink"], lw=0.65, zorder=3.4))
-    c.text(gmx, gmy + 8.5, "MBS", fontsize=7.3, bold=True)
-
-    # Ground UEs (covered & uncovered)
-    for ux_pt, uy_pt in ((g1x - 7.0, g1y - 1.5), (g1x + 5.5, g1y + 2.0), (g1x + 1.0, g1y - 3.2), (g3x - 5.5, g3y + 1.5), (g3x + 6.0, g3y - 2.0), (g3x + 2.0, g3y + 3.0)):
-        c.ax.add_patch(Circle((ux_pt, uy_pt), radius=1.9, facecolor=P["success"], edgecolor="none", zorder=2.6))
-    for wx_pt, wy_pt in ((35.0, 409.5), (92.0, 378.5), (156.0, 389.0)):
-        c.ax.add_patch(Circle((wx_pt, wy_pt), radius=2.1, facecolor="#FFFFFF", edgecolor=P["comparator"], lw=0.85, zorder=2.6))
-
-    # Three-band wireless links
-    c.line((g1x + 5.5, g1y + 2.0), (u1x, u1y + 2.5), color=P["hero"], lw=1.25, ls="-", zorder=2.8)
-    c.line((g3x + 6.0, g3y - 2.0), (u3x, u3y + 2.5), color=P["hero"], lw=1.15, ls="-", zorder=2.8)
-    c.line((u1x + 3.0, u1y + 2.5), (gmx - 1.0, gmy - 19.0), color="#B8621B", lw=1.20, ls="-.", zorder=2.8)
-    c.line((u1x + 8.5, u1y - 1.5), (u2x - 8.5, u2y + 1.5), color=P["distilled"], lw=1.25, ls="--", zorder=2.9)
-    c.text(101.0, 315.0, "$d_{uv}\\leq R_s$", fontsize=7.3, color=P["distilled"], bold=True)
-
-    # Minimum spacing d_min >= 2 R_c bar above UAV 1 & UAV 2
-    c.arrow((u1x, 303.0), (u2x, 303.0), color=P["crimson"], lw=0.90, head_len=4.2, head_half_w=1.8)
-    c.arrow((u2x, 303.0), (u1x, 303.0), color=P["crimson"], lw=0.90, head_len=4.2, head_half_w=1.8)
-    c.text(0.5 * (u1x + u2x), 294.5, "$d_{\\min}\\geq 2R_c$", fontsize=7.3, color=P["crimson"], bold=True)
-
-    # UAV icons & motion displacement vector delta_w(t)
-    _draw_uav_icon(c.ax, u1x, u1y, scale=0.92, color=P["ink"], zorder=4.2)
-    _draw_uav_icon(c.ax, u2x, u2y, scale=0.92, color=P["ink"], zorder=4.2)
-    _draw_uav_icon(c.ax, u3x, u3y, scale=0.92, color=P["ink"], zorder=4.2)
-    c.text(50.0, u1y - 11.5, "$\\mathbf{q}_u(t)$", fontsize=7.3, bold=True, ha="right")
-    c.arrow((u3x + 9.5, u3y - 1.0), (174.0, u3y - 6.5), color=P["hero"], lw=1.15, head_len=4.6, head_half_w=2.0)
-    c.ax.add_patch(Circle((177.0, u3y - 7.0), radius=2.6, facecolor="none", edgecolor=P["hero"], lw=0.80, ls="--", zorder=4.0))
-    c.text(185.0, u3y - 14.0, "$\\delta_w(t)$", fontsize=7.3, color=P["hero"], bold=True)
-
-    # ==================== Panel (c): Intra-slot safety-spacing evolution & repair ====================
-    c.panel_tag(222.0, 260.0, "(c)")
-    ax_c = c.fig.add_axes([0.625, 0.078, 0.348, 0.258])
-    style_redesign_axis(ax_c, grid="none", box=False)
-
-    prog = np.linspace(0.0, 1.0, 201)
-    q1_0 = np.array([200.0, 300.0])
-    q2_0 = np.array([404.0, 300.0])
-    q1_raw = q1_0 + np.array([14.0, 3.0])
-    q2_raw = q2_0 + np.array([-14.0, -3.0])
-    mid = 0.5 * (q1_raw + q2_raw)
-    uvec = (q2_raw - q1_raw) / np.linalg.norm(q2_raw - q1_raw)
-    q1_rep = mid - 100.0 * uvec
-    q2_rep = mid + 100.0 * uvec
-
-    d_raw = np.linalg.norm(((1 - prog)[:, None] * q1_0 + prog[:, None] * q1_raw) - ((1 - prog)[:, None] * q2_0 + prog[:, None] * q2_raw), axis=1)
-    d_rep = np.linalg.norm(((1 - prog)[:, None] * q1_0 + prog[:, None] * q1_rep) - ((1 - prog)[:, None] * q2_0 + prog[:, None] * q2_rep), axis=1)
-    d_hov = np.full_like(prog, float(np.linalg.norm(q2_0 - q1_0)))
-
-    ax_c.set_xlim(0.0, 1.05)
-    ax_c.set_ylim(172.0, 210.0)
-    ax_c.add_patch(Rectangle((0.0, 172.5), 1.05, 27.5, facecolor="#FADBD8", edgecolor="none", alpha=0.42, zorder=0.5))
-    ax_c.plot([0.0, 1.05], [200.0, 200.0], color=P["crimson"], lw=0.95, ls="--", zorder=2.0)
-    ax_c.plot(prog, d_raw, color=P["comparator"], lw=1.35, ls="-.", label="原始提案", zorder=3.0)
-    ax_c.plot(prog, d_hov, color=P["prior"], lw=1.15, ls=":", label="悬停回退", zorder=3.2)
-    ax_c.plot(prog, d_rep, color=P["hero"], lw=1.50, ls="-", label="修复 $\\mathcal{E}(\\cdot)$", zorder=4.0)
-    ax_c.scatter([1.0], [d_raw[-1]], s=15, color=P["comparator"], zorder=5.0)
-    ax_c.scatter([1.0], [d_rep[-1]], s=15, color=P["hero"], zorder=5.0)
-
-    ax_c.text(0.05, 181.0, "碰撞禁区 $d_{uv}(t')<d_{\\min}$", fontsize=7.2, color=P["crimson"], ha="left", va="center")
-    ax_c.set_xticks([0.0, 0.25, 0.50, 0.75, 1.0])
-    ax_c.set_xticklabels(["0.0", "0.25", "0.50", "0.75", "1.0"], fontsize=7.2)
-    ax_c.set_yticks([200.0, float(d_hov[0])])
-    ax_c.set_yticklabels(["$d_{\\min}$", "$d_{uv}(t)$"], fontsize=7.3)
-    ax_c.set_xlabel("时隙内归一化进度 $(t'-t)/\\tau$", fontsize=7.5)
-    ax_c.set_ylabel("机间水平距离 $d_{uv}(t')$", fontsize=7.5)
-    ax_c.legend(
-        loc="lower center",
-        bbox_to_anchor=(0.48, 1.02),
-        ncol=2,
-        fontsize=7.2,
-        frameon=False,
-        handlelength=1.35,
-        handletextpad=0.25,
-        columnspacing=0.65,
-        labelspacing=0.22,
     )
 
     return c.export(

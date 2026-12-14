@@ -17,7 +17,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.patches import Circle, Rectangle
+from matplotlib.patches import Circle, Ellipse, FancyBboxPatch, Polygon, Rectangle
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from paths import REPO_ROOT
@@ -251,117 +251,256 @@ def build_fig1_01_roadmap() -> dict[str, object]:
     return c.export("fig1_01_thesis_roadmap", repo_root=REPO_ROOT, output_dirs=OUT_DIRS, qa_dir=QA_DIR)
 
 
-def build_fig2_01_spatial_kinematics() -> dict[str, object]:
-    """图 2-1：端—空—地自然覆盖几何、感知嵌套与连续线段防碰安全修复机制。"""
-    setup_redesign_style(8.0)
-    fig = plt.figure(figsize=(TEXTWIDTH_IN, 3.263))
-    gs = fig.add_gridspec(1, 2, left=0.088, right=0.980, bottom=0.145, top=0.840, wspace=0.27)
-    ax_a = fig.add_subplot(gs[0, 0])
-    ax_b = fig.add_subplot(gs[0, 1])
-
-    # --- Panel (a): 700x700 m spatial natural association geometry ---
-    style_redesign_axis(ax_a, grid="none", box=True)
-    ax_a.set_xlim(0, 700)
-    ax_a.set_ylim(0, 700)
-    ax_a.set_xticks([0, 175, 350, 525, 700])
-    ax_a.set_yticks([0, 175, 350, 525, 700])
-    ax_a.set_xlabel("水平坐标 $x$ ($\\mathrm{m}$)")
-    ax_a.set_ylabel("水平坐标 $y$ ($\\mathrm{m}$)")
-    add_panel_tag(ax_a, "(a)", y_offset_pt=24.0)
-
-    # Inset feasible domain Q = [50, 650]^2
-    ax_a.add_patch(
-        Rectangle((50, 50), 600, 600, facecolor="none", edgecolor=P["prior"], lw=0.85, ls="--", zorder=1)
-    )
-    ax_a.text(72, 628, "$\\mathcal{Q}=[50,650]^2$", fontsize=7.5, color=P["ink"], ha="left", va="top")
-
-    # 5 UAV positions satisfying d_min >= 200 m (U1 and U2 tangent at exact 200 m = 2 R_c)
-    uavs = np.array(
-        [
-            [180.0, 455.0],
-            [380.0, 455.0],
-            [550.0, 300.0],
-            [185.0, 185.0],
-            [415.0, 145.0],
-        ]
-    )
-    for i in range(len(uavs)):
-        for j in range(i + 1, len(uavs)):
-            assert np.linalg.norm(uavs[i] - uavs[j]) >= 200.0 - 1e-6
-
-    # Sensing arc R_s = 460 m around UAV 1 computed explicitly inside [55, 645]^2 (no unclipped PDF bbox!)
-    ang = np.linspace(-0.42 * np.pi, 0.14 * np.pi, 180)
-    sx = uavs[0, 0] + 460.0 * np.cos(ang)
-    sy = uavs[0, 1] + 460.0 * np.sin(ang)
-    valid = (sx >= 55.0) & (sx <= 642.0) & (sy >= 55.0) & (sy <= 642.0)
-    ax_a.plot(sx[valid], sy[valid], color=P["distilled"], lw=0.95, ls="-.", zorder=1.5)
-    ax_a.text(535, 622, "$R_s=460\\,\\mathrm{m}$", fontsize=7.5, color=P["distilled"], ha="center", va="top")
-
-    # Disjoint coverage discs R_c = 100 m; put U1..U5 labels cleanly outside markers
-    for idx, (ux, uy) in enumerate(uavs, 1):
-        ax_a.add_patch(
-            Circle((ux, uy), radius=100.0, facecolor=P["hero_light"], edgecolor=P["hero"], lw=0.90, alpha=0.62, zorder=2)
+def _draw_uav_icon(
+    ax: plt.Axes,
+    cx: float,
+    cy: float,
+    scale: float = 1.0,
+    color: str = "#1F2328",
+    zorder: float = 4.5,
+) -> None:
+    """Draw a clean multirotor UAV silhouette in top-down/oblique pt coordinates."""
+    arm_dx, arm_dy = 7.2 * scale, 2.6 * scale
+    ax.plot([cx - arm_dx, cx + arm_dx], [cy + arm_dy, cy - arm_dy], color=color, lw=1.05, zorder=zorder)
+    ax.plot([cx - arm_dx, cx + arm_dx], [cy - arm_dy, cy + arm_dy], color=color, lw=1.05, zorder=zorder)
+    ax.add_patch(
+        FancyBboxPatch(
+            (cx - 2.8 * scale, cy - 1.6 * scale),
+            5.6 * scale,
+            3.2 * scale,
+            boxstyle="round,pad=0.6",
+            facecolor=color,
+            edgecolor="none",
+            zorder=zorder + 0.2,
         )
-        ax_a.scatter([ux], [uy], s=20, color=P["hero"], marker="^", zorder=4)
-        ax_a.text(ux, uy + 34, f"U{idx}", fontsize=7.5, fontweight="bold", color=P["hero"], ha="center", va="bottom", zorder=5)
-
-    # Highlight d_min = 2 R_c = 200 m between U1 and U2 in clear gap below centers
-    ax_a.plot([188, 372], [430, 430], color=P["crimson"], lw=0.9, ls=":", zorder=3.5)
-    ax_a.text(280, 332, "$d_{\\min}=2R_c$", fontsize=7.5, color=P["crimson"], ha="center", va="top")
-
-    # Deterministic UEs avoiding all text callouts and circle strokes
-    rng = np.random.default_rng(20261112)
-    raw_pts = np.vstack(
-        [
-            rng.normal([165, 440], [32, 24], size=(10, 2)),
-            rng.normal([545, 255], [32, 24], size=(10, 2)),
-            rng.uniform(75, 625, size=(30, 2)),
-        ]
     )
-    raw_pts = np.clip(raw_pts, 75, 585)
-    keep = []
-    for px, py in raw_pts:
-        if 55 <= px <= 290 and 575 <= py <= 650:
-            continue
-        if 430 <= px <= 645 and 575 <= py <= 650:
-            continue
-        if 205 <= px <= 355 and 285 <= py <= 445:
-            continue
-        if any(abs(px - ux) < 42 and abs(py - (uy + 45)) < 32 for ux, uy in uavs):
-            continue
-        if any(abs(np.hypot(px - ux, py - uy) - 100.0) < 12.0 for ux, uy in uavs):
-            continue
-        if abs(px - 350) < 32 and abs(py - 350) < 32:
-            continue
-        keep.append((px, py))
-    ue_pts = np.array(keep)
-    dists = np.linalg.norm(ue_pts[:, None, :] - uavs[None, :, :], axis=-1)
-    covered = dists.min(axis=1) <= 100.0
-    ax_a.scatter(ue_pts[covered, 0], ue_pts[covered, 1], s=10, color=P["success"], label="已覆盖", zorder=3)
-    ax_a.scatter(
-        ue_pts[~covered, 0],
-        ue_pts[~covered, 1],
-        s=12,
-        facecolors="white",
-        edgecolors=P["comparator"],
-        linewidths=0.8,
-        label="未覆盖",
-        zorder=3,
+    for rx, ry in (
+        (cx - arm_dx, cy - arm_dy),
+        (cx + arm_dx, cy - arm_dy),
+        (cx - arm_dx, cy + arm_dy),
+        (cx + arm_dx, cy + arm_dy),
+    ):
+        ax.add_patch(
+            Ellipse(
+                (rx, ry - 0.8 * scale),
+                width=5.4 * scale,
+                height=1.9 * scale,
+                facecolor="#DCEAF7",
+                edgecolor=color,
+                lw=0.70,
+                zorder=zorder + 0.3,
+            )
+        )
+
+
+def build_fig2_01_spatial_kinematics() -> dict[str, object]:
+    """图 2-1：三维端—空—地协同三频段几何架构与离散机动安全间距修复机理。"""
+    c = SchematicCanvas(height_mm=83.0, font_size=8.0)
+
+    # ==================== Panel (a): 3D air-ground spatial architecture & 3-band links ====================
+    c.panel_tag(4.0, 4.0, "(a)")
+
+    # Compact two-row semantic legend for Panel (a)
+    ly1, ly2 = 10.5, 23.0
+    c.ax.add_patch(Circle((26.0, ly1), radius=2.2, facecolor=P["success"], edgecolor="none", zorder=4.0))
+    c.text(31.0, ly1, "已覆盖终端", fontsize=7.2, ha="left")
+    c.ax.add_patch(
+        Circle((84.0, ly1), radius=2.2, facecolor="#FFFFFF", edgecolor=P["comparator"], lw=0.90, zorder=4.0)
     )
-    ax_a.scatter([350], [350], s=32, color=P["ink"], marker="s", zorder=5, label="MBS")
-    ax_a.legend(
-        loc="lower center",
-        bbox_to_anchor=(0.50, 1.02),
-        ncol=3,
-        fontsize=7.5,
-        frameon=False,
-        handletextpad=0.25,
-        columnspacing=0.8,
+    c.text(89.0, ly1, "未覆盖终端", fontsize=7.2, ha="left")
+    c.line((140.0, ly1), (153.0, ly1), color=P["hero"], lw=1.35, ls="-")
+    c.text(156.0, ly1, "上行 $B^{\\mathrm{edge}}$", fontsize=7.2, ha="left")
+
+    c.line((24.0, ly2), (37.0, ly2), color=P["distilled"], lw=1.30, ls="--")
+    c.text(40.0, ly2, "机间 $B^{\\mathrm{inter}}$", fontsize=7.2, ha="left")
+    c.line((94.0, ly2), (107.0, ly2), color="#B8621B", lw=1.30, ls="-.")
+    c.text(110.0, ly2, "回传 $B^{\\mathrm{bh}}$", fontsize=7.2, ha="left")
+    c.line((156.0, ly2), (169.0, ly2), color=P["prior"], lw=0.95, ls="--")
+    c.text(172.0, ly2, "可行域 $\\mathcal{Q}$", fontsize=7.2, ha="left")
+
+    # Oblique 3D ground plane P(u, v) = p00 + u * vec_u + v * vec_v (bbox x in [16, 186])
+    p00 = np.array([54.0, 146.0])
+    vec_u = np.array([132.0, 0.0])
+    vec_v = np.array([-38.0, 62.0])
+
+    def gnd_pt(u: float, v: float) -> tuple[float, float]:
+        pt = p00 + u * vec_u + v * vec_v
+        return float(pt[0]), float(pt[1])
+
+    outer_quad = [gnd_pt(0.0, 0.0), gnd_pt(1.0, 0.0), gnd_pt(1.0, 1.0), gnd_pt(0.0, 1.0)]
+    c.ax.add_patch(Polygon(outer_quad, closed=True, facecolor="#F8FAFC", edgecolor=P["ink"], lw=0.95, zorder=1.2))
+
+    # Feasible domain Q = [50, 650]^2 inside [0, 700]^2
+    q_lo, q_hi = 50.0 / 700.0, 650.0 / 700.0
+    inner_quad = [gnd_pt(q_lo, q_lo), gnd_pt(q_hi, q_lo), gnd_pt(q_hi, q_hi), gnd_pt(q_lo, q_hi)]
+    c.ax.add_patch(
+        Polygon(inner_quad, closed=True, facecolor="none", edgecolor=P["prior"], lw=0.82, ls="--", zorder=1.5)
+    )
+    qx, qy = gnd_pt(0.87, 0.17)
+    c.text(qx, qy, "$\\mathcal{Q}$", fontsize=7.3, color=P["prior"], bold=True)
+
+    # 3D X, Y, Z coordinate axes and area span
+    c.arrow((54.0, 146.0), (54.0, 48.0), color=P["ink"], lw=0.95, head_len=4.6, head_half_w=2.0)
+    c.text(54.0, 40.5, "$Z$", fontsize=7.5, bold=True)
+    c.arrow((186.0, 146.0), (203.0, 146.0), color=P["ink"], lw=0.95, head_len=4.6, head_half_w=2.0)
+    c.text(209.0, 146.0, "$X$", fontsize=7.5, bold=True)
+    c.arrow((16.0, 208.0), (8.2, 220.6), color=P["ink"], lw=0.95, head_len=4.6, head_half_w=2.0)
+    c.text(4.5, 225.5, "$Y$", fontsize=7.5, bold=True)
+    c.text(83.0, 220.5, "$L_{\\mathrm{area}}=700\\,\\mathrm{m}$", fontsize=7.3)
+
+    # Disjoint ground coverage ellipses (well separated horizontally so uplink beams never cross UAV icons)
+    g1x, g1y = gnd_pt(0.24, 0.67)
+    g2x, g2y = gnd_pt(0.52, 0.19)
+    g3x, g3y = gnd_pt(0.82, 0.69)
+
+    c.ax.add_patch(
+        Ellipse(
+            (g1x, g1y),
+            width=40.0,
+            height=15.6,
+            facecolor=P["hero_light"],
+            edgecolor=P["hero"],
+            lw=0.88,
+            alpha=0.72,
+            zorder=1.8,
+        )
+    )
+    c.ax.add_patch(
+        Ellipse(
+            (g2x, g2y),
+            width=36.0,
+            height=13.6,
+            facecolor=P["hero_light"],
+            edgecolor=P["hero"],
+            lw=0.80,
+            alpha=0.58,
+            zorder=1.7,
+        )
+    )
+    c.ax.add_patch(
+        Ellipse(
+            (g3x, g3y),
+            width=40.0,
+            height=15.6,
+            facecolor=P["hero_light"],
+            edgecolor=P["hero"],
+            lw=0.88,
+            alpha=0.72,
+            zorder=1.8,
+        )
     )
 
-    # --- Panel (b): Safety distance trajectory d(tau) under raw proposal vs repair E(.) ---
+    # UAV positions strictly above their coverage ellipse centers (altitude H = 100 m)
+    u1x, u1y = g1x, 108.0
+    u2x, u2y = g2x, 82.0
+    u3x, u3y = g3x, 110.0
+
+    # Translucent access coverage cones
+    c.ax.add_patch(
+        Polygon(
+            [(u1x, u1y + 2.5), (g1x - 19.5, g1y), (g1x + 19.5, g1y)],
+            closed=True,
+            facecolor=P["hero_light"],
+            edgecolor="none",
+            alpha=0.34,
+            zorder=1.6,
+        )
+    )
+    c.ax.add_patch(
+        Polygon(
+            [(u2x, u2y + 2.5), (g2x - 17.5, g2y), (g2x + 17.5, g2y)],
+            closed=True,
+            facecolor=P["hero_light"],
+            edgecolor="none",
+            alpha=0.22,
+            zorder=1.55,
+        )
+    )
+    c.ax.add_patch(
+        Polygon(
+            [(u3x, u3y + 2.5), (g3x - 19.5, g3y), (g3x + 19.5, g3y)],
+            closed=True,
+            facecolor=P["hero_light"],
+            edgecolor="none",
+            alpha=0.34,
+            zorder=1.6,
+        )
+    )
+
+    # Coverage radius R_c = 100 m callout strictly outside ground plane bbox (x >= 188 > 186)
+    c.line((g3x + 20.0, g3y), (186.5, g3y), color=P["hero"], lw=0.72, ls=":", zorder=2.5)
+    c.text(188.5, g3y, "$R_c=100\\,\\mathrm{m}$", fontsize=7.2, color=P["hero"], bold=True, ha="left")
+
+    # Altitude dimension H = 100 m on far left (label placed cleanly above ground quad)
+    c.line((32.0, u1y), (43.5, u1y), color=P["prior"], lw=0.65, ls=":")
+    c.line((32.0, g1y), (40.0, g1y), color=P["prior"], lw=0.65, ls=":")
+    c.arrow((35.0, g1y - 1.0), (35.0, u1y + 1.0), color=P["prior"], lw=0.82, head_len=4.0, head_half_w=1.7)
+    c.arrow((35.0, u1y + 1.0), (35.0, g1y - 1.0), color=P["prior"], lw=0.82, head_len=4.0, head_half_w=1.7)
+    c.text(17.0, 121.5, "$H=$", fontsize=7.2, color=P["ink"])
+    c.text(17.0, 131.5, "$100\\,\\mathrm{m}$", fontsize=7.2, color=P["ink"])
+
+    # Central MBS lattice tower cleanly positioned between UAV 1 and UAV 3 discs
+    gmx, gmy = gnd_pt(0.47, 0.59)
+    c.ax.add_patch(
+        Polygon(
+            [(gmx - 4.8, gmy), (gmx + 4.8, gmy), (gmx + 1.5, gmy - 18.5), (gmx - 1.5, gmy - 18.5)],
+            closed=True,
+            facecolor="#E2E8F0",
+            edgecolor=P["ink"],
+            lw=0.85,
+            zorder=3.0,
+        )
+    )
+    c.ax.add_patch(Circle((gmx, gmy - 20.0), radius=2.0, facecolor="#D97706", edgecolor=P["ink"], lw=0.65, zorder=3.4))
+    c.text(gmx, gmy + 8.5, "MBS", fontsize=7.2, bold=True)
+
+    # Ground UEs: covered (solid green) & uncovered (hollow orange)
+    covered_ues = (
+        (g1x - 7.2, g1y - 1.2),
+        (g1x + 5.2, g1y + 2.0),
+        (g1x + 0.4, g1y - 3.0),
+        (g2x - 4.8, g2y + 1.0),
+        (g2x + 5.2, g2y - 1.5),
+        (g3x - 5.8, g3y + 1.5),
+        (g3x + 5.8, g3y - 1.8),
+        (g3x + 1.2, g3y + 2.8),
+    )
+    for ux_pt, uy_pt in covered_ues:
+        c.ax.add_patch(Circle((ux_pt, uy_pt), radius=1.9, facecolor=P["success"], edgecolor="none", zorder=2.6))
+    for wx_pt, wy_pt in ((31.5, 197.5), (84.0, 160.0), (159.5, 169.5)):
+        c.ax.add_patch(
+            Circle((wx_pt, wy_pt), radius=2.1, facecolor="#FFFFFF", edgecolor=P["comparator"], lw=0.85, zorder=2.6)
+        )
+
+    # Orthogonal three-band wireless links
+    c.line((g1x + 5.2, g1y + 2.0), (u1x, u1y + 2.5), color=P["hero"], lw=1.22, ls="-", zorder=2.8)
+    c.line((g2x - 4.8, g2y + 1.0), (u2x, u2y + 2.5), color=P["hero"], lw=1.05, ls="-", zorder=2.7)
+    c.line((g3x + 5.8, g3y - 1.8), (u3x, u3y + 2.5), color=P["hero"], lw=1.20, ls="-", zorder=2.8)
+    c.line((u1x + 3.0, u1y + 2.5), (gmx - 1.0, gmy - 19.5), color="#B8621B", lw=1.22, ls="-.", zorder=2.8)
+    c.line((u1x + 8.0, u1y - 2.5), (u2x - 8.0, u2y + 2.5), color=P["distilled"], lw=1.28, ls="--", zorder=2.9)
+    c.text(85.0, 82.0, "$d_{uv}\\leq R_s$", fontsize=7.2, color=P["distilled"], bold=True)
+
+    # Safety spacing bar d_min = 2 R_c = 200 m above UAV 1 & UAV 2
+    c.line((u1x, 65.5), (u1x, u1y - 7.5), color=P["crimson"], lw=0.55, ls=":", zorder=2.2)
+    c.line((u2x, 65.5), (u2x, u2y - 7.5), color=P["crimson"], lw=0.55, ls=":", zorder=2.2)
+    c.arrow((u1x, 63.0), (u2x, 63.0), color=P["crimson"], lw=0.90, head_len=4.2, head_half_w=1.8)
+    c.arrow((u2x, 63.0), (u1x, 63.0), color=P["crimson"], lw=0.90, head_len=4.2, head_half_w=1.8)
+    c.text(0.5 * (u1x + u2x) + 5.0, 53.5, "$d_{\\min}=2R_c=200\\,\\mathrm{m}$", fontsize=7.2, color=P["crimson"], bold=True)
+
+    # Multirotor UAV icons & motion displacement vector delta_u(t)
+    _draw_uav_icon(c.ax, u1x, u1y, scale=0.90, color=P["ink"], zorder=4.2)
+    _draw_uav_icon(c.ax, u2x, u2y, scale=0.86, color=P["ink"], zorder=4.2)
+    _draw_uav_icon(c.ax, u3x, u3y, scale=0.90, color=P["ink"], zorder=4.2)
+    c.text(47.0, u1y - 12.5, "$\\mathbf{q}_u(t)$", fontsize=7.2, bold=True, ha="right")
+
+    c.arrow((u3x + 9.0, u3y - 1.5), (173.5, u3y - 8.5), color=P["hero"], lw=1.18, head_len=4.6, head_half_w=2.0)
+    c.ax.add_patch(Circle((177.0, u3y - 9.2), radius=2.6, facecolor="none", edgecolor=P["hero"], lw=0.82, ls="--", zorder=4.0))
+    c.text(175.5, u3y - 19.5, "$\\delta_u(t)$", fontsize=7.3, color=P["hero"], bold=True)
+
+    # ==================== Panel (b): Safety-distance trajectory d(tau) under raw proposal vs repair E(.) ====================
+    c.panel_tag(232.0, 4.0, "(b)")
+    ax_b = c.fig.add_axes([0.642, 0.165, 0.338, 0.675])
     style_redesign_axis(ax_b, grid="none", box=True)
-    add_panel_tag(ax_b, "(b)", y_offset_pt=24.0)
 
     tau = np.linspace(0.0, 1.0, 201)
     q1_0 = np.array([200.0, 300.0])
@@ -374,13 +513,20 @@ def build_fig2_01_spatial_kinematics() -> dict[str, object]:
     q1_rep = mid - 100.0 * unit_vec
     q2_rep = mid + 100.0 * unit_vec
 
-    d_raw = np.linalg.norm(((1 - tau)[:, None] * q1_0 + tau[:, None] * q1_raw) - ((1 - tau)[:, None] * q2_0 + tau[:, None] * q2_raw), axis=1)
-    d_rep = np.linalg.norm(((1 - tau)[:, None] * q1_0 + tau[:, None] * q1_rep) - ((1 - tau)[:, None] * q2_0 + tau[:, None] * q2_rep), axis=1)
+    d_raw = np.linalg.norm(
+        ((1 - tau)[:, None] * q1_0 + tau[:, None] * q1_raw)
+        - ((1 - tau)[:, None] * q2_0 + tau[:, None] * q2_raw),
+        axis=1,
+    )
+    d_rep = np.linalg.norm(
+        ((1 - tau)[:, None] * q1_0 + tau[:, None] * q1_rep)
+        - ((1 - tau)[:, None] * q2_0 + tau[:, None] * q2_rep),
+        axis=1,
+    )
     d_hov = np.full_like(tau, float(np.linalg.norm(q2_0 - q1_0)))
 
     ax_b.set_xlim(0.0, 1.06)
     ax_b.set_ylim(172.0, 214.0)
-    # Keep shaded danger zone strictly inside ylim [172, 200] so raw path bbox never touches tick labels
     ax_b.add_patch(
         Rectangle((0.0, 172.0), 1.06, 28.0, facecolor="#FADBD8", edgecolor="none", alpha=0.40, zorder=0.5)
     )
@@ -392,30 +538,28 @@ def build_fig2_01_spatial_kinematics() -> dict[str, object]:
     ax_b.scatter([1.0], [d_raw[-1]], s=18, color=P["comparator"], zorder=5)
     ax_b.scatter([1.0], [d_rep[-1]], s=18, color=P["hero"], zorder=5)
 
-    ax_b.text(0.05, 183.0, "碰撞禁区 $d(\\tau)<200\\,\\mathrm{m}$", fontsize=7.5, color=P["crimson"], ha="left", va="center")
-    ax_b.text(0.92, 174.5, "$176.1\\,\\mathrm{m}$", fontsize=7.5, color=P["comparator"], ha="right", va="bottom")
+    ax_b.text(0.05, 183.0, "碰撞禁区 $d(\\tau)<200\\,\\mathrm{m}$", fontsize=7.4, color=P["crimson"], ha="left", va="center")
+    ax_b.text(0.92, 174.5, "$176.1\\,\\mathrm{m}$", fontsize=7.4, color=P["comparator"], ha="right", va="bottom")
     ax_b.set_xticks([0.0, 0.25, 0.50, 0.75, 1.00])
     ax_b.set_yticks([175, 185, 200, 210])
-    ax_b.set_xlabel("宏时隙归一化运动进度 $\\tau\\in[0,1]$")
-    ax_b.set_ylabel("机间水平距离 $d_{uv}(\\tau)$ ($\\mathrm{m}$)")
+    ax_b.set_xlabel("宏时隙归一化运动进度 $\\tau\\in[0,1]$", fontsize=7.8)
+    ax_b.set_ylabel("机间水平距离 $d_{uv}(\\tau)$ ($\\mathrm{m}$)", fontsize=7.8)
     ax_b.legend(
         loc="lower center",
-        bbox_to_anchor=(0.50, 1.02),
+        bbox_to_anchor=(0.48, 1.02),
         ncol=3,
-        fontsize=7.5,
+        fontsize=7.2,
         frameon=False,
-        handlelength=1.4,
-        handletextpad=0.25,
-        columnspacing=0.65,
+        handlelength=1.20,
+        handletextpad=0.20,
+        columnspacing=0.45,
     )
 
-    return export_redesign_figure(
-        fig,
+    return c.export(
         "fig2_01_spatial_kinematics",
         repo_root=REPO_ROOT,
         output_dirs=OUT_DIRS,
         qa_dir=QA_DIR,
-        axes=[ax_a, ax_b],
     )
 
 
